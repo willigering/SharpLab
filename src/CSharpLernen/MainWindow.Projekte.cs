@@ -125,7 +125,7 @@ public partial class MainWindow
                 DialogKind.Gefahr, "Löschen", "Abbrechen") != DialogAntwort.Primaer) return;
 
         if (editorSchluessel == Fortschritt.ProjektSchluessel(id))
-            SetzeEditorKontext("spielwiese", SpielwieseStart, Array.Empty<string>(), "Spielwiese");
+            SetzeEditorKontext("spielwiese", SpielwieseStartcode, Array.Empty<string>(), "Spielwiese");
         fortschritt.ProjektLoeschen(id);
         offeneProjekte.Remove(id);
         fortschritt.Speichern();

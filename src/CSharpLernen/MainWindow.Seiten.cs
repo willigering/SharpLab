@@ -16,6 +16,23 @@ public partial class MainWindow
 Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
 """;
 
+    const string SpielwieseStartMitMain = """
+// Spielwiese: Hier kannst du alles ausprobieren!
+// F5 = Kompilieren & Ausführen
+
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
+    }
+}
+""";
+
+    string SpielwieseStartcode => fortschritt.SpielwieseTopLevel ? SpielwieseStart : SpielwieseStartMitMain;
+
     void Nav_Checked(object sender, RoutedEventArgs e)
     {
         if (!geladen) return;
@@ -153,8 +170,30 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
     void SeiteSpielwiese()
     {
         PruefenKnopf.Visibility = Visibility.Collapsed;
-        SetzeEditorKontext("spielwiese", SpielwieseStart, Array.Empty<string>(), "Spielwiese");
+        SetzeEditorKontext("spielwiese", SpielwieseStartcode, Array.Empty<string>(), "Spielwiese");
         SeitenKopf("Code-Editor – Spielwiese", "Hier gibt es keine Aufgaben und nichts kann kaputtgehen. Schreib rechts beliebigen C#-Code und führe ihn mit F5 aus. Dein Spielwiesen-Code wird automatisch gespeichert.", "\uE943");
+
+        var startvorlage = new StackPanel();
+        var topLevel = new CheckBox
+        {
+            Content = "Top-Level-Anweisungen in der Startvorlage",
+            IsChecked = fortschritt.SpielwieseTopLevel,
+            FontSize = 12.5,
+            Foreground = Ui.B("TextHell"),
+        };
+        topLevel.Click += (_, _) =>
+        {
+            bool startcodeImEditor = Editor.Text == editorStandardCode;
+            fortschritt.SpielwieseTopLevel = topLevel.IsChecked == true;
+            editorStandardCode = SpielwieseStartcode;
+            if (startcodeImEditor) CodeInEditor(editorStandardCode);
+            if (editorGeaendert) SpeichereEditor();
+            else fortschritt.Speichern();
+        };
+        startvorlage.Children.Add(topLevel);
+        startvorlage.Children.Add(Ui.Text("Mit Häkchen schreibst du Anweisungen direkt in Program.cs. Ohne Häkchen enthält die Vorlage class Program und Main. Über „Code zurücksetzen“ lädst du die gewählte Vorlage.",
+            11, "TextGedimmt", rand: new Thickness(0, 4, 0, 0)));
+        SeitenInhalt.Children.Add(Ui.Karte(startvorlage));
 
         SeitenInhalt.Children.Add(Ui.Text("Vorlagen zum Ausprobieren", 15.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 0, 0, 10)));
         var raster = new UniformGrid { Columns = 3 };
