@@ -284,4 +284,26 @@ namespace MeinProgramm
         // Der Punkt am Ende bleibt auch im strengen Modus nur ein Hinweis
         Assert.True(AufgabenPruefer.Vergleichen("Hallo!", "Hallo.", false, satzzeichenStreng: true).Gleich);
     }
+
+    [Fact]
+    public async Task Fehlende_Code_Anforderung_ist_nur_ein_Hinweis_wenn_die_Ausgabe_stimmt()
+    {
+        var a = new Aufgabe
+        {
+            Id = "x", Titel = "x", Tests = { new Testfall { Erwartet = "1\n2\n3" } },
+            Anforderungen = { new Anforderung { Muster = @"\bfor\s*\(", Meldung = "Benutze eine for-Schleife." } },
+        };
+        var richtig = await AufgabenPruefer.PruefenAsync(a, "Console.WriteLine(1);\nConsole.WriteLine(2);\nConsole.WriteLine(3);");
+        Assert.True(richtig.Bestanden);
+        Assert.Contains("for-Schleife", richtig.Details);
+        Assert.Contains("Hinweis zum Code", richtig.Details);
+
+        var mitFor = await AufgabenPruefer.PruefenAsync(a, "for (int i = 1; i <= 3; i++) Console.WriteLine(i);");
+        Assert.True(mitFor.Bestanden);
+        Assert.DoesNotContain("Hinweis zum Code", mitFor.Details);
+
+        var falsch = await AufgabenPruefer.PruefenAsync(a, "Console.WriteLine(1);");
+        Assert.False(falsch.Bestanden);
+        Assert.Contains("for-Schleife", falsch.Details);
+    }
 }

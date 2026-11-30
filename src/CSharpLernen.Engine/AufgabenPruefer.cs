@@ -26,14 +26,33 @@ public static class AufgabenPruefer
 
     public static async Task<Pruefergebnis> PruefenAsync(Aufgabe aufgabe, string code, CancellationToken abbruch = default)
     {
-        // 1. Anforderungen an den Code (z. B. "benutze eine for-Schleife")
-        string ohneKommentare = OhneKommentare(code);
-        foreach (var a in aufgabe.Anforderungen)
-        {
-            if (!Regex.IsMatch(a.MitKommentaren ? code : ohneKommentare, a.Muster))
-                return new Pruefergebnis { Bestanden = false, Titel = "Noch nicht ganz", Details = a.Meldung };
-        }
+        var r = await PruefenKernAsync(aufgabe, code, abbruch).ConfigureAwait(false);
 
+        // Anforderungen an den Code (z. B. "benutze eine for-Schleife") sind nur noch ein Hinweis:
+        // Stimmt die Ausgabe, gilt die Aufgabe als gelöst, auch wenn der Code anders geschrieben ist.
+        string ohneKommentare = OhneKommentare(code);
+        var fehlend = aufgabe.Anforderungen
+            .Where(a => !Regex.IsMatch(a.MitKommentaren ? code : ohneKommentare, a.Muster))
+            .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
+        if (fehlend.Count == 0 || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
+
+        string liste = string.Join("\n", fehlend.Select(m => "• " + m));
+        if (r.Bestanden)
+            return new Pruefergebnis
+            {
+                Bestanden = true, Titel = r.Titel, Lauf = r.Lauf,
+                Details = r.Details + "\n\nDeine Ausgabe stimmt, deshalb zählt die Aufgabe als gelöst. Nur noch ein Hinweis zum Code:\n" + liste,
+            };
+        return new Pruefergebnis
+        {
+            Bestanden = false, Titel = r.Titel, Lauf = r.Lauf, FehlerTest = r.FehlerTest, ErwarteteAusgabe = r.ErwarteteAusgabe,
+            TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
+            Details = r.Details + "\n\nHinweis zum Code:\n" + liste,
+        };
+    }
+
+    static async Task<Pruefergebnis> PruefenKernAsync(Aufgabe aufgabe, string code, CancellationToken abbruch)
+    {
         var tests = aufgabe.Tests.Count > 0 ? aufgabe.Tests : new List<Testfall> { new() };
         Laufergebnis? letzterLauf = null;
         var schoenheit = new List<string>();
