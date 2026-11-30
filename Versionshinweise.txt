@@ -2,3 +2,4 @@ SharpLab 1.0.21
 
 - Auf der Spielwiese kannst du für die Startvorlage zwischen Top-Level-Anweisungen und dem klassischen Aufbau mit class Program und Main wechseln.
 - SharpLab merkt sich deine Auswahl. Bereits bearbeiteter Code bleibt beim Umschalten erhalten.
+- Die Konsolenausgabe lässt sich komplett oder als markierter Ausschnitt in eine Notiz übernehmen.

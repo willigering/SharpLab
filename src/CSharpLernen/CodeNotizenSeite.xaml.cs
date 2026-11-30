@@ -146,7 +146,7 @@ public partial class CodeNotizenSeite : UserControl
     void Neu_Click(object sender, RoutedEventArgs e) => NeueNotiz("");
     void Uebernehmen_Click(object sender, RoutedEventArgs e) => EditorUebernehmen();
     public void EditorUebernehmen() => NeueNotiz(editorCode());
-    void NeueNotiz(string code)
+    public void NeueNotiz(string code)
     {
         if (!WechselErlaubt()) return;
         FormularLaden(null, code);
