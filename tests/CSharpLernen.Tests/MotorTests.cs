@@ -306,4 +306,21 @@ namespace MeinProgramm
         Assert.False(falsch.Bestanden);
         Assert.Contains("for-Schleife", falsch.Details);
     }
+
+    [Fact]
+    public async Task Nur_eingetippte_Ausgabe_erfuellt_die_Code_Anforderung_nicht()
+    {
+        var a = new Aufgabe
+        {
+            Id = "x", Titel = "x", Startcode = "// Schreib hier deinen Code\n", Tests = { new Testfall { Erwartet = "1\n2\n3" } },
+            Anforderungen = { new Anforderung { Muster = @"\bfor\s*\(", Meldung = "Benutze eine for-Schleife." } },
+        };
+        var r = await AufgabenPruefer.PruefenAsync(a, "Console.WriteLine(\"1\");\nConsole.WriteLine(\"2\");\nConsole.WriteLine(\"3\");");
+        Assert.False(r.Bestanden);
+        Assert.Contains("for-Schleife", r.Details);
+        // Echter Code mit Rechnung statt for-Schleife zählt dagegen mit Hinweis
+        var echt = await AufgabenPruefer.PruefenAsync(a, "int n = 1;\nConsole.WriteLine(n);\nConsole.WriteLine(n + 1);\nConsole.WriteLine(n + 2);");
+        Assert.True(echt.Bestanden);
+        Assert.Contains("Hinweis zum Code", echt.Details);
+    }
 }

@@ -36,6 +36,10 @@ public static class AufgabenPruefer
             .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
         if (fehlend.Count == 0 || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
 
+        // Nur Ausgabe fest eingetippt oder Startcode unverändert? Dann bleibt die Anforderung eine echte Hürde.
+        if (r.Bestanden && OhneFesteAusgaben(code) == OhneFesteAusgaben(aufgabe.Startcode))
+            return new Pruefergebnis { Bestanden = false, Titel = "Noch nicht ganz", Details = fehlend[0] };
+
         string liste = string.Join("\n", fehlend.Select(m => "• " + m));
         if (r.Bestanden)
             return new Pruefergebnis
@@ -49,6 +53,28 @@ public static class AufgabenPruefer
             TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
             Details = r.Details + "\n\nHinweis zum Code:\n" + liste,
         };
+    }
+
+    /// <summary>
+    /// Code ohne Kommentare und ohne Console.Write/WriteLine-Zeilen, die nur feste Texte oder Zahlen ausgeben.
+    /// Gleicht der Code danach dem Startcode, hat jemand nur die Ausgabe eingetippt statt zu programmieren.
+    /// </summary>
+    internal static string OhneFesteAusgaben(string code)
+    {
+        var wurzel = CSharpSyntaxTree.ParseText(code ?? "").GetRoot();
+        bool Fest(SyntaxNode n)
+        {
+            if (n is not ExpressionStatementSyntax { Expression: InvocationExpressionSyntax aufruf }) return false;
+            string name = aufruf.Expression.ToString().Replace("System.", "").Replace(" ", "");
+            if (name != "Console.WriteLine" && name != "Console.Write") return false;
+            return aufruf.ArgumentList.Arguments.All(a => a.Expression is LiteralExpressionSyntax
+                || (a.Expression is InterpolatedStringExpressionSyntax i && !i.Contents.OfType<InterpolationSyntax>().Any()));
+        }
+        var entfernen = wurzel.DescendantNodes()
+            .Where(n => n is GlobalStatementSyntax g ? Fest(g.Statement) : Fest(n) && n.Parent is not GlobalStatementSyntax)
+            .ToList();
+        var rest = entfernen.Count > 0 ? wurzel.RemoveNodes(entfernen, SyntaxRemoveOptions.KeepNoTrivia)! : wurzel;
+        return string.Concat(rest.DescendantTokens().Select(t => t.Text + " "));
     }
 
     static async Task<Pruefergebnis> PruefenKernAsync(Aufgabe aufgabe, string code, CancellationToken abbruch)
