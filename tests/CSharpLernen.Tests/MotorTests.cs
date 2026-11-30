@@ -293,7 +293,7 @@ namespace MeinProgramm
             Id = "x", Titel = "x", Tests = { new Testfall { Erwartet = "1\n2\n3" } },
             Anforderungen = { new Anforderung { Muster = @"\bfor\s*\(", Meldung = "Benutze eine for-Schleife." } },
         };
-        var richtig = await AufgabenPruefer.PruefenAsync(a, "Console.WriteLine(1);\nConsole.WriteLine(2);\nConsole.WriteLine(3);");
+        var richtig = await AufgabenPruefer.PruefenAsync(a, "int n = 1;\nConsole.WriteLine(n);\nConsole.WriteLine(n + 1);\nConsole.WriteLine(n + 2);");
         Assert.True(richtig.Bestanden);
         Assert.Contains("for-Schleife", richtig.Details);
         Assert.Contains("Hinweis zum Code", richtig.Details);

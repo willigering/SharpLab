@@ -38,7 +38,8 @@ public static class AufgabenPruefer
         if (fehlend.Count == 0 || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
 
         // Nur Ausgabe fest eingetippt oder Startcode unverändert? Dann bleibt die Anforderung eine echte Hürde.
-        if (r.Bestanden && OhneFesteAusgaben(code) == OhneFesteAusgaben(aufgabe.Startcode))
+        string rest = OhneFesteAusgaben(code);
+        if (r.Bestanden && (rest.Trim().Length == 0 || rest == OhneFesteAusgaben(aufgabe.Startcode)))
             return new Pruefergebnis { Bestanden = false, Titel = "Noch nicht ganz", Details = fehlend[0] };
 
         string liste = string.Join("\n", fehlend.Select(m => "• " + m));
