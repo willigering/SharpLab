@@ -941,7 +941,7 @@
        "message": "Lass das Programm die Verdopplung dreimal selbst ausrechnen, mit der Kurzschreibweise aus der Lektion."
       },
       {
-       "pattern": "\\+\\s*bakterien",
+       "pattern": "\\+\\s*bakterien|\\{\\s*bakterien\\s*\\}",
        "message": "Der Wert in der Ausgabe soll aus der Variablen kommen."
       }
      ],

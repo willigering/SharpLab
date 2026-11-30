@@ -1,3 +1,7 @@
+SharpLab 1.0.24
+
+- Lektion 4, Aufgabe 8 (Bakterien): Die Ausgabe darf die Variable auch mit {bakterien} in den Text einbauen, nicht nur mit +.
+
 SharpLab 1.0.23
 
 - Bei falschen Antworten kannst du die KI um Hilfe bitten: erst eine Erklärung mit Hinweis, danach auf Wunsch die Lösung. Dafür werden Aufgabe, dein Code und die Ausgabe an eine KI (OpenAI) gesendet.
