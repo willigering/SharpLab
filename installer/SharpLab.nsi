@@ -109,12 +109,13 @@ FunctionEnd
 
 Function .onInit
   ; Upgrade: den bisherigen Installationsordner verwenden (InstallDirRegKey); sonst Standard.
-  Call DotnetPruefen
-  ${If} $R9 == 0
-    MessageBox MB_YESNO|MB_ICONINFORMATION "SharpLab braucht die kostenlose „.NET 10 Desktop Runtime“ von Microsoft, und die ist auf diesem Computer noch nicht installiert.$\r$\n$\r$\nSoll der Download von Microsoft jetzt im Browser starten? Installiere die Runtime einfach nebenbei – SharpLab wird trotzdem schon eingerichtet.$\r$\n$\r$\n(Download-Seite: ${DOTNET_SEITE})" /SD IDNO IDNO weiter
-    ExecShell "open" "${DOTNET_DIREKT}"
-    weiter:
-  ${EndIf}
+  ; Seit 1.0.21 bringt SharpLab .NET 10 selbst mit (self-contained): keine Runtime-Prüfung mehr nötig.
+  ; Call DotnetPruefen
+  ; ${If} $R9 == 0
+  ; MessageBox MB_YESNO|MB_ICONINFORMATION "SharpLab braucht die kostenlose „.NET 10 Desktop Runtime“ von Microsoft, und die ist auf diesem Computer noch nicht installiert.$\r$\n$\r$\nSoll der Download von Microsoft jetzt im Browser starten? Installiere die Runtime einfach nebenbei – SharpLab wird trotzdem schon eingerichtet.$\r$\n$\r$\n(Download-Seite: ${DOTNET_SEITE})" /SD IDNO IDNO weiter
+  ; ExecShell "open" "${DOTNET_DIREKT}"
+  ; weiter:
+  ; ${EndIf}
 FunctionEnd
 
 ; ---------------------------------------------------------------- Abschnitte

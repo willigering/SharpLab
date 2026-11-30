@@ -10,8 +10,6 @@ Portabel (ZIP): Ordner entpacken (nicht direkt aus der ZIP starten), SharpLab.ex
 
 Falls "Der Computer wurde durch Windows geschützt" erscheint:
 "Weitere Informationen" und dann "Trotzdem ausführen" klicken (die App ist nicht signiert).
-Falls Windows meldet, dass .NET fehlt: die ".NET Desktop Runtime" (Version 8 oder neuer)
-von https://dotnet.microsoft.com/download/dotnet/10.0 installieren.
 
 Tasten: F5 ausführen, Umschalt+F5 stoppen, F6 Übung prüfen, Strg+S speichern.
 Fortschritt: %AppData%\CSharpLernen\fortschritt.json

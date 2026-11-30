@@ -1,7 +1,7 @@
 SharpLab 1.0.21
 
 - SharpLab läuft jetzt auf .NET 10 und der integrierte Compiler versteht C# 14.
-- Du brauchst dafür die .NET 10 Desktop Runtime. Fehlt sie, bietet das Setup den Download an.
+- Du musst nichts nachinstallieren: .NET 10 ist jetzt in SharpLab enthalten. Die Datei ist dadurch größer.
 
 SharpLab 1.0.20
 
