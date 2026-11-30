@@ -1,0 +1,85 @@
+using System.Net.Http;
+using System.Windows;
+using System.Windows.Controls;
+using CSharpLernen.Engine;
+
+namespace CSharpLernen;
+
+public partial class MainWindow
+{
+    static readonly HttpClient KiClient = new() { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+
+    /// <summary>
+    /// Hängt unter ein nicht bestandenes Prüfergebnis den Bereich „KI um Hilfe bitten“:
+    /// erst Erklärung und Hinweis ohne Lösung, danach das Angebot, die Lösung zu zeigen.
+    /// </summary>
+    void KiBereichAnhaengen(StackPanel ziel, Pruefergebnis r, Aufgabe aufgabe, string code)
+    {
+        if (r.Bestanden || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return;
+
+        var bereich = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
+        var leiste = new WrapPanel();
+        var meldung = Ui.Text("", 11.5, "TextGedimmt", rand: new Thickness(0, 8, 0, 0));
+        var antworten = new StackPanel();
+        Button hilfeKnopf = null, loesungKnopf = null;
+
+        async void Fragen(bool mitLoesung)
+        {
+            hilfeKnopf.IsEnabled = false;
+            if (loesungKnopf != null) loesungKnopf.IsEnabled = false;
+            meldung.Foreground = Ui.B("TextGedimmt");
+            meldung.Text = "Die KI denkt nach …";
+            KiErgebnis ergebnis;
+            try
+            {
+                string ausgabe = r.TatsaechlicheAusgabe ?? r.Lauf?.Ausgabe ?? "";
+                string version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "?";
+                ergebnis = await KiHilfe.FragenAsync(KiClient,
+                    new KiAnfrage(aufgabe.Aufgabentext, code, r.ErwarteteAusgabe ?? "", ausgabe, r.Details, mitLoesung, version));
+            }
+            catch (Exception ex)
+            {
+                Fortschritt.Protokoll(ex, "KI-Hilfe");
+                ergebnis = new KiErgebnis(false, "Die KI-Hilfe hat gerade nicht funktioniert.");
+            }
+
+            if (!ergebnis.Erfolg)
+            {
+                meldung.Foreground = Ui.B("Rot");
+                meldung.Text = ergebnis.Text;
+                hilfeKnopf.IsEnabled = !mitLoesung;
+                if (loesungKnopf != null) loesungKnopf.IsEnabled = true;
+                return;
+            }
+
+            meldung.Text = "";
+            antworten.Children.Add(new Border
+            {
+                Background = Ui.B("CodeHintergrund"), BorderBrush = Ui.B("Rand"), BorderThickness = new Thickness(1),
+                Padding = new Thickness(12, 10, 12, 10), Margin = new Thickness(0, 10, 0, 0),
+                Child = new StackPanel
+                {
+                    Children =
+                    {
+                        Ui.Text(mitLoesung ? "Lösungsvorschlag der KI" : "Hilfe von der KI", 11.5, "Akzent", FontWeights.SemiBold, new Thickness(0, 0, 0, 6)),
+                        new TextBlock { Text = ergebnis.Text, FontFamily = Ui.UiSchrift, FontSize = 12, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap },
+                    },
+                },
+            });
+            if (!mitLoesung)
+            {
+                loesungKnopf = Ui.Knopf("Lösung zeigen", (_, _) => Fragen(true), false, "");
+                loesungKnopf.Margin = new Thickness(0, 10, 0, 0);
+                antworten.Children.Add(loesungKnopf);
+            }
+        }
+
+        hilfeKnopf = Ui.Knopf("KI um Hilfe bitten", (_, _) => Fragen(false), false, "");
+        leiste.Children.Add(hilfeKnopf);
+        bereich.Children.Add(leiste);
+        bereich.Children.Add(Ui.Text("Aufgabe, dein Code und die Ausgabe werden zur Auswertung an eine KI (OpenAI) gesendet.", 10.5, "TextGedimmt", rand: new Thickness(0, 6, 0, 0)));
+        bereich.Children.Add(meldung);
+        bereich.Children.Add(antworten);
+        ziel.Children.Add(bereich);
+    }
+}

@@ -120,7 +120,8 @@ public class FreieAufgabenTests
         var kompilat = CodeAusfuehrer.Kompilieren(code);
         Assert.True(kompilat.Ok, $"{id} Fehllösung {nr + 1} soll kompilieren: " + string.Join("; ", kompilat.Meldungen.Select(m => m.Anzeige)));
         var r = await AufgabenPruefer.PruefenAsync(a, code);
-        Assert.False(r.Bestanden, $"{id}: Fehllösung {nr + 1} wurde fälschlich akzeptiert ({r.Details})");
+        // Stimmt nur die Ausgabe und fehlt eine Code-Anforderung, gilt die Aufgabe mit „Hinweis zum Code“ als gelöst.
+        Assert.False(r.Bestanden && !r.Details.Contains("Hinweis zum Code"), $"{id}: Fehllösung {nr + 1} wurde fälschlich akzeptiert ({r.Details})");
     }
 
     /// <summary>

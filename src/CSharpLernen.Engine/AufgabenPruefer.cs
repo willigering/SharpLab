@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CSharpLernen.Engine;
 
@@ -26,14 +27,60 @@ public static class AufgabenPruefer
 
     public static async Task<Pruefergebnis> PruefenAsync(Aufgabe aufgabe, string code, CancellationToken abbruch = default)
     {
-        // 1. Anforderungen an den Code (z. B. "benutze eine for-Schleife")
-        string ohneKommentare = OhneKommentare(code);
-        foreach (var a in aufgabe.Anforderungen)
-        {
-            if (!Regex.IsMatch(a.MitKommentaren ? code : ohneKommentare, a.Muster))
-                return new Pruefergebnis { Bestanden = false, Titel = "Noch nicht ganz", Details = a.Meldung };
-        }
+        var r = await PruefenKernAsync(aufgabe, code, abbruch).ConfigureAwait(false);
 
+        // Anforderungen an den Code (z. B. "benutze eine for-Schleife") sind nur noch ein Hinweis:
+        // Stimmt die Ausgabe, gilt die Aufgabe als gelöst, auch wenn der Code anders geschrieben ist.
+        string ohneKommentare = OhneKommentare(code);
+        var fehlend = aufgabe.Anforderungen
+            .Where(a => !Regex.IsMatch(a.MitKommentaren ? code : ohneKommentare, a.Muster))
+            .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
+        if (fehlend.Count == 0 || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
+
+        // Nur Ausgabe fest eingetippt oder Startcode unverändert? Dann bleibt die Anforderung eine echte Hürde.
+        string rest = OhneFesteAusgaben(code);
+        if (r.Bestanden && (rest.Trim().Length == 0 || rest == OhneFesteAusgaben(aufgabe.Startcode)))
+            return new Pruefergebnis { Bestanden = false, Titel = "Noch nicht ganz", Details = fehlend[0] };
+
+        string liste = string.Join("\n", fehlend.Select(m => "• " + m));
+        if (r.Bestanden)
+            return new Pruefergebnis
+            {
+                Bestanden = true, Titel = r.Titel, Lauf = r.Lauf,
+                Details = r.Details + "\n\nDeine Ausgabe stimmt, deshalb zählt die Aufgabe als gelöst. Nur noch ein Hinweis zum Code:\n" + liste,
+            };
+        return new Pruefergebnis
+        {
+            Bestanden = false, Titel = r.Titel, Lauf = r.Lauf, FehlerTest = r.FehlerTest, ErwarteteAusgabe = r.ErwarteteAusgabe,
+            TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
+            Details = r.Details + "\n\nHinweis zum Code:\n" + liste,
+        };
+    }
+
+    /// <summary>
+    /// Code ohne Kommentare und ohne Console.Write/WriteLine-Zeilen, die nur feste Texte oder Zahlen ausgeben.
+    /// Gleicht der Code danach dem Startcode, hat jemand nur die Ausgabe eingetippt statt zu programmieren.
+    /// </summary>
+    internal static string OhneFesteAusgaben(string code)
+    {
+        var wurzel = CSharpSyntaxTree.ParseText(code ?? "").GetRoot();
+        bool Fest(SyntaxNode n)
+        {
+            if (n is not ExpressionStatementSyntax { Expression: InvocationExpressionSyntax aufruf }) return false;
+            string name = aufruf.Expression.ToString().Replace("System.", "").Replace(" ", "");
+            if (name != "Console.WriteLine" && name != "Console.Write") return false;
+            return aufruf.ArgumentList.Arguments.All(a => a.Expression is LiteralExpressionSyntax
+                || (a.Expression is InterpolatedStringExpressionSyntax i && !i.Contents.OfType<InterpolationSyntax>().Any()));
+        }
+        var entfernen = wurzel.DescendantNodes()
+            .Where(n => n is GlobalStatementSyntax g ? Fest(g.Statement) : Fest(n) && n.Parent is not GlobalStatementSyntax)
+            .ToList();
+        var rest = entfernen.Count > 0 ? wurzel.RemoveNodes(entfernen, SyntaxRemoveOptions.KeepNoTrivia)! : wurzel;
+        return string.Concat(rest.DescendantTokens().Select(t => t.Text + " "));
+    }
+
+    static async Task<Pruefergebnis> PruefenKernAsync(Aufgabe aufgabe, string code, CancellationToken abbruch)
+    {
         var tests = aufgabe.Tests.Count > 0 ? aufgabe.Tests : new List<Testfall> { new() };
         Laufergebnis? letzterLauf = null;
         var schoenheit = new List<string>();
@@ -73,7 +120,7 @@ public static class AufgabenPruefer
                     };
             }
 
-            var vergleich = Vergleichen(t.Erwartet, lauf.Ausgabe, aufgabe.Vergleich == "lenient");
+            var vergleich = Vergleichen(t.Erwartet, lauf.Ausgabe, aufgabe.Vergleich == "lenient", GrossKleinWichtig(aufgabe), SatzzeichenWichtig(aufgabe));
             if (!vergleich.Gleich)
             {
                 return new Pruefergebnis
@@ -118,7 +165,25 @@ public static class AufgabenPruefer
     /// </summary>
     public sealed record Vergleichsergebnis(bool Gleich, string Erklaerung, string? Schoenheitshinweis = null);
 
-    public static Vergleichsergebnis Vergleichen(string erwartet, string tatsaechlich, bool nachsichtig)
+    /// <summary>
+    /// Geht es in der Aufgabe selbst um Groß-/Kleinschreibung (z. B. ToUpper/ToLower)? Nur dann zählt sie als Fehler,
+    /// sonst gibt es bei abweichender Schreibweise nur einen Hinweis.
+    /// </summary>
+    public static bool GrossKleinWichtig(Aufgabe aufgabe)
+    {
+        const string muster = @"To(Upper|Lower)|Is(Upper|Lower)|Gro(ß|ss)buchstab|Kleinbuchstab|Gro(ß|ss)geschrieben|Gro(ß|ss)schreib|Kleinschreib|\bGROSS\b|\bGROß\b";
+        string text = aufgabe.Loesung + " " + aufgabe.Aufgabentext + " " + string.Join(" ", aufgabe.Anforderungen.Select(a => a.Muster));
+        return Regex.IsMatch(text, muster);
+    }
+
+    /// <summary>
+    /// Sind Satzzeichen in der Aufgabe selbst das Thema (Komma, Trennzeichen, Doppelpunkt …)? Dann zählen sie als Fehler;
+    /// sonst darf jedes Satzzeichen fehlen oder anders sein.
+    /// </summary>
+    public static bool SatzzeichenWichtig(Aufgabe aufgabe) =>
+        Regex.IsMatch(aufgabe.Aufgabentext, @"Komma|Trennzeichen|getrennt|Semikolon|Doppelpunkt|Bindestrich|Satzzeichen|Ausrufezeichen|Fragezeichen|Anführungszeichen|Klammer|\bPunkt\b");
+
+    public static Vergleichsergebnis Vergleichen(string erwartet, string tatsaechlich, bool nachsichtig, bool grossKleinStreng = false, bool satzzeichenStreng = false)
     {
         var e = Zeilen(erwartet);
         var t = Zeilen(tatsaechlich);
@@ -137,7 +202,7 @@ public static class AufgabenPruefer
                     // Nur Kleinigkeiten anders (Leerzeichen, Satzzeichen am Ende, Tippfehler)? Dann gilt es als richtig.
                     int locker = -1; string? lockerHinweis = null;
                     for (int j = pos; j < t.Count && locker < 0; j++)
-                        if (LockerEndet(e[i], t[j], out lockerHinweis)) locker = j;
+                        if (LockerEndet(e[i], t[j], out lockerHinweis, grossKleinStreng, satzzeichenStreng)) locker = j;
                     if (locker >= 0)
                     {
                         schoenheit ??= $"In Zeile {i + 1} {lockerHinweis}";
@@ -164,7 +229,7 @@ public static class AufgabenPruefer
                 for (int i = 0; i < eOrig.Count && alleOk; i++)
                 {
                     if (eOrig[i] == tOrig[i]) continue;
-                    if (ZeileAehnlich(eOrig[i], tOrig[i], out string? h)) erste ??= $"In Zeile {i + 1} {h}";
+                    if (ZeileAehnlich(eOrig[i], tOrig[i], out string? h, true, grossKleinStreng, satzzeichenStreng)) erste ??= $"In Zeile {i + 1} {h}";
                     else alleOk = false;
                 }
                 if (alleOk) return new(true, "", erste ?? "Bei den Leerzeilen weicht deine Ausgabe vom Beispiel ab.");
@@ -203,7 +268,7 @@ public static class AufgabenPruefer
     /// Ist die Zeile „fast richtig“? Erlaubt: Leerzeichen anders, am Ende . statt ! (oder umgekehrt, oder weggelassen)
     /// und ein kleiner Tippfehler in Wörtern. Streng bleiben: Zahlen, Groß-/Kleinschreibung, kurze Zeilen.
     /// </summary>
-    internal static bool ZeileAehnlich(string erwartet, string tatsaechlich, out string? hinweis, bool mitBeispiel = true)
+    internal static bool ZeileAehnlich(string erwartet, string tatsaechlich, out string? hinweis, bool mitBeispiel = true, bool grossKleinStreng = false, bool satzzeichenStreng = false)
     {
         hinweis = null;
         string e = OhneLeer(erwartet), t = OhneLeer(tatsaechlich);
@@ -212,20 +277,30 @@ public static class AufgabenPruefer
         string beispiel = mitBeispiel ? $" (Beispiel: «{erwartet}», bei dir: «{tatsaechlich}»)." : ".";
         if (e == t) { hinweis = leerHinweis + beispiel; return true; }
 
-        // Satzzeichen am Ende: . und ! austauschbar oder weggelassen
-        string e2 = SatzzeichenWeg(e), t2 = SatzzeichenWeg(t);
-        bool satzzeichenAnders = e2 != e || t2 != t;
-        if (satzzeichenAnders && e2 == t2 && e2.Length > 0)
+        // Satzzeichen (. , ! ? : ; Anführungszeichen, Klammern) dürfen überall fehlen oder anders sein.
+        string e2 = OhneSatzzeichen(e, satzzeichenStreng), t2 = OhneSatzzeichen(t, satzzeichenStreng);
+        if (e2.Length > 0 && string.Equals(e2, t2, StringComparison.Ordinal))
         {
-            hinweis = "weicht das Satzzeichen am Ende ab (. und ! verwechselt oder vergessen)" + beispiel;
+            hinweis = "weicht ein Satzzeichen ab oder fehlt (zum Beispiel . , ! ?)" + beispiel;
+            return true;
+        }
+        // Groß-/Kleinschreibung: nur ein Hinweis (außer die Aufgabe prüft sie selbst).
+        if (!grossKleinStreng && e2.Length > 0 && string.Equals(e2, t2, StringComparison.OrdinalIgnoreCase))
+        {
+            hinweis = (string.Equals(e, t, StringComparison.OrdinalIgnoreCase)
+                ? "weicht die Groß-/Kleinschreibung ab"
+                : "weichen Groß-/Kleinschreibung und Satzzeichen ab") + beispiel;
             return true;
         }
 
-        // Kleiner Tippfehler: Zahlen müssen exakt gleich sein, Groß-/Kleinschreibung zählt, sehr kurze Zeilen sind streng.
-        if (e2.Length >= 5 && KeineBuchstaben(e2) == KeineBuchstaben(t2) && !string.Equals(e2, t2, StringComparison.OrdinalIgnoreCase))
+        // Kleiner Tippfehler (auch vertauschte Buchstaben): Zahlen und Rechenzeichen müssen exakt gleich sein, sehr kurze Zeilen sind streng.
+        if (e2.Length >= 5 && KeineBuchstaben(e2) == KeineBuchstaben(t2))
         {
+            string a = e2, b = t2;
+            // Bewusst knapp: Zu großzügig würden verschiedene Wörter (gültig/ungültig, Namen) als „Tippfehler“ durchgehen.
             int erlaubt = e2.Length > 24 ? 2 : 1;
-            if (Abstand(e2, t2, erlaubt) <= erlaubt)
+            bool nurGrossKlein = string.Equals(e2, t2, StringComparison.OrdinalIgnoreCase);
+            if (a != b && !nurGrossKlein && Abstand(a, b, erlaubt) <= erlaubt)
             {
                 hinweis = "steckt ein kleiner Tippfehler" + beispiel;
                 return true;
@@ -235,7 +310,7 @@ public static class AufgabenPruefer
     }
 
     /// <summary>Für den nachsichtigen Vergleich: endet die Zeile (vor einer Eingabeaufforderung) „fast“ wie erwartet?</summary>
-    static bool LockerEndet(string erwartet, string zeile, out string? hinweis)
+    static bool LockerEndet(string erwartet, string zeile, out string? hinweis, bool grossKleinStreng = false, bool satzzeichenStreng = false)
     {
         hinweis = null;
         string e = OhneLeer(erwartet);
@@ -244,35 +319,33 @@ public static class AufgabenPruefer
         for (int laenge = Math.Min(t.Length, e.Length + 1); laenge >= Math.Max(1, e.Length - 2); laenge--)
         {
             string ende = t[^laenge..];
-            if (ZeileAehnlich(erwartet, ende, out hinweis, mitBeispiel: false)) return true;
+            if (ZeileAehnlich(erwartet, ende, out hinweis, mitBeispiel: false, grossKleinStreng: grossKleinStreng, satzzeichenStreng: satzzeichenStreng)) return true;
         }
         return false;
     }
 
-    static string SatzzeichenWeg(string s) => s.TrimEnd('.', '!');
+    static readonly Regex Satzzeichen = new(@"[!?:;""'«»„“”‚‘’()\[\]…]|(?<!\d)[.,]|[.,](?!\d)");
+    /// <summary>Entfernt Satzzeichen, außer Punkt/Komma zwischen Ziffern (Dezimalzahlen) – Zahlen bleiben damit unverändert.</summary>
+    static string OhneSatzzeichen(string s, bool streng = false) => streng ? s.TrimEnd('.', '!') : Satzzeichen.Replace(s, "");
     /// <summary>Alles außer Buchstaben (Zahlen, Rechenzeichen, Satzzeichen): muss bei Tippfehler-Toleranz identisch sein.</summary>
     static string KeineBuchstaben(string s) => new(s.Where(c => !char.IsLetter(c)).ToArray());
 
-    /// <summary>Editierabstand (Levenshtein), bricht ab, sobald er sicher über der Grenze liegt.</summary>
+    /// <summary>Editierabstand (Levenshtein plus vertauschte Nachbarbuchstaben = 1 Fehler), bricht ab, wenn er sicher über der Grenze liegt.</summary>
     static int Abstand(string a, string b, int grenze)
     {
         if (Math.Abs(a.Length - b.Length) > grenze) return grenze + 1;
-        var vor = new int[b.Length + 1];
-        var akt = new int[b.Length + 1];
-        for (int j = 0; j <= b.Length; j++) vor[j] = j;
+        var d = new int[a.Length + 1, b.Length + 1];
+        for (int i = 0; i <= a.Length; i++) d[i, 0] = i;
+        for (int j = 0; j <= b.Length; j++) d[0, j] = j;
         for (int i = 1; i <= a.Length; i++)
-        {
-            akt[0] = i; int min = akt[0];
             for (int j = 1; j <= b.Length; j++)
             {
                 int kosten = a[i - 1] == b[j - 1] ? 0 : 1;
-                akt[j] = Math.Min(Math.Min(akt[j - 1] + 1, vor[j] + 1), vor[j - 1] + kosten);
-                min = Math.Min(min, akt[j]);
+                d[i, j] = Math.Min(Math.Min(d[i - 1, j] + 1, d[i, j - 1] + 1), d[i - 1, j - 1] + kosten);
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1])
+                    d[i, j] = Math.Min(d[i, j], d[i - 2, j - 2] + 1);
             }
-            if (min > grenze) return grenze + 1;
-            (vor, akt) = (akt, vor);
-        }
-        return vor[b.Length];
+        return d[a.Length, b.Length];
     }
 
     static string OhneLeer(string s) => new(s.Where(c => !char.IsWhiteSpace(c)).ToArray());
