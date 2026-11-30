@@ -347,7 +347,7 @@ Console.WriteLine("Nach 3 Stunden: " + bakterien);
   "Verdoppeln heißt mal 2. Auch dafür gibt es eine Kurzform, die die Variable direkt ändert.",
   anf=[(r"int\s+bakterien\s*=\s*50", "Lege bakterien mit dem Wert 50 an."),
        (r"(bakterien\s*\*=[\s\S]*){3}", "Verdopple bakterien dreimal mit der Kurzschreibweise."),
-       (r"\+\s*bakterien", "Die Zahlen sollen aus der Variablen kommen.")])
+       (r"\+\s*bakterien|\{\s*bakterien\s*\}", "Die Zahlen sollen aus der Variablen kommen.")])
 
 # ---------------- l05 String-Interpolation ----------------
 N("l05", "Kontostand", """

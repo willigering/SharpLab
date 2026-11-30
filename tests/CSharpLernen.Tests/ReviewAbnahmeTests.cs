@@ -276,4 +276,17 @@ public class ReviewAbnahmeTests
         Assert.Contains("Fläche: 78,54", l20a2.Aufgabentext);
         Assert.Equal(3, l20a2.Tests.Count);
     }
+
+    [Fact]
+    public async Task Bakterien_Aufgabe_akzeptiert_Interpolation_ohne_Hinweis()
+    {
+        var code = "int bakterien = 50;\n"
+            + "Console.WriteLine($\"Start: {bakterien}\");\n"
+            + "bakterien *= 2;\nConsole.WriteLine($\"Nach 1 Stunde: {bakterien}\");\n"
+            + "bakterien *= 2;\nConsole.WriteLine($\"Nach 2 Stunden: {bakterien}\");\n"
+            + "bakterien *= 2;\nConsole.WriteLine($\"Nach 3 Stunden: {bakterien}\");\n";
+        var r = await AufgabenPruefer.PruefenAsync(A("l04a8"), code);
+        Assert.True(r.Bestanden);
+        Assert.DoesNotContain("Hinweis zum Code", r.Details ?? "");
+    }
 }
