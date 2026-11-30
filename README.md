@@ -16,7 +16,7 @@ Eine Windows-App, mit der du C# von null an lernst: 27 Lektionen in 5 Stufen, 21
 
 1. `SharpLab-Setup.exe` starten. Die Installation läuft nur für dein Benutzerkonto, ohne Administratorrechte, nach `%LocalAppData%\Programs\SharpLab` – mit Startmenü- und (optional) Desktop-Verknüpfung.
 2. Die App ist bislang nicht digital signiert. Wenn Windows SmartScreen warnt, prüfe die Herkunft des Downloads und die veröffentlichte SHA-256-Prüfsumme, bevor du eine Ausführung in Betracht ziehst. Eine Warnung nicht ungeprüft umgehen.
-3. Benötigt die [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64) oder neuer. Fehlt sie, bietet das Setup den Download an.
+3. Es muss nichts weiter installiert werden: SharpLab bringt .NET 10 selbst mit.
 
 Portabel ohne Installation: [`SharpLab-Windows.zip`](https://github.com/willigering/SharpLab/releases/latest/download/SharpLab-Windows.zip) entpacken und `SharpLab.exe` starten. Alle Versionen: [Releases](../../releases).
 

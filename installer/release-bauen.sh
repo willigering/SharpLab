@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Baut SharpLab-Windows.zip (portabel, für das Auto-Update) und SharpLab-Setup.exe samt .sha256.
 # Aufruf aus dem Projektordner:  installer/release-bauen.sh <Ausgabeordner>
-# Benötigt: .NET 8 SDK, NSIS (makensis), python3.
+# Benötigt: .NET 10 SDK (App wird self-contained gebaut, Nutzer brauchen keine Runtime), NSIS (makensis), python3.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mkdir -p "${1:-$ROOT/release}" && cd "${1:-$ROOT/release}" && pwd)"
 VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$ROOT/src/CSharpLernen/CSharpLernen.csproj")"
 PUB="$OUT/publish"; rm -rf "$PUB"
-dotnet publish "$ROOT/src/CSharpLernen/CSharpLernen.csproj" -c Release -r win-x64 --self-contained false \
-  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=false -p:EnableWindowsTargeting=true -p:RollForward=Major -o "$PUB"
+dotnet publish "$ROOT/src/CSharpLernen/CSharpLernen.csproj" -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o "$PUB"
 rm -f "$PUB"/*.pdb
 cp "$ROOT/installer/LIESMICH-App.txt" "$PUB/LIESMICH.txt"
 cp "$ROOT/LICENSE" "$ROOT/THIRD-PARTY-NOTICES.txt" "$PUB/"

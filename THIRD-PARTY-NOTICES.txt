@@ -18,7 +18,7 @@ under its own license. The complete license texts are reproduced in this file.
 - Microsoft.CodeAnalysis.Elfie 1.0.0 – MIT
 - Microsoft.DiaSymReader 2.0.0 – MIT
 - Humanizer.Core 2.14.1 – MIT
-- Basic.Reference.Assemblies.Net80 1.7.9 – MIT
+- Basic.Reference.Assemblies.Net100 1.8.11 – MIT
 - .NET-Bibliotheken 8.0.0 – MIT
 - JetBrains Mono NL 2.304 (JetBrains Mono) – SIL Open Font License 1.1
 

@@ -1,3 +1,8 @@
+SharpLab 1.0.21
+
+- SharpLab läuft jetzt auf .NET 10 und der integrierte Compiler versteht C# 14.
+- Du musst nichts nachinstallieren: .NET 10 ist jetzt in SharpLab enthalten. Die Datei ist dadurch größer.
+
 SharpLab 1.0.20
 
 - Neuer Reiter „Freie Aufgaben“: 36 Aufgaben in den Schwierigkeiten Leicht, Mittel und Schwer, unabhängig vom Lernpfad.

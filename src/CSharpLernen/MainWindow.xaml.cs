@@ -529,7 +529,7 @@ public partial class MainWindow : Window
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
         Status("⏳ Kompiliere …", "TextMittel");
-        LogZeile($"Kompiliere {CodeAusfuehrer.Dateiname} ({Editor.Document.LineCount} Zeilen) · C# 12 · .NET 8 · implizite usings: System, System.Collections.Generic, System.IO, System.Linq, …");
+        LogZeile($"Kompiliere {CodeAusfuehrer.Dateiname} ({Editor.Document.LineCount} Zeilen) · C# 14 · .NET 10 · implizite usings: System, System.Collections.Generic, System.IO, System.Linq, …");
         if (eingaben.Count > 0) LogZeile($"Vorab-Eingaben: {eingaben.Count} Zeile(n)");
 
         var uhr = Stopwatch.StartNew();

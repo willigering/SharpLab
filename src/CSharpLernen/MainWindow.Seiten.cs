@@ -258,7 +258,7 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
                      ("Du schreibst C#-Code", "Das ist der Quellcode in der Datei Program.cs."),
                      ("Der Compiler prüft und übersetzt", "Roslyn prüft die Grammatik (Syntax) und die Typen. Findet er Fehler, siehst du sie im Tab „Fehler“ – das Programm startet dann gar nicht."),
                      ("Zwischencode (IL)", "Ist alles in Ordnung, entsteht eine .NET-Assembly mit Zwischencode (IL) – hier direkt im Arbeitsspeicher."),
-                     ("Die .NET-Laufzeit führt aus", ".NET 8 übersetzt den Zwischencode in Maschinencode und startet dein Programm. Die Ausgabe erscheint im Tab „Ausgabe“."),
+                     ("Die .NET-Laufzeit führt aus", ".NET 10 übersetzt den Zwischencode in Maschinencode und startet dein Programm. Die Ausgabe erscheint im Tab „Ausgabe“."),
                  })
         {
             var g = new Grid { Margin = new Thickness(0, 0, 0, 12) };
@@ -284,7 +284,7 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
         foreach (var (k, v) in new[]
                  {
                      ("Compiler", $"Roslyn (Microsoft.CodeAnalysis.CSharp) {CodeAusfuehrer.RoslynVersion}"),
-                     ("Sprachversion", "C# 12"),
+                     ("Sprachversion", "C# 14"),
                      ("Laufzeit", $".NET {Environment.Version}"),
                      ("Programmart", "Konsolen-App · Top-Level-Anweisungen und klassisches static void Main"),
                      ("Implizite usings", "System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks"),

@@ -6,8 +6,6 @@ https://github.com/willigering/SharpLab
 2. SharpLab.exe doppelklicken.
 3. Falls Windows SmartScreen warnt: Prüfe Downloadquelle und SHA-256-Prüfsumme.
    Die Anwendung ist derzeit nicht digital signiert. Sicherheitswarnungen nicht ungeprüft umgehen.
-4. Falls Windows meldet, dass .NET fehlt: die ".NET Desktop Runtime" (Version 8 oder neuer)
-   von https://dotnet.microsoft.com/de-de/download installieren.
 
 Tasten: F5 ausführen, Umschalt+F5 stoppen, F6 Übung prüfen, Strg+S speichern.
 Fortschritt: %AppData%\CSharpLernen\fortschritt.json
