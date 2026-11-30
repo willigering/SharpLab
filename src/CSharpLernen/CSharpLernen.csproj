@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>disable</Nullable>
@@ -10,7 +10,7 @@
     <RootNamespace>CSharpLernen</RootNamespace>
     <AssemblyName>SharpLab</AssemblyName>
     <ApplicationIcon>Ressourcen\app.ico</ApplicationIcon>
-    <Version>1.0.20</Version>
+    <Version>1.0.21</Version>
     <Product>SharpLab – Der interaktive C#-Trainer</Product>
     <Title>SharpLab</Title>
     <Authors>Willi Gering</Authors>

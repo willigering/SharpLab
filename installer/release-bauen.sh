@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Baut SharpLab-Windows.zip (portabel, für das Auto-Update) und SharpLab-Setup.exe samt .sha256.
 # Aufruf aus dem Projektordner:  installer/release-bauen.sh <Ausgabeordner>
-# Benötigt: .NET 8 SDK, NSIS (makensis), python3.
+# Benötigt: .NET 10 SDK, NSIS (makensis), python3.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mkdir -p "${1:-$ROOT/release}" && cd "${1:-$ROOT/release}" && pwd)"

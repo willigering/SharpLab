@@ -1,5 +1,5 @@
-; .NET-8-Desktop-Runtime-Prüfung für SharpLab.nsi (eigene Datei, damit sie testbar ist: dotnet-pruefen-test.nsi)
-; Prüft, ob die .NET Desktop Runtime 8 oder neuer (x64) vorhanden ist. Ergebnis in $R9: 1 = ja, 0 = nein.
+; .NET-10-Desktop-Runtime-Prüfung für SharpLab.nsi (eigene Datei, damit sie testbar ist: dotnet-pruefen-test.nsi)
+; Prüft, ob die .NET Desktop Runtime 10 oder neuer (x64) vorhanden ist. Ergebnis in $R9: 1 = ja, 0 = nein.
 Function DotnetPruefen
   StrCpy $R9 0
   ; 1) Registry (64- und 32-Bit-Ansicht)
@@ -23,7 +23,7 @@ Function DotnetPruefen
     ${DoWhile} $R7 != ""
       ${If} ${FileExists} "$R8\$R7\*.dll"
         Push $R7
-        Call IstAbVersion8
+        Call IstAbVersion10
         Pop $R5
         ${If} $R5 == 1
           StrCpy $R9 1
@@ -44,7 +44,7 @@ Function DotnetRegistry
       ${Break}
     ${EndIf}
     Push $R7
-    Call IstAbVersion8
+    Call IstAbVersion10
     Pop $R5
     ${If} $R5 == 1
       StrCpy $R9 1
@@ -54,12 +54,12 @@ Function DotnetRegistry
   ${Loop}
 FunctionEnd
 
-; Stack: "8.0.11" → 1 (Hauptversion >= 8), sonst 0
-Function IstAbVersion8
+; Stack: "10.0.0" → 1 (Hauptversion >= 10), sonst 0
+Function IstAbVersion10
   Exch $0
   Push $1
   ${WordFind} $0 "." "+1" $1
-  IntCmp $1 8 ja nein ja
+  IntCmp $1 10 ja nein ja
   ja:
     StrCpy $0 1
     Goto fertig

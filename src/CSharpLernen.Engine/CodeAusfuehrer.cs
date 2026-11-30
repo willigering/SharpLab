@@ -26,7 +26,7 @@ public static class CodeAusfuehrer
 {
     public const string Dateiname = "Program.cs";
 
-    internal static readonly CSharpParseOptions ParseOptionen = new(LanguageVersion.CSharp12, DocumentationMode.None);
+    internal static readonly CSharpParseOptions ParseOptionen = new(LanguageVersion.CSharp14, DocumentationMode.None);
 
     /// <summary>Wie die impliziten usings einer .NET-8-Konsolen-App in Visual Studio.</summary>
     internal const string GlobaleUsings = """
@@ -40,7 +40,7 @@ global using System.Threading.Tasks;
 """;
 
     internal static readonly Lazy<List<MetadataReference>> Referenzen =
-        new(() => Basic.Reference.Assemblies.Net80.References.All.Cast<MetadataReference>().ToList());
+        new(() => Basic.Reference.Assemblies.Net100.References.All.Cast<MetadataReference>().ToList());
 
     static readonly SyntaxTree UsingsBaum = CSharpSyntaxTree.ParseText(GlobaleUsings, ParseOptionen, "GlobalUsings.cs", Encoding.UTF8);
     static readonly SyntaxTree WaechterBaum = CSharpSyntaxTree.ParseText(WaechterEinbau.Quelltext, ParseOptionen, "Waechter.cs", Encoding.UTF8);

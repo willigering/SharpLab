@@ -277,8 +277,8 @@
                                 <TextBlock x:Name="PruefenText" Text="Prüfen" />
                             </StackPanel>
                         </Button>
-                        <ComboBox x:Name="FrameworkAuswahl" Grid.Column="3" Width="116" FontSize="11.5" Margin="8,0,0,0" SelectedIndex="0" ToolTip="Der integrierte Compiler verwendet .NET 8 und C# 12.">
-                            <ComboBoxItem Content=".NET 8 (C#)" />
+                        <ComboBox x:Name="FrameworkAuswahl" Grid.Column="3" Width="116" FontSize="11.5" Margin="8,0,0,0" SelectedIndex="0" ToolTip="Der integrierte Compiler verwendet .NET 10 und C# 14.">
+                            <ComboBoxItem Content=".NET 10 (C#)" />
                         </ComboBox>
                     </Grid>
 

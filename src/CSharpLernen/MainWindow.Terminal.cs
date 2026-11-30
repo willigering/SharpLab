@@ -116,8 +116,8 @@ public partial class MainWindow
                 <Project Sdk="Microsoft.NET.Sdk">
                   <PropertyGroup>
                     <OutputType>Exe</OutputType>
-                    <TargetFramework>net8.0</TargetFramework>
-                    <LangVersion>12.0</LangVersion>
+                    <TargetFramework>net10.0</TargetFramework>
+                    <LangVersion>14.0</LangVersion>
                     <ImplicitUsings>enable</ImplicitUsings>
                     <AssemblyName>SharpLabProgramm</AssemblyName>
                     <PublishSingleFile>true</PublishSingleFile>

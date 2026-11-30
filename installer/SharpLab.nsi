@@ -25,8 +25,8 @@ RequestExecutionLevel user
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\SharpLab"
 !define APP_KEY    "Software\Gering Digital\SharpLab"
 !define WEB       "https://github.com/willigering/SharpLab"
-!define DOTNET_DIREKT "https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe"
-!define DOTNET_SEITE  "https://dotnet.microsoft.com/download/dotnet/8.0"
+!define DOTNET_DIREKT "https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe"
+!define DOTNET_SEITE  "https://dotnet.microsoft.com/download/dotnet/10.0"
 
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
@@ -111,7 +111,7 @@ Function .onInit
   ; Upgrade: den bisherigen Installationsordner verwenden (InstallDirRegKey); sonst Standard.
   Call DotnetPruefen
   ${If} $R9 == 0
-    MessageBox MB_YESNO|MB_ICONINFORMATION "SharpLab braucht die kostenlose „.NET 8 Desktop Runtime“ von Microsoft, und die ist auf diesem Computer noch nicht installiert.$\r$\n$\r$\nSoll der Download von Microsoft jetzt im Browser starten? Installiere die Runtime einfach nebenbei – SharpLab wird trotzdem schon eingerichtet.$\r$\n$\r$\n(Download-Seite: ${DOTNET_SEITE})" /SD IDNO IDNO weiter
+    MessageBox MB_YESNO|MB_ICONINFORMATION "SharpLab braucht die kostenlose „.NET 10 Desktop Runtime“ von Microsoft, und die ist auf diesem Computer noch nicht installiert.$\r$\n$\r$\nSoll der Download von Microsoft jetzt im Browser starten? Installiere die Runtime einfach nebenbei – SharpLab wird trotzdem schon eingerichtet.$\r$\n$\r$\n(Download-Seite: ${DOTNET_SEITE})" /SD IDNO IDNO weiter
     ExecShell "open" "${DOTNET_DIREKT}"
     weiter:
   ${EndIf}
