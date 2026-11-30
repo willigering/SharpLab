@@ -300,6 +300,7 @@
                                     <Button x:Name="ExeExportKnopf" Content="EXE exportieren …" Click="ExeExport_Click"
                                             Style="{StaticResource RandKnopf}" FontSize="11.5" Margin="6,0,0,0" Padding="8,5"
                                             ToolTip="Erstellt eine Windows-x64-EXE mit eingebetteter Laufzeit. Benötigt ein .NET SDK." />
+                                    <ProgressBar x:Name="ExportBalken" Minimum="0" Maximum="100" Value="0" Width="110" Height="6" VerticalAlignment="Center" Margin="8,0,0,0" Visibility="Collapsed" ToolTip="Fortschritt des EXE-Exports" />
                                     <Button Content=".NET SDK" Click="SdkDownload_Click" Style="{StaticResource GeisterKnopf}"
                                             FontSize="11.5" Padding="8,5" Margin="4,0,0,0"
                                             ToolTip="Offizielle Microsoft-Downloadseite für das .NET 10 SDK öffnen" />
