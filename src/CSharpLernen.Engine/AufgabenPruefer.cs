@@ -73,7 +73,7 @@ public static class AufgabenPruefer
                     };
             }
 
-            var vergleich = Vergleichen(t.Erwartet, lauf.Ausgabe, aufgabe.Vergleich == "lenient", GrossKleinWichtig(aufgabe));
+            var vergleich = Vergleichen(t.Erwartet, lauf.Ausgabe, aufgabe.Vergleich == "lenient", GrossKleinWichtig(aufgabe), SatzzeichenWichtig(aufgabe));
             if (!vergleich.Gleich)
             {
                 return new Pruefergebnis
@@ -129,7 +129,14 @@ public static class AufgabenPruefer
         return Regex.IsMatch(text, muster);
     }
 
-    public static Vergleichsergebnis Vergleichen(string erwartet, string tatsaechlich, bool nachsichtig, bool grossKleinStreng = false)
+    /// <summary>
+    /// Sind Satzzeichen in der Aufgabe selbst das Thema (Komma, Trennzeichen, Doppelpunkt …)? Dann zählen sie als Fehler;
+    /// sonst darf jedes Satzzeichen fehlen oder anders sein.
+    /// </summary>
+    public static bool SatzzeichenWichtig(Aufgabe aufgabe) =>
+        Regex.IsMatch(aufgabe.Aufgabentext, @"Komma|Trennzeichen|getrennt|Semikolon|Doppelpunkt|Bindestrich|Satzzeichen|Ausrufezeichen|Fragezeichen|Anführungszeichen|Klammer|\bPunkt\b");
+
+    public static Vergleichsergebnis Vergleichen(string erwartet, string tatsaechlich, bool nachsichtig, bool grossKleinStreng = false, bool satzzeichenStreng = false)
     {
         var e = Zeilen(erwartet);
         var t = Zeilen(tatsaechlich);
@@ -148,7 +155,7 @@ public static class AufgabenPruefer
                     // Nur Kleinigkeiten anders (Leerzeichen, Satzzeichen am Ende, Tippfehler)? Dann gilt es als richtig.
                     int locker = -1; string? lockerHinweis = null;
                     for (int j = pos; j < t.Count && locker < 0; j++)
-                        if (LockerEndet(e[i], t[j], out lockerHinweis, grossKleinStreng)) locker = j;
+                        if (LockerEndet(e[i], t[j], out lockerHinweis, grossKleinStreng, satzzeichenStreng)) locker = j;
                     if (locker >= 0)
                     {
                         schoenheit ??= $"In Zeile {i + 1} {lockerHinweis}";
@@ -175,7 +182,7 @@ public static class AufgabenPruefer
                 for (int i = 0; i < eOrig.Count && alleOk; i++)
                 {
                     if (eOrig[i] == tOrig[i]) continue;
-                    if (ZeileAehnlich(eOrig[i], tOrig[i], out string? h, true, grossKleinStreng)) erste ??= $"In Zeile {i + 1} {h}";
+                    if (ZeileAehnlich(eOrig[i], tOrig[i], out string? h, true, grossKleinStreng, satzzeichenStreng)) erste ??= $"In Zeile {i + 1} {h}";
                     else alleOk = false;
                 }
                 if (alleOk) return new(true, "", erste ?? "Bei den Leerzeilen weicht deine Ausgabe vom Beispiel ab.");
@@ -214,7 +221,7 @@ public static class AufgabenPruefer
     /// Ist die Zeile „fast richtig“? Erlaubt: Leerzeichen anders, am Ende . statt ! (oder umgekehrt, oder weggelassen)
     /// und ein kleiner Tippfehler in Wörtern. Streng bleiben: Zahlen, Groß-/Kleinschreibung, kurze Zeilen.
     /// </summary>
-    internal static bool ZeileAehnlich(string erwartet, string tatsaechlich, out string? hinweis, bool mitBeispiel = true, bool grossKleinStreng = false)
+    internal static bool ZeileAehnlich(string erwartet, string tatsaechlich, out string? hinweis, bool mitBeispiel = true, bool grossKleinStreng = false, bool satzzeichenStreng = false)
     {
         hinweis = null;
         string e = OhneLeer(erwartet), t = OhneLeer(tatsaechlich);
@@ -224,7 +231,7 @@ public static class AufgabenPruefer
         if (e == t) { hinweis = leerHinweis + beispiel; return true; }
 
         // Satzzeichen (. , ! ? : ; Anführungszeichen, Klammern) dürfen überall fehlen oder anders sein.
-        string e2 = OhneSatzzeichen(e), t2 = OhneSatzzeichen(t);
+        string e2 = OhneSatzzeichen(e, satzzeichenStreng), t2 = OhneSatzzeichen(t, satzzeichenStreng);
         if (e2.Length > 0 && string.Equals(e2, t2, StringComparison.Ordinal))
         {
             hinweis = "weicht ein Satzzeichen ab oder fehlt (zum Beispiel . , ! ?)" + beispiel;
@@ -242,7 +249,7 @@ public static class AufgabenPruefer
         // Kleiner Tippfehler (auch vertauschte Buchstaben): Zahlen und Rechenzeichen müssen exakt gleich sein, sehr kurze Zeilen sind streng.
         if (e2.Length >= 5 && KeineBuchstaben(e2) == KeineBuchstaben(t2))
         {
-            string a = grossKleinStreng ? e2 : e2.ToLowerInvariant(), b = grossKleinStreng ? t2 : t2.ToLowerInvariant();
+            string a = e2, b = t2;
             // Bewusst knapp: Zu großzügig würden verschiedene Wörter (gültig/ungültig, Namen) als „Tippfehler“ durchgehen.
             int erlaubt = e2.Length > 24 ? 2 : 1;
             bool nurGrossKlein = string.Equals(e2, t2, StringComparison.OrdinalIgnoreCase);
@@ -256,7 +263,7 @@ public static class AufgabenPruefer
     }
 
     /// <summary>Für den nachsichtigen Vergleich: endet die Zeile (vor einer Eingabeaufforderung) „fast“ wie erwartet?</summary>
-    static bool LockerEndet(string erwartet, string zeile, out string? hinweis, bool grossKleinStreng = false)
+    static bool LockerEndet(string erwartet, string zeile, out string? hinweis, bool grossKleinStreng = false, bool satzzeichenStreng = false)
     {
         hinweis = null;
         string e = OhneLeer(erwartet);
@@ -265,14 +272,14 @@ public static class AufgabenPruefer
         for (int laenge = Math.Min(t.Length, e.Length + 1); laenge >= Math.Max(1, e.Length - 2); laenge--)
         {
             string ende = t[^laenge..];
-            if (ZeileAehnlich(erwartet, ende, out hinweis, mitBeispiel: false, grossKleinStreng: grossKleinStreng)) return true;
+            if (ZeileAehnlich(erwartet, ende, out hinweis, mitBeispiel: false, grossKleinStreng: grossKleinStreng, satzzeichenStreng: satzzeichenStreng)) return true;
         }
         return false;
     }
 
     static readonly Regex Satzzeichen = new(@"[!?:;""'«»„“”‚‘’()\[\]…]|(?<!\d)[.,]|[.,](?!\d)");
     /// <summary>Entfernt Satzzeichen, außer Punkt/Komma zwischen Ziffern (Dezimalzahlen) – Zahlen bleiben damit unverändert.</summary>
-    static string OhneSatzzeichen(string s) => Satzzeichen.Replace(s, "");
+    static string OhneSatzzeichen(string s, bool streng = false) => streng ? s.TrimEnd('.', '!') : Satzzeichen.Replace(s, "");
     /// <summary>Alles außer Buchstaben (Zahlen, Rechenzeichen, Satzzeichen): muss bei Tippfehler-Toleranz identisch sein.</summary>
     static string KeineBuchstaben(string s) => new(s.Where(c => !char.IsLetter(c)).ToArray());
 

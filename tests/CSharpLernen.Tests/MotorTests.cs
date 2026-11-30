@@ -273,4 +273,15 @@ namespace MeinProgramm
         Assert.True(AufgabenPruefer.GrossKleinWichtig(mitMethode));
         Assert.False(AufgabenPruefer.GrossKleinWichtig(normal));
     }
+
+    [Fact]
+    public void Satzzeichen_sind_streng_wenn_die_Aufgabe_sie_prueft()
+    {
+        Assert.True(AufgabenPruefer.SatzzeichenWichtig(new Aufgabe { Aufgabentext = "Getrennt durch Komma. Nach dem letzten Teiler steht kein Komma." }));
+        Assert.False(AufgabenPruefer.SatzzeichenWichtig(new Aufgabe { Aufgabentext = "Begrüße den Nutzer." }));
+        Assert.False(AufgabenPruefer.Vergleichen("1, 2, 3", "1, 2, 3,", false, satzzeichenStreng: true).Gleich);
+        Assert.True(AufgabenPruefer.Vergleichen("1, 2, 3", "1, 2, 3,", false).Gleich);
+        // Der Punkt am Ende bleibt auch im strengen Modus nur ein Hinweis
+        Assert.True(AufgabenPruefer.Vergleichen("Hallo!", "Hallo.", false, satzzeichenStreng: true).Gleich);
+    }
 }
