@@ -243,8 +243,10 @@ public static class AufgabenPruefer
         if (e2.Length >= 5 && KeineBuchstaben(e2) == KeineBuchstaben(t2))
         {
             string a = grossKleinStreng ? e2 : e2.ToLowerInvariant(), b = grossKleinStreng ? t2 : t2.ToLowerInvariant();
-            int erlaubt = e2.Length > 24 ? 3 : e2.Length >= 12 ? 2 : 1;
-            if (a != b && Abstand(a, b, erlaubt) <= erlaubt)
+            // Bewusst knapp: Zu großzügig würden verschiedene Wörter (gültig/ungültig, Namen) als „Tippfehler“ durchgehen.
+            int erlaubt = e2.Length > 24 ? 2 : 1;
+            bool nurGrossKlein = string.Equals(e2, t2, StringComparison.OrdinalIgnoreCase);
+            if (a != b && !nurGrossKlein && Abstand(a, b, erlaubt) <= erlaubt)
             {
                 hinweis = "steckt ein kleiner Tippfehler" + beispiel;
                 return true;
