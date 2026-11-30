@@ -1,3 +1,7 @@
+SharpLab 1.0.22
+
+- Beim EXE-Export zeigt jetzt ein Fortschrittsbalken, wie weit der Build ist.
+
 SharpLab 1.0.21
 
 - SharpLab läuft jetzt auf .NET 10 und der integrierte Compiler versteht C# 14.

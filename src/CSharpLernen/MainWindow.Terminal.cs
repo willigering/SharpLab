@@ -104,6 +104,8 @@ public partial class MainWindow
         string code = Editor.Text;
         string ordner = null;
         ExeExportKnopf.IsEnabled = false;
+        ExportBalken.Value = 5;
+        ExportBalken.Visibility = Visibility.Visible;
         try
         {
             ordner = Directory.CreateTempSubdirectory("SharpLab-Exe-").FullName;
@@ -143,7 +145,21 @@ public partial class MainWindow
                 start.ArgumentList.Add(arg);
 
             using var prozess = Process.Start(start) ?? throw new InvalidOperationException("Das .NET SDK konnte nicht gestartet werden.");
-            var ausgabe = prozess.StandardOutput.ReadToEndAsync();
+            var ausgabeText = new System.Text.StringBuilder();
+            int pfeile = 0;
+            var ausgabe = Task.Run(async () =>
+            {
+                string zeile;
+                while ((zeile = await prozess.StandardOutput.ReadLineAsync()) != null)
+                {
+                    ausgabeText.AppendLine(zeile);
+                    double ziel = 0;
+                    if (zeile.Contains(" -> ")) ziel = ++pfeile == 1 ? 65 : 90;
+                    else if (zeile.Contains("estor", StringComparison.OrdinalIgnoreCase) || zeile.Contains("iederherstell", StringComparison.OrdinalIgnoreCase)) ziel = 30;
+                    if (ziel > 0) Dispatcher.Invoke(() => { if (ziel > ExportBalken.Value) ExportBalken.Value = ziel; });
+                }
+                return ausgabeText.ToString();
+            });
             var fehler = prozess.StandardError.ReadToEndAsync();
             await prozess.WaitForExitAsync();
             LogZeile(await ausgabe);
@@ -166,6 +182,7 @@ public partial class MainWindow
             {
                 try { File.Delete(temporaer); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             }
+            ExportBalken.Value = 100;
             Status("EXE gespeichert: " + Path.GetFileName(dlg.FileName), "Gruen");
         }
         catch (Exception ex)
@@ -181,6 +198,8 @@ public partial class MainWindow
         {
             TemporaerenOrdnerLoeschen(ordner);
             ExeExportKnopf.IsEnabled = true;
+            ExportBalken.Visibility = Visibility.Collapsed;
+            ExportBalken.Value = 0;
         }
     }
 
