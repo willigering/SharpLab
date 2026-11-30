@@ -287,6 +287,26 @@ public partial class MainWindow : Window
         notizSeite.EditorUebernehmen();
     }
 
+    async void AusgabeAlsNotiz_Click(object sender, RoutedEventArgs e)
+    {
+        string alles = AusgabeBox.Text;
+        string auswahl = AusgabeBox.SelectedText;
+        if (alles.Length == 0)
+        {
+            await DialogService.ShowAsync("Als Notiz speichern", "Die Konsole ist leer.");
+            return;
+        }
+
+        var antwort = await DialogService.ShowAsync("Als Notiz speichern",
+            auswahl.Length > 0 ? "Welchen Teil der Konsolenausgabe möchtest du übernehmen?"
+                : "Markiere Text in der Konsole, um nur einen Ausschnitt zu übernehmen.",
+            DialogKind.Frage, "Alles", auswahl.Length > 0 ? "Auswahl" : null, cancelText: "Abbrechen");
+        if (antwort == DialogAntwort.Abgebrochen) return;
+
+        NavNotizen.IsChecked = true;
+        notizSeite.NeueNotiz(antwort == DialogAntwort.Sekundaer ? auswahl : alles);
+    }
+
     void Speichern_Click(object sender, RoutedEventArgs e) => Speichern();
     void Rueckgaengig_Click(object sender, RoutedEventArgs e) { Editor.Undo(); Editor.Focus(); }
     void Wiederholen_Click(object sender, RoutedEventArgs e) { Editor.Redo(); Editor.Focus(); }

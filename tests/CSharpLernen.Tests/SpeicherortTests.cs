@@ -44,6 +44,21 @@ public sealed class SpeicherortTests : IDisposable
     }
 
     [Fact]
+    public void SpielwiesenVorlageWirdLokalGespeichert()
+    {
+        var fortschritt = Fortschritt.AusJson("""{"Code":{"spielwiese":"eigener Code"}}""");
+        Assert.True(fortschritt.SpielwieseTopLevel);
+
+        fortschritt.SpielwieseTopLevel = false;
+        fortschritt.Speichern();
+
+        var geladen = Fortschritt.Laden();
+        Assert.False(geladen.SpielwieseTopLevel);
+        Assert.Equal("eigener Code", geladen.Code["spielwiese"]);
+        Assert.DoesNotContain(nameof(Fortschritt.SpielwieseTopLevel), geladen.LernstandJson());
+    }
+
+    [Fact]
     public void EigeneProjekteUndCodeBleibenBeimNeuladenGetrennt()
     {
         var fortschritt = Fortschritt.AusJson("""{"Code":{"spielwiese":"alter Code"}}""");
