@@ -494,6 +494,7 @@ public partial class MainWindow
             leiste.Children.Add(Abstand(Ui.Knopf("Fehler anzeigen", (_, _) => TabFehler.IsChecked = true, false, "\uEA39")));
         }
         if (leiste.Children.Count > 0) sp.Children.Add(leiste);
+        KiBereichAnhaengen(sp, r, aufgabe, Editor.Text);
 
         var rahmen = new Border
         {

@@ -1,3 +1,9 @@
+SharpLab 1.0.23
+
+- Bei falschen Antworten kannst du die KI um Hilfe bitten: erst eine Erklärung mit Hinweis, danach auf Wunsch die Lösung. Dafür werden Aufgabe, dein Code und die Ausgabe an eine KI (OpenAI) gesendet.
+- Die Prüfung ist noch nachsichtiger: Fehlende oder andere Satzzeichen überall im Text sowie Groß-/Kleinschreibung zählen nicht mehr als Fehler, es gibt nur einen freundlichen Hinweis. Bei Aufgaben, die Groß-/Kleinschreibung selbst prüfen, bleibt sie streng.
+- Vertauschte Buchstaben und etwas längere Wörter mit Tippfehler gelten ebenfalls als richtig.
+
 SharpLab 1.0.22
 
 - Beim EXE-Export zeigt jetzt ein Fortschrittsbalken, wie weit der Build ist.

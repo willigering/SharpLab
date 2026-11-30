@@ -172,8 +172,12 @@ namespace MeinProgramm
     {
         Assert.True(AufgabenPruefer.Vergleichen("A\nB", "A\r\nB  \r\n\r\n", false).Gleich);
         var v = AufgabenPruefer.Vergleichen("Hallo Welt", "hallo welt", false);
-        Assert.False(v.Gleich);
-        Assert.Contains("Groß", v.Erklaerung);
+        Assert.True(v.Gleich);
+        Assert.Contains("Groß", v.Schoenheitshinweis);
+        // Geht es in der Aufgabe um Groß-/Kleinschreibung, bleibt sie streng
+        var streng = AufgabenPruefer.Vergleichen("Hallo Welt", "hallo welt", false, grossKleinStreng: true);
+        Assert.False(streng.Gleich);
+        Assert.Contains("Groß", streng.Erklaerung);
         Assert.True(AufgabenPruefer.Vergleichen("Hallo Anna!", "Wie heißt du? Hallo Anna!", true).Gleich);
     }
 
@@ -192,9 +196,10 @@ namespace MeinProgramm
         // Leerzeilen dazwischen sind ebenfalls nur Kosmetik
         Assert.True(AufgabenPruefer.Vergleichen("A\nB", "A\n\nB", false).Gleich);
 
-        // Streng bleibt: andere Zeichen, Groß-/Kleinschreibung, Zeilenumbrüche
-        Assert.False(AufgabenPruefer.Vergleichen("Hallo", "Hallo?", false).Gleich);
-        Assert.False(AufgabenPruefer.Vergleichen("Hallo", "hallo", false).Gleich);
+        // Satzzeichen und Groß-/Kleinschreibung zählen nur als Hinweis, Zeilenumbrüche bleiben streng
+        Assert.True(AufgabenPruefer.Vergleichen("Hallo", "Hallo?", false).Gleich);
+        Assert.True(AufgabenPruefer.Vergleichen("Hallo", "hallo", false).Gleich);
+        Assert.False(AufgabenPruefer.Vergleichen("Hallo", "hallo", false, grossKleinStreng: true).Gleich);
         Assert.False(AufgabenPruefer.Vergleichen("A B", "A\nB", false).Gleich);
         Assert.Null(AufgabenPruefer.Vergleichen("A\nB", "A\nB", false).Schoenheitshinweis);
     }
@@ -231,14 +236,41 @@ namespace MeinProgramm
         Assert.True(t.Gleich);
         Assert.Contains("Tippfehler", t.Schoenheitshinweis);
 
-        // Zahlen, kurze Wörter und Groß-/Kleinschreibung bleiben streng
+        // Zahlen und kurze Wörter bleiben streng
         Assert.False(AufgabenPruefer.Vergleichen("Level 13", "Level 12", false).Gleich);
         Assert.False(AufgabenPruefer.Vergleichen("Rot", "Rat", false).Gleich);
         Assert.False(AufgabenPruefer.Vergleichen("gerade", "ungerade", false).Gleich);
         Assert.False(AufgabenPruefer.Vergleichen("Zahl ist gerade.", "Zahl ist ungerade.", false).Gleich);
-        Assert.False(AufgabenPruefer.Vergleichen("Hallo Welt", "hallo welt", false).Gleich);
+        Assert.False(AufgabenPruefer.Vergleichen("Hallo Welt", "hallo welt", false, grossKleinStreng: true).Gleich);
         Assert.False(AufgabenPruefer.Vergleichen("True", "False", false).Gleich);
+        Assert.False(AufgabenPruefer.Vergleichen("Preis: 3,5 Euro", "Preis: 35 Euro", false).Gleich);
+        Assert.False(AufgabenPruefer.Vergleichen("Wert: -5", "Wert: 5", false).Gleich);
 
         Assert.True(AufgabenPruefer.Vergleichen("Hallo Anna!", "Wie heißt du? Hallo Anna.", true).Gleich);
+    }
+    [Fact]
+    public void Satzzeichen_ueberall_und_vertauschte_Buchstaben_sind_nur_ein_Hinweis()
+    {
+        var mitte = AufgabenPruefer.Vergleichen("Hallo, Welt! Wie geht's?", "Hallo Welt Wie gehts", false);
+        Assert.True(mitte.Gleich);
+        Assert.Contains("Satzzeichen", mitte.Schoenheitshinweis);
+
+        var tausch = AufgabenPruefer.Vergleichen("Willkommen zurück", "Willkomemn zurück", false);
+        Assert.True(tausch.Gleich);
+        Assert.Contains("Tippfehler", tausch.Schoenheitshinweis);
+
+        var gemischt = AufgabenPruefer.Vergleichen("Hallo, Welt!", "hallo welt", false);
+        Assert.True(gemischt.Gleich);
+    }
+
+    [Fact]
+    public void Gross_Klein_ist_streng_wenn_die_Aufgabe_es_prueft()
+    {
+        var gross = new Aufgabe { Aufgabentext = "Gib den Namen in Großbuchstaben aus." };
+        var normal = new Aufgabe { Aufgabentext = "Begrüße den Nutzer." };
+        var mitMethode = new Aufgabe { Loesung = "Console.WriteLine(name.ToUpper());" };
+        Assert.True(AufgabenPruefer.GrossKleinWichtig(gross));
+        Assert.True(AufgabenPruefer.GrossKleinWichtig(mitMethode));
+        Assert.False(AufgabenPruefer.GrossKleinWichtig(normal));
     }
 }
