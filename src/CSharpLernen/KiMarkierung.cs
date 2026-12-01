@@ -11,6 +11,7 @@ namespace CSharpLernen;
 /// </summary>
 sealed class KiMarkierung : DocumentColorizingTransformer, IBackgroundRenderer
 {
+    static readonly Brush Abgedunkelt = Ui.Farbe("#FF4F5663");
     static readonly Brush Flaeche = Ui.Farbe("#40FFC857");
     readonly TextEditor editor;
     HashSet<int> zeilen = new();
@@ -70,6 +71,6 @@ sealed class KiMarkierung : DocumentColorizingTransformer, IBackgroundRenderer
     protected override void ColorizeLine(ICSharpCode.AvalonEdit.Document.DocumentLine line)
     {
         if (!abdunkeln || zeilen.Count == 0 || zeilen.Contains(line.LineNumber) || line.Length == 0) return;
-        ChangeLinePart(line.Offset, line.EndOffset, e => e.TextRunProperties.SetForegroundOpacity(0.3));
+        ChangeLinePart(line.Offset, line.EndOffset, e => e.TextRunProperties.SetForegroundBrush(Abgedunkelt));
     }
 }
