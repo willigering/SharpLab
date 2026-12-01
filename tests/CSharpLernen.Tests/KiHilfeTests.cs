@@ -21,6 +21,16 @@ public class KiHilfeTests
     }
 
     [Fact]
+    public void Json_enthaelt_Hinweisstufe_und_bisherige_Hinweise()
+    {
+        var o = JsonNode.Parse(KiHilfe.Json(Anfrage() with { Stufe = 2, Bisher = "1: Schau auf die Ausgabe." }))!.AsObject();
+        Assert.Equal(2, (int)o["level"]!);
+        Assert.Equal("1: Schau auf die Ausgabe.", (string)o["previous"]!);
+        Assert.Equal(1, (int)JsonNode.Parse(KiHilfe.Json(Anfrage()))!["level"]!);
+        Assert.Equal(5, (int)JsonNode.Parse(KiHilfe.Json(Anfrage() with { Stufe = 99 }))!["level"]!);
+    }
+
+    [Fact]
     public void Lange_Texte_werden_gekuerzt()
     {
         string lang = new('a', KiHilfe.MaxCode + 500);
