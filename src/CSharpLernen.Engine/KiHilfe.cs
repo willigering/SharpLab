@@ -6,9 +6,9 @@ using System.Text.Json.Nodes;
 namespace CSharpLernen.Engine;
 
 /// <summary>Was an die KI-Hilfe gesendet wird: Aufgabe, Code des Nutzers, erwartete und tatsächliche Ausgabe, Meldung der Prüfung.</summary>
-public sealed record KiAnfrage(string Aufgabe, string Code, string Erwartet, string Ausgabe, string Meldung, bool MitLoesung, string AppVersion);
+public sealed record KiAnfrage(string Aufgabe, string Code, string Erwartet, string Ausgabe, string Meldung, bool MitLoesung, string AppVersion, int Stufe = 1, string Bisher = "");
 
-public sealed record KiErgebnis(bool Erfolg, string Text);
+public sealed record KiErgebnis(bool Erfolg, string Text, IReadOnlyList<int>? Zeilen = null);
 
 /// <summary>
 /// KI-Hilfe bei falschen Antworten. Die App spricht nie direkt mit OpenAI: Der Key liegt nur auf dem Server
@@ -31,7 +31,7 @@ public static class KiHilfe
         return t[..ende] + "\n[… gekürzt]";
     }
 
-    /// <summary>JSON wie vom Server erwartet: task, code, expected, actual, message, mode ("hint" oder "solution"), appVersion, website (Honeypot, leer).</summary>
+    /// <summary>JSON wie vom Server erwartet: task, code, expected, actual, message, mode ("hint" oder "solution"), level (Nummer des Hinweises), previous (bisherige Hinweise), appVersion, website (Honeypot, leer).</summary>
     public static string Json(KiAnfrage a) => new JsonObject
     {
         ["task"] = Kuerzen(a.Aufgabe, MaxText),
@@ -40,6 +40,8 @@ public static class KiHilfe
         ["actual"] = Kuerzen(a.Ausgabe, MaxText),
         ["message"] = Kuerzen(a.Meldung, MaxText),
         ["mode"] = a.MitLoesung ? "solution" : "hint",
+        ["level"] = Math.Clamp(a.Stufe, 1, 5),
+        ["previous"] = Kuerzen(a.Bisher, MaxText),
         ["appVersion"] = a.AppVersion,
         ["website"] = "",
     }.ToJsonString();
@@ -53,7 +55,7 @@ public static class KiHilfe
         return r;
     }
 
-    /// <summary>Wertet die Serverantwort aus ({"ok":true,"text":"…"} bzw. {"ok":false,"error":"…"}).</summary>
+    /// <summary>Wertet die Serverantwort aus ({"ok":true,"text":"…","lines":[3,4]} bzw. {"ok":false,"error":"…"}).</summary>
     public static KiErgebnis AntwortAuswerten(int status, string? body)
     {
         try
@@ -62,7 +64,13 @@ public static class KiHilfe
             {
                 bool ok = o["ok"] is JsonValue v && v.TryGetValue<bool>(out bool b) && b;
                 string? text = o["text"] is JsonValue t && t.TryGetValue<string>(out string? s) ? s : null;
-                if (ok && !string.IsNullOrWhiteSpace(text)) return new(true, text.Trim());
+                if (ok && !string.IsNullOrWhiteSpace(text))
+                {
+                    var zeilen = o["lines"] is JsonArray a
+                        ? a.Select(z => z is JsonValue v2 && v2.TryGetValue<int>(out int n) ? n : 0).Where(n => n > 0).Distinct().Take(60).ToList()
+                        : null;
+                    return new(true, text.Trim(), zeilen is { Count: > 0 } ? zeilen : null);
+                }
                 if (o["error"] is JsonValue e && e.TryGetValue<string>(out string? fehler) && !string.IsNullOrWhiteSpace(fehler))
                     return new(false, fehler);
             }

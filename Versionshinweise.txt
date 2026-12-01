@@ -1,3 +1,8 @@
+SharpLab 1.0.25
+
+- Die KI-Hilfe gibt zuerst nur einen kurzen Hinweis ohne Lösung. Danach fragt sie, ob du noch einen Hinweis (jeder etwas konkreter) oder die Lösung möchtest.
+- Die KI markiert im Editor die Zeilen, auf die sich ein Hinweis bezieht. Auf Wunsch werden die übrigen Zeilen abgedunkelt.
+
 SharpLab 1.0.24
 
 - Lektion 4, Aufgabe 8 (Bakterien): Die Ausgabe darf die Variable auch mit {bakterien} in den Text einbauen, nicht nur mit +.

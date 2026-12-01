@@ -7,11 +7,12 @@ namespace CSharpLernen;
 
 public partial class MainWindow
 {
+    KiMarkierung KiMark;
     static readonly HttpClient KiClient = new() { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
 
     /// <summary>
     /// Hängt unter ein nicht bestandenes Prüfergebnis den Bereich „KI um Hilfe bitten“:
-    /// erst Erklärung und Hinweis ohne Lösung, danach das Angebot, die Lösung zu zeigen.
+    /// erst ein Hinweis ohne Lösung; danach die Frage, ob noch ein Hinweis kommen oder die Lösung gezeigt werden soll.
     /// </summary>
     void KiBereichAnhaengen(StackPanel ziel, Pruefergebnis r, Aufgabe aufgabe, string code)
     {
@@ -21,21 +22,26 @@ public partial class MainWindow
         var leiste = new WrapPanel();
         var meldung = Ui.Text("", 11.5, "TextGedimmt", rand: new Thickness(0, 8, 0, 0));
         var antworten = new StackPanel();
-        Button hilfeKnopf = null, loesungKnopf = null;
+        Button hilfeKnopf = null;
+        StackPanel nachfrage = null;
+        int stufe = 0;
+        var bisher = new System.Text.StringBuilder();
+        CheckBox abdunkeln = null;
 
         async void Fragen(bool mitLoesung)
         {
             hilfeKnopf.IsEnabled = false;
-            if (loesungKnopf != null) loesungKnopf.IsEnabled = false;
+            if (nachfrage != null) { antworten.Children.Remove(nachfrage); nachfrage = null; }
             meldung.Foreground = Ui.B("TextGedimmt");
             meldung.Text = "Die KI denkt nach …";
+            if (mitLoesung) KiMark?.Loeschen();
             KiErgebnis ergebnis;
             try
             {
                 string ausgabe = r.TatsaechlicheAusgabe ?? r.Lauf?.Ausgabe ?? "";
                 string version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "?";
                 ergebnis = await KiHilfe.FragenAsync(KiClient,
-                    new KiAnfrage(aufgabe.Aufgabentext, code, r.ErwarteteAusgabe ?? "", ausgabe, r.Details, mitLoesung, version));
+                    new KiAnfrage(aufgabe.Aufgabentext, code, r.ErwarteteAusgabe ?? "", ausgabe, r.Details, mitLoesung, version, stufe + 1, bisher.ToString()));
             }
             catch (Exception ex)
             {
@@ -47,8 +53,8 @@ public partial class MainWindow
             {
                 meldung.Foreground = Ui.B("Rot");
                 meldung.Text = ergebnis.Text;
-                hilfeKnopf.IsEnabled = !mitLoesung;
-                if (loesungKnopf != null) loesungKnopf.IsEnabled = true;
+                if (stufe == 0) hilfeKnopf.IsEnabled = true;
+                else NachfrageZeigen();
                 return;
             }
 
@@ -61,17 +67,69 @@ public partial class MainWindow
                 {
                     Children =
                     {
-                        Ui.Text(mitLoesung ? "Lösungsvorschlag der KI" : "Hilfe von der KI", 11.5, "Akzent", FontWeights.SemiBold, new Thickness(0, 0, 0, 6)),
+                        Ui.Text(mitLoesung ? "Lösungsvorschlag der KI" : $"Hinweis {stufe + 1} von der KI", 11.5, "Akzent", FontWeights.SemiBold, new Thickness(0, 0, 0, 6)),
                         new TextBlock { Text = ergebnis.Text, FontFamily = Ui.UiSchrift, FontSize = 12, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap },
                     },
                 },
             });
             if (!mitLoesung)
             {
-                loesungKnopf = Ui.Knopf("Lösung zeigen", (_, _) => Fragen(true), false, "");
-                loesungKnopf.Margin = new Thickness(0, 10, 0, 0);
-                antworten.Children.Add(loesungKnopf);
+                MarkierungZeigen(ergebnis.Zeilen);
+                stufe++;
+                bisher.Append(stufe).Append(": ").AppendLine(ergebnis.Text);
+                if (stufe < 5) NachfrageZeigen();
+                else AngebotNurLoesung();
             }
+        }
+
+        void MarkierungZeigen(IReadOnlyList<int> zeilen)
+        {
+            if (KiMark == null) return;
+            if (zeilen == null || zeilen.Count == 0 || Editor.Text != code) { KiMark.Loeschen(); return; }
+            KiMark.Setzen(zeilen);
+            if (abdunkeln == null)
+            {
+                abdunkeln = new CheckBox
+                {
+                    Content = "Übrige Zeilen abdunkeln", Foreground = Ui.B("TextGedimmt"), FontSize = 11.5,
+                    Margin = new Thickness(0, 8, 0, 0), IsChecked = KiMark.Abdunkeln,
+                };
+                abdunkeln.Checked += (_, _) => KiMark.Abdunkeln = true;
+                abdunkeln.Unchecked += (_, _) => KiMark.Abdunkeln = false;
+                bereich.Children.Insert(bereich.Children.IndexOf(antworten), abdunkeln);
+            }
+        }
+
+        void NachfrageZeigen()
+        {
+            var weiterer = Ui.Knopf("Noch ein Hinweis", (_, _) => Fragen(false), false, "");
+            var loesung = Ui.Knopf("Lösung zeigen", (_, _) => Fragen(true), false, "");
+            loesung.Margin = new Thickness(8, 0, 0, 0);
+            nachfrage = new StackPanel
+            {
+                Margin = new Thickness(0, 10, 0, 0),
+                Children =
+                {
+                    Ui.Text("Brauchst du noch einen Hinweis, oder soll ich die Lösung zeigen?", 12, "TextHell"),
+                    new WrapPanel { Margin = new Thickness(0, 6, 0, 0), Children = { weiterer, loesung } },
+                },
+            };
+            antworten.Children.Add(nachfrage);
+        }
+
+        void AngebotNurLoesung()
+        {
+            var loesung = Ui.Knopf("Lösung zeigen", (_, _) => Fragen(true), false, "");
+            nachfrage = new StackPanel
+            {
+                Margin = new Thickness(0, 10, 0, 0),
+                Children =
+                {
+                    Ui.Text("Das waren genug Hinweise. Soll ich die Lösung zeigen?", 12, "TextHell"),
+                    new WrapPanel { Margin = new Thickness(0, 6, 0, 0), Children = { loesung } },
+                },
+            };
+            antworten.Children.Add(nachfrage);
         }
 
         hilfeKnopf = Ui.Knopf("KI um Hilfe bitten", (_, _) => Fragen(false), false, "");
