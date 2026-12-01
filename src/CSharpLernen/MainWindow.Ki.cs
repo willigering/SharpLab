@@ -7,6 +7,7 @@ namespace CSharpLernen;
 
 public partial class MainWindow
 {
+    KiMarkierung KiMark;
     static readonly HttpClient KiClient = new() { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
 
     /// <summary>
@@ -25,6 +26,7 @@ public partial class MainWindow
         StackPanel nachfrage = null;
         int stufe = 0;
         var bisher = new System.Text.StringBuilder();
+        CheckBox abdunkeln = null;
 
         async void Fragen(bool mitLoesung)
         {
@@ -32,6 +34,7 @@ public partial class MainWindow
             if (nachfrage != null) { antworten.Children.Remove(nachfrage); nachfrage = null; }
             meldung.Foreground = Ui.B("TextGedimmt");
             meldung.Text = "Die KI denkt nach …";
+            if (mitLoesung) KiMark?.Loeschen();
             KiErgebnis ergebnis;
             try
             {
@@ -71,10 +74,29 @@ public partial class MainWindow
             });
             if (!mitLoesung)
             {
+                MarkierungZeigen(ergebnis.Zeilen);
                 stufe++;
                 bisher.Append(stufe).Append(": ").AppendLine(ergebnis.Text);
                 if (stufe < 5) NachfrageZeigen();
                 else AngebotNurLoesung();
+            }
+        }
+
+        void MarkierungZeigen(IReadOnlyList<int> zeilen)
+        {
+            if (KiMark == null) return;
+            if (zeilen == null || zeilen.Count == 0 || Editor.Text != code) { KiMark.Loeschen(); return; }
+            KiMark.Setzen(zeilen);
+            if (abdunkeln == null)
+            {
+                abdunkeln = new CheckBox
+                {
+                    Content = "Übrige Zeilen abdunkeln", Foreground = Ui.B("TextGedimmt"), FontSize = 11.5,
+                    Margin = new Thickness(0, 8, 0, 0), IsChecked = KiMark.Abdunkeln,
+                };
+                abdunkeln.Checked += (_, _) => KiMark.Abdunkeln = true;
+                abdunkeln.Unchecked += (_, _) => KiMark.Abdunkeln = false;
+                bereich.Children.Insert(bereich.Children.IndexOf(antworten), abdunkeln);
             }
         }
 

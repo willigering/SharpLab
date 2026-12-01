@@ -172,6 +172,7 @@ public partial class MainWindow : Window
         }
 
         _ = new Klammerfarben(Editor);
+        KiMark = new KiMarkierung(Editor);
         Editor.Options.ConvertTabsToSpaces = true;
         Editor.Options.IndentationSize = 4;
         Editor.Options.EnableHyperlinks = false;
