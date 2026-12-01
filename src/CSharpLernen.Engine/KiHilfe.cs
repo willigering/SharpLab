@@ -6,7 +6,7 @@ using System.Text.Json.Nodes;
 namespace CSharpLernen.Engine;
 
 /// <summary>Was an die KI-Hilfe gesendet wird: Aufgabe, Code des Nutzers, erwartete und tatsächliche Ausgabe, Meldung der Prüfung.</summary>
-public sealed record KiAnfrage(string Aufgabe, string Code, string Erwartet, string Ausgabe, string Meldung, bool MitLoesung, string AppVersion, int Stufe = 1, string Bisher = "");
+public sealed record KiAnfrage(string Aufgabe, string Code, string Erwartet, string Ausgabe, string Meldung, bool MitLoesung, string AppVersion, int Stufe = 1, string Bisher = "", string Modus = null, string Frage = "");
 
 public sealed record KiErgebnis(bool Erfolg, string Text, IReadOnlyList<int>? Zeilen = null);
 
@@ -31,7 +31,7 @@ public static class KiHilfe
         return t[..ende] + "\n[… gekürzt]";
     }
 
-    /// <summary>JSON wie vom Server erwartet: task, code, expected, actual, message, mode ("hint" oder "solution"), level (Nummer des Hinweises), previous (bisherige Hinweise), appVersion, website (Honeypot, leer).</summary>
+    /// <summary>JSON wie vom Server erwartet: task, code, expected, actual, message, mode ("hint", "solution", "explain" oder "ask"), question (Nachfrage), level (Nummer des Hinweises), previous (bisherige Hinweise), appVersion, website (Honeypot, leer).</summary>
     public static string Json(KiAnfrage a) => new JsonObject
     {
         ["task"] = Kuerzen(a.Aufgabe, MaxText),
@@ -39,7 +39,8 @@ public static class KiHilfe
         ["expected"] = Kuerzen(a.Erwartet, MaxText),
         ["actual"] = Kuerzen(a.Ausgabe, MaxText),
         ["message"] = Kuerzen(a.Meldung, MaxText),
-        ["mode"] = a.MitLoesung ? "solution" : "hint",
+        ["mode"] = a.Modus ?? (a.MitLoesung ? "solution" : "hint"),
+        ["question"] = Kuerzen(a.Frage, 500),
         ["level"] = Math.Clamp(a.Stufe, 1, 5),
         ["previous"] = Kuerzen(a.Bisher, MaxText),
         ["appVersion"] = a.AppVersion,

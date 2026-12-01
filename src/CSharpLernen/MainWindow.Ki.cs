@@ -140,4 +140,105 @@ public partial class MainWindow
         bereich.Children.Add(antworten);
         ziel.Children.Add(bereich);
     }
+
+    /// <summary>
+    /// „Aufgabe erklären“: Die KI erklärt die Aufgabenstellung in einfachen Worten (ohne Lösung); danach kann man nachfragen.
+    /// </summary>
+    void KiErklaerBereichAnhaengen(StackPanel ziel, Aufgabe aufgabe)
+    {
+        var bereich = new StackPanel { Margin = new Thickness(0, 4, 0, 14) };
+        var antworten = new StackPanel();
+        var meldung = Ui.Text("", 11.5, "TextGedimmt", rand: new Thickness(0, 6, 0, 0));
+        var verlauf = new System.Text.StringBuilder();
+        StackPanel frageZeile = null;
+        Button erklaerKnopf = null;
+        bool laeuft = false;
+
+        void Karte(string titel, string text)
+        {
+            antworten.Children.Add(new Border
+            {
+                Background = Ui.B("CodeHintergrund"), BorderBrush = Ui.B("Rand"), BorderThickness = new Thickness(1),
+                Padding = new Thickness(12, 10, 12, 10), Margin = new Thickness(0, 8, 0, 0),
+                Child = new StackPanel
+                {
+                    Children =
+                    {
+                        Ui.Text(titel, 11.5, "Akzent", FontWeights.SemiBold, new Thickness(0, 0, 0, 6)),
+                        new TextBlock { Text = text, FontFamily = Ui.UiSchrift, FontSize = 12, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap },
+                    },
+                },
+            });
+        }
+
+        async Task Senden(string frage)
+        {
+            if (laeuft) return;
+            laeuft = true;
+            erklaerKnopf.IsEnabled = false;
+            if (frageZeile != null) frageZeile.IsEnabled = false;
+            meldung.Foreground = Ui.B("TextGedimmt");
+            meldung.Text = "Die KI denkt nach …";
+            KiErgebnis ergebnis;
+            try
+            {
+                string version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "?";
+                ergebnis = await KiHilfe.FragenAsync(KiClient,
+                    new KiAnfrage(aufgabe.Aufgabentext, Editor.Text, "", "", "", false, version, 1, verlauf.ToString(),
+                        frage == null ? "explain" : "ask", frage ?? ""));
+            }
+            catch (Exception ex)
+            {
+                Fortschritt.Protokoll(ex, "KI-Erklärung");
+                ergebnis = new KiErgebnis(false, "Die KI-Hilfe hat gerade nicht funktioniert.");
+            }
+            laeuft = false;
+            if (frageZeile != null) frageZeile.IsEnabled = true;
+            if (!ergebnis.Erfolg)
+            {
+                meldung.Foreground = Ui.B("Rot");
+                meldung.Text = ergebnis.Text;
+                erklaerKnopf.IsEnabled = frageZeile == null;
+                return;
+            }
+            meldung.Text = "";
+            if (frage != null) Karte("Deine Frage: " + frage, ergebnis.Text);
+            else Karte("Erklärung der Aufgabe", ergebnis.Text);
+            if (frage != null) verlauf.Append("Frage: ").AppendLine(frage);
+            verlauf.Append("Antwort: ").AppendLine(ergebnis.Text);
+            if (frageZeile == null) FrageZeileZeigen();
+        }
+
+        void FrageZeileZeigen()
+        {
+            var eingabe = new TextBox { MaxLength = 400, FontSize = 12.5, Padding = new Thickness(8, 5, 8, 5), MinWidth = 280 };
+            var frageKnopf = Ui.Knopf("Nachfragen", (_, _) => Abschicken(), false, "");
+            frageKnopf.Margin = new Thickness(8, 0, 0, 0);
+            void Abschicken()
+            {
+                string f = eingabe.Text.Trim();
+                if (f.Length == 0) return;
+                eingabe.Text = "";
+                _ = Senden(f);
+            }
+            eingabe.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { e.Handled = true; Abschicken(); } };
+            var zeile = new DockPanel { LastChildFill = true };
+            DockPanel.SetDock(frageKnopf, Dock.Right);
+            zeile.Children.Add(frageKnopf);
+            zeile.Children.Add(eingabe);
+            frageZeile = new StackPanel
+            {
+                Margin = new Thickness(0, 10, 0, 0),
+                Children = { Ui.Text("Noch etwas unklar? Frag die KI direkt:", 11.5, "TextGedimmt", rand: new Thickness(0, 0, 0, 4)), zeile },
+            };
+            bereich.Children.Add(frageZeile);
+        }
+
+        erklaerKnopf = Ui.Knopf("Aufgabe erklären (KI)", async (_, _) => await Senden(null), false, "");
+        bereich.Children.Add(erklaerKnopf);
+        bereich.Children.Add(Ui.Text("Aufgabentext und dein Code werden zur Auswertung an eine KI (OpenAI) gesendet.", 10.5, "TextGedimmt", rand: new Thickness(0, 6, 0, 0)));
+        bereich.Children.Add(meldung);
+        bereich.Children.Add(antworten);
+        ziel.Children.Add(bereich);
+    }
 }

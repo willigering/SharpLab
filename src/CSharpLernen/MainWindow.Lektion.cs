@@ -336,6 +336,7 @@ public partial class MainWindow
         LektionInhalt.Children.Add(kopf);
 
         Ui.Markdown(LektionInhalt, aufgabe.Aufgabentext, null);
+        KiErklaerBereichAnhaengen(LektionInhalt, aufgabe);
 
         var ersteEingabe = aufgabe.Tests.FirstOrDefault()?.Eingabe;
         if (ersteEingabe != null && ersteEingabe.Count > 0)

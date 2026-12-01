@@ -41,6 +41,16 @@ public class KiHilfeTests
     }
 
     [Fact]
+    public void Json_kennt_Modus_erklaeren_und_Nachfrage()
+    {
+        var o = JsonNode.Parse(KiHilfe.Json(Anfrage() with { Modus = "ask", Frage = "Was heißt Ausgabe?" }))!.AsObject();
+        Assert.Equal("ask", (string)o["mode"]!);
+        Assert.Equal("Was heißt Ausgabe?", (string)o["question"]!);
+        Assert.Equal("explain", (string)JsonNode.Parse(KiHilfe.Json(Anfrage() with { Modus = "explain" }))!["mode"]!);
+        Assert.Equal("hint", (string)JsonNode.Parse(KiHilfe.Json(Anfrage()))!["mode"]!);
+    }
+
+    [Fact]
     public void Lange_Texte_werden_gekuerzt()
     {
         string lang = new('a', KiHilfe.MaxCode + 500);
