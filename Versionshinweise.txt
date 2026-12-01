@@ -1,3 +1,7 @@
+SharpLab 1.0.26
+
+- Neu: Unter jeder Aufgabe gibt es „Aufgabe erklären (KI)“. Die KI erklärt die Aufgabenstellung in einfachen Worten, ohne die Lösung zu verraten. Danach kannst du direkt nachfragen.
+
 SharpLab 1.0.25
 
 - Die KI-Hilfe gibt zuerst nur einen kurzen Hinweis ohne Lösung. Danach fragt sie, ob du noch einen Hinweis (jeder etwas konkreter) oder die Lösung möchtest.
