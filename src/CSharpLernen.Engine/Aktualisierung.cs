@@ -35,7 +35,10 @@ public static class Aktualisierung
     public const string ApiUrl = "https://api.github.com/repos/" + Repo + "/releases/latest";
     public const string ReleaseSeite = "https://github.com/" + Repo + "/releases/latest";
     public const string AssetName = "SharpLab-Windows.zip";
-    public const string ExeName = "SharpLab.exe";
+    public const string ExeName = "SharpLab.exe";   // bleibt: ältere Versionen suchen genau diese exe im Paket
+
+    /// <summary>Sichtbarer Produktname (seit 1.0.27). Repo, Paketnamen, exe und Datenordner heißen weiter „SharpLab“.</summary>
+    public const string AppName = "C#Lab";
     public const string AltEndung = ".old";
     public const string NachUpdateArgument = "--nach-update";
     /// <summary>Diese Dateien werden (falls im Paket) neben der exe mit ausgetauscht.</summary>
@@ -231,7 +234,7 @@ public static class Aktualisierung
     {
         string ordner = Path.GetDirectoryName(Path.GetFullPath(aktuelleExe))!;
         if (!IstBeschreibbar(ordner))
-            throw new AktualisierungsFehler($"SharpLab darf im Ordner „{ordner}“ nichts ändern (fehlende Schreibrechte).");
+            throw new AktualisierungsFehler($"C#Lab darf im Ordner „{ordner}“ nichts ändern (fehlende Schreibrechte).");
 
         var paare = new List<(string Neu, string Ziel)> { (Path.Combine(neuOrdner, ExeName), Path.GetFullPath(aktuelleExe)) };
         foreach (var b in Begleitdateien)
@@ -306,6 +309,9 @@ public static class Aktualisierung
     }
 
     /// <summary>Registry-Schlüssel (HKCU) des Installers für „Apps &amp; Features“.</summary>
+    /// <summary>Alter sichtbarer Name im Uninstall-Eintrag, wird nach einem Update auf <see cref="AppName"/> umgestellt.</summary>
+    public const string AlterAppName = "SharpLab";
+
     public const string UninstallSchluessel = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SharpLab";
 
     /// <summary>Gehört der Uninstall-Eintrag (InstallLocation) zu dieser exe? Dann darf die App nach einem Update

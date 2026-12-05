@@ -73,7 +73,7 @@ public class RobustheitTests
             Assert.True(FehlerProtokoll.Schreiben(datei, ex, "Test", "1.0.5"));
             string text = File.ReadAllText(datei);
             Assert.Contains("FontFamily", text);
-            Assert.Contains("SharpLab 1.0.5", text);
+            Assert.Contains("C#Lab 1.0.5", text);
             Assert.Contains(nameof(Fehlerprotokoll_schreibt_Stacktrace_und_kuerzt), text); // Stacktrace
 
             File.WriteAllText(datei, new string('x', (int)FehlerProtokoll.MaxGroesse + 10));

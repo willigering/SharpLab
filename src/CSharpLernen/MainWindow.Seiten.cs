@@ -590,7 +590,7 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
         var ueber = new StackPanel();
         ueber.Children.Add(Ui.Text("Über", 15.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 0, 0, 8)));
         string version = typeof(MainWindow).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "1.0.0";
-        ueber.Children.Add(Ui.Text($"SharpLab {version} · Entwickelt von Willi Gering · Gering Digital", 12.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 0, 0, 4)));
+        ueber.Children.Add(Ui.Text($"C#Lab {version} · Entwickelt von Willi Gering · Gering Digital", 12.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 0, 0, 4)));
         ueber.Children.Add(Ui.Text($"Der interaktive C#-Trainer · {lektionen.Count} Lektionen, {lektionen.Sum(l => l.Aufgaben.Count)} Aufgaben, {kurs.Begriffe.Count} Begriffe", 12, "TextMittel", rand: new Thickness(0, 0, 0, 10)));
         const string repoUrl = "https://github.com/willigering/SharpLab";
         var linkLeiste = new WrapPanel();
@@ -624,8 +624,8 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
             catch (Exception ex) { return name + " konnte nicht geladen werden: " + ex.Message; }
         }
         string linie = new string('=', 78);
-        // Oben SharpLabs eigene MIT-Lizenz, danach die Hinweise zu Komponenten Dritter.
-        string text = "SharpLab – Lizenz\n" + linie + "\n\n" + Lies("LICENSE") + "\n\n\n" + Lies("THIRD-PARTY-NOTICES.txt");
+        // Oben C#Labs eigene MIT-Lizenz, danach die Hinweise zu Komponenten Dritter.
+        string text = "C#Lab – Lizenz\n" + linie + "\n\n" + Lies("LICENSE") + "\n\n\n" + Lies("THIRD-PARTY-NOTICES.txt");
         var box = new TextBox
         {
             Text = text,
@@ -642,7 +642,7 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
         };
         var fenster = new Window
         {
-            Title = "SharpLab – Lizenzen",
+            Title = "C#Lab – Lizenzen",
             Width = 820,
             Height = 640,
             Owner = this,

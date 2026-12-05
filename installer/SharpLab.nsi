@@ -1,4 +1,4 @@
-; SharpLab – Installer (NSIS 3, Modern UI 2, Deutsch)
+; C#Lab (SharpLab) – Installer (NSIS 3, Modern UI 2, Deutsch)
 ; Bauen:  makensis -DVERSION=1.0.20 -DSRC=<Ordner mit SharpLab.exe usw.> -DOUT=<Ziel.exe> installer/SharpLab.nsi
 ; Installation pro Benutzer ohne Adminrechte nach %LOCALAPPDATA%\Programs\SharpLab,
 ; damit das Auto-Update der App die exe im Installationsordner austauschen darf.
@@ -18,7 +18,7 @@ RequestExecutionLevel user
   !define OUT "SharpLab-Setup.exe"
 !endif
 
-!define APPNAME   "SharpLab"
+!define APPNAME   "C#Lab"   ; sichtbarer Name (seit 1.0.27, vorher SharpLab)
 !define FIRMA     "Gering Digital"
 !define AUTOR     "Willi Gering"
 !define EXE       "SharpLab.exe"
@@ -50,34 +50,34 @@ VIAddVersionKey /LANG=1031 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1031 "FileDescription" "${APPNAME} ${VERSION} Setup – Der interaktive C#-Trainer"
 VIAddVersionKey /LANG=1031 "CompanyName" "${FIRMA}"
 VIAddVersionKey /LANG=1031 "LegalCopyright" "Copyright (c) 2026 ${AUTOR}, ${FIRMA}"
-VIAddVersionKey /LANG=1031 "Comments" "Installiert SharpLab für den aktuellen Benutzer (ohne Adminrechte)."
+VIAddVersionKey /LANG=1031 "Comments" "Installiert ${APPNAME} für den aktuellen Benutzer (ohne Adminrechte)."
 
 ; ---------------------------------------------------------------- Oberfläche
 !define MUI_ICON   "${SRC}/app.ico"
 !define MUI_UNICON "${SRC}/app.ico"
 !define MUI_ABORTWARNING
-!define MUI_ABORTWARNING_TEXT "Möchtest du die Installation von SharpLab wirklich abbrechen?"
+!define MUI_ABORTWARNING_TEXT "Möchtest du die Installation von ${APPNAME} wirklich abbrechen?"
 !define MUI_COMPONENTSPAGE_NODESC
 
-!define MUI_WELCOMEPAGE_TITLE "Willkommen bei SharpLab ${VERSION}"
-!define MUI_WELCOMEPAGE_TEXT "SharpLab ist der interaktive C#-Trainer von ${FIRMA}.$\r$\n$\r$\nDie Installation läuft nur für dein Benutzerkonto und braucht keine Administratorrechte. Ist SharpLab schon installiert, wird es einfach aktualisiert – dein Lernstand bleibt erhalten.$\r$\n$\r$\nKlicke auf „Weiter“, um fortzufahren."
+!define MUI_WELCOMEPAGE_TITLE "Willkommen bei ${APPNAME} ${VERSION}"
+!define MUI_WELCOMEPAGE_TEXT "${APPNAME} ist der interaktive C#-Trainer von ${FIRMA}.$\r$\n$\r$\nDie Installation läuft nur für dein Benutzerkonto und braucht keine Administratorrechte. Ist ${APPNAME} schon installiert, wird es einfach aktualisiert – dein Lernstand bleibt erhalten.$\r$\n$\r$\nKlicke auf „Weiter“, um fortzufahren."
 !insertmacro MUI_PAGE_WELCOME
-!define MUI_LICENSEPAGE_TEXT_TOP "SharpLab steht unter der MIT-Lizenz:"
+!define MUI_LICENSEPAGE_TEXT_TOP "${APPNAME} steht unter der MIT-Lizenz:"
 !define MUI_LICENSEPAGE_TEXT_BOTTOM "Die Lizenzen der mitgelieferten Komponenten (Roslyn, AvalonEdit, JetBrains Mono u. a.) stehen in THIRD-PARTY-NOTICES.txt. Klicke auf „Annehmen“, um fortzufahren."
 !insertmacro MUI_PAGE_LICENSE "${SRC}/LICENSE-crlf.txt"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_TITLE "SharpLab ist bereit"
-!define MUI_FINISHPAGE_TEXT "SharpLab ${VERSION} wurde installiert.$\r$\n$\r$\nDein Lernstand wird unter %AppData%\CSharpLernen gespeichert. Neue Versionen meldet SharpLab beim Start selbst."
+!define MUI_FINISHPAGE_TITLE "${APPNAME} ist bereit"
+!define MUI_FINISHPAGE_TEXT "${APPNAME} ${VERSION} wurde installiert.$\r$\n$\r$\nDein Lernstand wird unter %AppData%\CSharpLernen gespeichert. Neue Versionen meldet ${APPNAME} beim Start selbst."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
-!define MUI_FINISHPAGE_RUN_TEXT "SharpLab starten"
+!define MUI_FINISHPAGE_RUN_TEXT "${APPNAME} starten"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\LIESMICH.txt"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "LIESMICH anzeigen"
 !define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
 !insertmacro MUI_PAGE_FINISH
 
-!define MUI_UNCONFIRMPAGE_TEXT_TOP "SharpLab wird von deinem Computer entfernt.$\r$\n$\r$\nDein Lernstand und deine Einstellungen (%AppData%\CSharpLernen) bleiben erhalten – bei einer erneuten Installation geht es dort weiter, wo du aufgehört hast."
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "${APPNAME} wird von deinem Computer entfernt.$\r$\n$\r$\nDein Lernstand und deine Einstellungen (%AppData%\CSharpLernen) bleiben erhalten – bei einer erneuten Installation geht es dort weiter, wo du aufgehört hast."
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 
@@ -93,7 +93,7 @@ Function ${UN}WarteBisGeschlossen
     ClearErrors
     FileOpen $0 "$INSTDIR\${EXE}" a
     ${If} ${Errors}
-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "SharpLab läuft noch.$\r$\n$\r$\nBitte schließe SharpLab (dein Fortschritt wird dabei gespeichert) und klicke dann auf „Wiederholen“." /SD IDCANCEL IDRETRY nochmal
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${APPNAME} läuft noch.$\r$\n$\r$\nBitte schließe ${APPNAME} (dein Fortschritt wird dabei gespeichert) und klicke dann auf „Wiederholen“." /SD IDCANCEL IDRETRY nochmal
       Abort
     ${EndIf}
     FileClose $0
@@ -110,7 +110,7 @@ FunctionEnd
 
 ; ---------------------------------------------------------------- Abschnitte
 
-Section "SharpLab (erforderlich)" SecApp
+Section "C#Lab (erforderlich)" SecApp
   SectionIn RO
   SetOutPath "$INSTDIR"
   Call WarteBisGeschlossen
@@ -126,7 +126,8 @@ Section "SharpLab (erforderlich)" SecApp
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   ; Startmenü
-  CreateShortcut "$SMPROGRAMS\SharpLab.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 SW_SHOWNORMAL "" "SharpLab – Der interaktive C#-Trainer"
+  Delete "$SMPROGRAMS\SharpLab.lnk"   ; Verknüpfung aus der Zeit vor der Umbenennung
+  CreateShortcut "$SMPROGRAMS\C#Lab.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 SW_SHOWNORMAL "" "C#Lab – Der interaktive C#-Trainer"
 
   ; Eintrag unter „Apps & Features“ (pro Benutzer)
   WriteRegStr HKCU "${APP_KEY}" "InstallDir" "$INSTDIR"
@@ -148,7 +149,8 @@ Section "SharpLab (erforderlich)" SecApp
 SectionEnd
 
 Section "Desktop-Verknüpfung" SecDesktop
-  CreateShortcut "$DESKTOP\SharpLab.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 SW_SHOWNORMAL "" "SharpLab – Der interaktive C#-Trainer"
+  Delete "$DESKTOP\SharpLab.lnk"   ; Verknüpfung aus der Zeit vor der Umbenennung
+  CreateShortcut "$DESKTOP\C#Lab.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 SW_SHOWNORMAL "" "C#Lab – Der interaktive C#-Trainer"
 SectionEnd
 
 ; ---------------------------------------------------------------- Deinstallation
@@ -166,7 +168,9 @@ Section "Uninstall"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\SharpLab.lnk"
+  Delete "$SMPROGRAMS\C#Lab.lnk"
   Delete "$DESKTOP\SharpLab.lnk"
+  Delete "$DESKTOP\C#Lab.lnk"
   DeleteRegKey HKCU "${UNINST_KEY}"
   DeleteRegKey HKCU "${APP_KEY}"
   DeleteRegKey /ifempty HKCU "Software\Gering Digital"

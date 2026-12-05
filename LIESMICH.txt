@@ -1,4 +1,4 @@
-﻿SharpLab - Der interaktive C#-Trainer
+﻿C#Lab - Der interaktive C#-Trainer
 Version 1.0.20 · Entwickelt von Willi Gering · Gering Digital
 https://github.com/willigering/SharpLab
 
@@ -14,11 +14,11 @@ Mehrere Rechner: Einstellungen > Lernstand > "Ordner wählen…" oder "OneDrive 
 Der Lernstand liegt dann in <Ordner>\SharpLab\fortschritt.json; Einstellungen bleiben lokal.
 
 Feedback: Knopf "Feedback" unten in der linken Leiste (geht an Gering Digital).
-Updates: SharpLab sucht beim Start nach einer neuen Version und fragt, bevor es etwas ändert
+Updates: C#Lab sucht beim Start nach einer neuen Version und fragt, bevor es etwas ändert
 (abschaltbar unter Einstellungen > Updates). Dein Lernstand bleibt dabei erhalten.
 
 © 2026 Willi Gering, Gering Digital
-SharpLab steht unter der MIT-Lizenz (siehe LICENSE).
+C#Lab steht unter der MIT-Lizenz (siehe LICENSE).
 
 Lizenzen der mitgelieferten Komponenten Dritter: siehe THIRD-PARTY-NOTICES.txt
 (in der App: Einstellungen > Über > "Lizenzen").

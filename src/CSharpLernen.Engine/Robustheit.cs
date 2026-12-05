@@ -49,7 +49,7 @@ public static class FehlerProtokoll
                 File.WriteAllText(datei, "… (ältere Einträge gekürzt)" + Environment.NewLine + alt[(alt.Length / 2)..], Encoding.UTF8);
             }
             var sb = new StringBuilder();
-            sb.AppendLine($"===== {DateTime.Now:yyyy-MM-dd HH:mm:ss} · {quelle}" + (version != null ? $" · SharpLab {version}" : "") + $" · {Environment.OSVersion} · .NET {Environment.Version}");
+            sb.AppendLine($"===== {DateTime.Now:yyyy-MM-dd HH:mm:ss} · {quelle}" + (version != null ? $" · C#Lab {version}" : "") + $" · {Environment.OSVersion} · .NET {Environment.Version}");
             sb.AppendLine(fehler.ToString());
             sb.AppendLine();
             File.AppendAllText(datei, sb.ToString(), Encoding.UTF8);

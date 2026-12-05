@@ -11,7 +11,7 @@ using CSharpLernen.Engine;
 namespace CSharpLernen;
 
 /// <summary>Feedback an Gering Digital: eigene Ebene im Matrix-Design, Senden per HTTPS (JSON), Ausweichweg per E-Mail-Programm.
-/// Der Betreff „SharpLab: “ wird unsichtbar vom Server davorgesetzt. Logik: <see cref="Feedback"/>.</summary>
+/// Der Betreff „C#Lab: “ wird unsichtbar vom Server davorgesetzt. Logik: <see cref="Feedback"/>.</summary>
 public partial class MainWindow
 {
     // Entwurf bleibt erhalten, wenn man abbricht oder das Senden scheitert – erst nach Erfolg wird er geleert.
@@ -57,7 +57,7 @@ public partial class MainWindow
         var titel = new StackPanel();
         Grid.SetColumn(titel, 1);
         titel.Children.Add(new TextBlock { Text = "Feedback senden", FontSize = 17, FontWeight = FontWeights.Bold, Foreground = Ui.B("TextHell"), Margin = new Thickness(0, 0, 0, 4) });
-        titel.Children.Add(new TextBlock { Text = "Lob, Fehler, Wünsche – alles hilft, SharpLab besser zu machen.", FontSize = 12.5, Foreground = Ui.B("TextMittel"), TextWrapping = TextWrapping.Wrap });
+        titel.Children.Add(new TextBlock { Text = "Lob, Fehler, Wünsche – alles hilft, C#Lab besser zu machen.", FontSize = 12.5, Foreground = Ui.B("TextMittel"), TextWrapping = TextWrapping.Wrap });
         kopf.Children.Add(titel);
         inhalt.Children.Add(kopf);
 
@@ -106,7 +106,7 @@ public partial class MainWindow
         hinweis.Children.Add(new TextBlock { Text = "\uEA80", FontFamily = Ui.Icons, FontSize = 11, Foreground = Ui.B("TextGedimmt"), Margin = new Thickness(0, 2, 7, 0), VerticalAlignment = VerticalAlignment.Top });
         hinweis.Children.Add(new TextBlock
         {
-            Text = $"Deine Nachricht geht an Gering Digital ({Feedback.Empfaenger}). Zusätzlich zu deiner Nachricht werden die SharpLab-Version ({version}) und deine Windows-Version übertragen. Deine E-Mail ist freiwillig. Ein Fehlerprotokoll wird nur mit deiner Auswahl angehängt und kann persönliche Daten oder Codeausschnitte enthalten. Prüfe es vor dem Senden. Dein gespeicherter Lernstand wird nicht automatisch übertragen. Datenschutz: geringdigital.de/datenschutz.php#sharplab.",
+            Text = $"Deine Nachricht geht an Gering Digital ({Feedback.Empfaenger}). Zusätzlich zu deiner Nachricht werden die C#Lab-Version ({version}) und deine Windows-Version übertragen. Deine E-Mail ist freiwillig. Ein Fehlerprotokoll wird nur mit deiner Auswahl angehängt und kann persönliche Daten oder Codeausschnitte enthalten. Prüfe es vor dem Senden. Dein gespeicherter Lernstand wird nicht automatisch übertragen. Datenschutz: geringdigital.de/datenschutz.php#sharplab.",
             FontSize = 11, Foreground = Ui.B("TextGedimmt"), TextWrapping = TextWrapping.Wrap, MaxWidth = 510,
         });
         inhalt.Children.Add(hinweis);

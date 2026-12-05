@@ -1,4 +1,4 @@
-name: SharpLab Windows-Release
+name: C#Lab (SharpLab) Windows-Release
 
 on:
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
       - name: Windows-Release veröffentlichen
         if: steps.version.outputs.exists != 'true'
         run: |
-          gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" --title "SharpLab ${RELEASE_TAG#v}" \
+          gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" --title "C#Lab ${RELEASE_TAG#v}" \
             --notes-file Versionshinweise.txt --latest \
             release/SharpLab-Windows.zip release/SharpLab-Windows.zip.sha256 \
             release/SharpLab-Setup.exe release/SharpLab-Setup.exe.sha256

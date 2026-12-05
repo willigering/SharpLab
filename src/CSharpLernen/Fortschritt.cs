@@ -132,7 +132,7 @@ public sealed class Fortschritt
         if (basis != null && !Speicherort.IstBeschreibbar(ordner, out var fehler))
         {
             Protokoll(new IOException($"Lernstand-Ordner nicht erreichbar: {ordner} – {fehler}"), "Speicherort beim Start");
-            StartHinweis = $"Der Ordner für deinen Lernstand ist gerade nicht erreichbar:\n{ordner}\n\nSharpLab benutzt deshalb wieder den Standard-Ordner. In den Einstellungen kannst du den Ordner neu wählen.";
+            StartHinweis = $"Der Ordner für deinen Lernstand ist gerade nicht erreichbar:\n{ordner}\n\nC#Lab benutzt deshalb wieder den Standard-Ordner. In den Einstellungen kannst du den Ordner neu wählen.";
             try { Speicherort.SchreibeBasis(null); } catch { }
             ordner = Speicherort.StandardOrdner;
         }

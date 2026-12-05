@@ -7,7 +7,7 @@ public partial class MainWindow
 {
     void SeiteDesign()
     {
-        SeitenKopf("Design", "Wähle das Farbschema für SharpLab.", "\uE790");
+        SeitenKopf("Design", "Wähle das Farbschema für C#Lab.", "\uE790");
         var auswahl = new StackPanel();
         var matrixOptionen = MatrixOptionen();
         foreach (var (id, name) in new[] { ("matrix", "Matrix"), ("silber", "Dark Silver"), ("gold", "Dark Gold") })

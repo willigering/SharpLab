@@ -39,7 +39,7 @@ public partial class MainWindow
         if (nachUpdate != null)
         {
             string v = string.IsNullOrEmpty(nachUpdate) ? Aktualisierung.Anzeige(EigeneVersion) : nachUpdate;
-            Toast("Aktualisiert auf " + v, "SharpLab wurde erfolgreich aktualisiert. Dein Lernstand ist unverändert.", "\uE895", "Gruen");
+            Toast("Aktualisiert auf " + v, "C#Lab wurde erfolgreich aktualisiert. Dein Lernstand ist unverändert.", "\uE895", "Gruen");
             return;   // direkt nach einem Update nicht gleich wieder fragen
         }
         if (fortschritt.UpdateBeimStart)
@@ -70,7 +70,7 @@ public partial class MainWindow
             if (!Aktualisierung.SollAnbieten(r, EigeneVersion, fortschritt.UpdateUebersprungen, manuell))
             {
                 if (manuell)
-                    await DialogService.ShowAsync("Alles aktuell", $"Du benutzt SharpLab {Aktualisierung.Anzeige(EigeneVersion)}, das ist die neueste Version.", DialogKind.Erfolg, "OK");
+                    await DialogService.ShowAsync("Alles aktuell", $"Du benutzt C#Lab {Aktualisierung.Anzeige(EigeneVersion)}, das ist die neueste Version.", DialogKind.Erfolg, "OK");
                 return;
             }
             await UpdateAnbieten(r);
@@ -112,7 +112,7 @@ public partial class MainWindow
         });
         var titel = new StackPanel();
         Grid.SetColumn(titel, 1);
-        titel.Children.Add(new TextBlock { Text = $"SharpLab {neu} ist verfügbar", FontSize = 17, FontWeight = FontWeights.Bold, Foreground = Ui.B("TextHell"), Margin = new Thickness(0, 0, 0, 4) });
+        titel.Children.Add(new TextBlock { Text = $"C#Lab {neu} ist verfügbar", FontSize = 17, FontWeight = FontWeights.Bold, Foreground = Ui.B("TextHell"), Margin = new Thickness(0, 0, 0, 4) });
         titel.Children.Add(new TextBlock { Text = $"Du benutzt {Aktualisierung.Anzeige(EigeneVersion)}. Dein Lernstand bleibt beim Aktualisieren erhalten.", FontSize = 12.5, Foreground = Ui.B("TextMittel"), TextWrapping = TextWrapping.Wrap });
         kopf.Children.Add(titel);
         inhalt.Children.Add(kopf);
@@ -205,7 +205,7 @@ public partial class MainWindow
                 Fortschritt.Protokoll(ex, "Update installieren");
                 Schliessen();
                 string grund = ex is AktualisierungsFehler ? ex.Message : "Beim Herunterladen ist ein Fehler aufgetreten: " + ex.Message;
-                await ReleaseSeiteAnbieten("Update nicht möglich", grund + "\n\nSharpLab läuft unverändert weiter. Du kannst die neue Version auch selbst von der Release-Seite laden und den Ordner ersetzen.", DialogKind.Warnung, r.SeitenUrl);
+                await ReleaseSeiteAnbieten("Update nicht möglich", grund + "\n\nC#Lab läuft unverändert weiter. Du kannst die neue Version auch selbst von der Release-Seite laden und den Ordner ersetzen.", DialogKind.Warnung, r.SeitenUrl);
             }
         };
 
@@ -225,7 +225,7 @@ public partial class MainWindow
             throw new AktualisierungsFehler("Automatisch aktualisieren geht nur mit der SharpLab.exe aus dem Download.");
         string programmOrdner = Path.GetDirectoryName(exe);
         if (!Aktualisierung.IstBeschreibbar(programmOrdner))
-            throw new AktualisierungsFehler($"SharpLab darf im Ordner „{programmOrdner}“ nichts ändern (fehlende Schreibrechte, z. B. unter „Programme“).");
+            throw new AktualisierungsFehler($"C#Lab darf im Ordner „{programmOrdner}“ nichts ändern (fehlende Schreibrechte, z. B. unter „Programme“).");
 
         string neu = Aktualisierung.Anzeige(r.Version);
         string basis = Path.Combine(Path.GetTempPath(), "SharpLab-Update-" + neu);
@@ -277,7 +277,7 @@ public partial class MainWindow
         Application.Current.Shutdown();
     }
 
-    /// <summary>Wurde SharpLab per Setup installiert und danach per Auto-Update (oder ZIP) ausgetauscht,
+    /// <summary>Wurde C#Lab per Setup installiert und danach per Auto-Update (oder ZIP) ausgetauscht,
     /// zeigt „Apps &amp; Features“ sonst noch die alte Version. Still, Fehler nur ins Protokoll.</summary>
     static void UninstallVersionNachziehen(string exeOrdner)
     {
@@ -287,6 +287,8 @@ public partial class MainWindow
             if (k == null || !Aktualisierung.GehoertZurInstallation(k.GetValue("InstallLocation") as string, exeOrdner)) return;
             string v = Aktualisierung.Anzeige(EigeneVersion);
             if (!string.Equals(k.GetValue("DisplayVersion") as string, v, StringComparison.Ordinal)) k.SetValue("DisplayVersion", v);
+            // Umbenennung SharpLab → C#Lab: „Apps & Features“ zeigt nach dem Update den neuen Namen.
+            if (string.Equals(k.GetValue("DisplayName") as string, Aktualisierung.AlterAppName, StringComparison.Ordinal)) k.SetValue("DisplayName", Aktualisierung.AppName);
         }
         catch (Exception ex) { Fortschritt.Protokoll(ex, "Uninstall-Eintrag aktualisieren"); }
     }

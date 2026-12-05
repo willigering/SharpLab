@@ -1,10 +1,10 @@
-SharpLab - Der interaktive C#-Trainer
+C#Lab - Der interaktive C#-Trainer
 Version 1.0.20 · Entwickelt von Willi Gering · Gering Digital
 https://github.com/willigering/SharpLab
 
 Installation (empfohlen): SharpLab-Setup.exe ausführen. Installiert nur für dich, ohne
 Adminrechte, nach %LocalAppData%\Programs\SharpLab, mit Startmenü- und Desktop-Verknüpfung.
-Entfernen: Windows-Einstellungen > Apps > SharpLab. Dein Lernstand bleibt dabei erhalten.
+Entfernen: Windows-Einstellungen > Apps > C#Lab. Dein Lernstand bleibt dabei erhalten.
 
 Portabel (ZIP): Ordner entpacken (nicht direkt aus der ZIP starten), SharpLab.exe doppelklicken.
 
@@ -21,11 +21,11 @@ Lizenzen der mitgelieferten Komponenten (Roslyn, AvalonEdit, JetBrains Mono u. a
 THIRD-PARTY-NOTICES.txt oder Einstellungen > Über > "Lizenzen".
 
 Feedback: Knopf "Feedback" unten in der linken Leiste (geht an Gering Digital).
-Updates: SharpLab sucht beim Start nach einer neuen Version und fragt, bevor es etwas ändert
+Updates: C#Lab sucht beim Start nach einer neuen Version und fragt, bevor es etwas ändert
 (abschaltbar unter Einstellungen > Updates). Dein Lernstand bleibt dabei erhalten.
 
 © 2026 Willi Gering, Gering Digital
-SharpLab steht unter der MIT-Lizenz (siehe LICENSE).
+C#Lab steht unter der MIT-Lizenz (siehe LICENSE).
 
 Sicherheit: Eingegebener C#-Code läuft im App-Prozess, nicht in einer isolierten Sandbox.
 Führe nur vertrauenswürdigen Code aus. Feedback und optionales Fehlerprotokoll werden

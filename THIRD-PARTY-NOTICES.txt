@@ -1,10 +1,10 @@
-﻿SharpLab – Der interaktive C#-Trainer
+﻿C#Lab – Der interaktive C#-Trainer
 Hinweise zu Komponenten Dritter / THIRD-PARTY SOFTWARE NOTICES
 ==============================================================================
 
-SharpLab enthält die unten aufgeführten Komponenten Dritter. Sie werden unter
+C#Lab enthält die unten aufgeführten Komponenten Dritter. Sie werden unter
 ihren jeweiligen Lizenzen weitergegeben; die Lizenztexte stehen vollständig in
-dieser Datei. SharpLab selbst steht unter der MIT-Lizenz
+dieser Datei. C#Lab selbst steht unter der MIT-Lizenz
 (Copyright (c) 2026 Willi Gering, Gering Digital) – siehe Datei LICENSE.
 
 This product includes third-party components listed below, each distributed

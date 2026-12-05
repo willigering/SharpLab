@@ -15,7 +15,7 @@ static class ExternesTerminal
     public static int Starten(string datei)
     {
         if (!AllocConsole() && Console.OpenStandardOutput() == Stream.Null) return 1;
-        Console.Title = "SharpLab – Programmausgabe";
+        Console.Title = "C#Lab – Programmausgabe";
         var ausgabe = new StreamWriter(Console.OpenStandardOutput(), Console.OutputEncoding) { AutoFlush = true };
         Console.SetOut(ausgabe);
         Console.SetError(new StreamWriter(Console.OpenStandardError(), Console.OutputEncoding) { AutoFlush = true });

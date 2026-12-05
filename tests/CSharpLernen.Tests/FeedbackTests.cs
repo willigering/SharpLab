@@ -41,7 +41,8 @@ public class FeedbackTests : IDisposable
     [Theory]
     [InlineData("  Idee  ", "Idee")]
     [InlineData("Zeile1\r\nZeile2", "Zeile1 Zeile2")]
-    [InlineData("SharpLab: Fehler", "Fehler")]    // Präfix setzt der Server – nicht doppelt
+    [InlineData("SharpLab: Fehler", "Fehler")]    // Präfix setzt der Server – nicht doppelt (alter Name)
+    [InlineData("C#Lab: Fehler", "Fehler")]       // neuer sichtbarer Name
     [InlineData("sharplab:Fehler", "Fehler")]
     [InlineData("", "")]
     [InlineData(null, "")]
@@ -53,7 +54,7 @@ public class FeedbackTests : IDisposable
         using var doc = JsonDocument.Parse(Feedback.Json(D(email: " willi@example.de ")));
         var r = doc.RootElement;
         Assert.Equal(new[] { "subject", "message", "email", "appVersion", "os", "website" }, r.EnumerateObject().Select(p => p.Name));
-        Assert.Equal("Idee", r.GetProperty("subject").GetString());          // ohne „SharpLab: “
+        Assert.Equal("Idee", r.GetProperty("subject").GetString());          // ohne „C#Lab: “
         Assert.Equal("Mehr Übungen bitte!", r.GetProperty("message").GetString());
         Assert.Equal("willi@example.de", r.GetProperty("email").GetString());
         Assert.Equal("1.0.5", r.GetProperty("appVersion").GetString());
@@ -138,16 +139,16 @@ public class FeedbackTests : IDisposable
     }
 
     [Fact]
-    public void Mailto_mit_SharpLab_Betreff_und_Nachricht()
+    public void Mailto_mit_CSharpLab_Betreff_und_Nachricht()
     {
         string link = Feedback.MailtoLink(D(betreff: "Fehler & Frage", nachricht: "Zeile 1\nÄrger mit ? und #", email: "w@example.de"));
-        Assert.StartsWith("mailto:info@geringdigital.de?subject=SharpLab%3A%20Fehler%20%26%20Frage&body=", link);
+        Assert.StartsWith("mailto:info@geringdigital.de?subject=C%23Lab%3A%20Fehler%20%26%20Frage&body=", link);
         string body = Uri.UnescapeDataString(link[(link.IndexOf("&body=") + 6)..]);
         Assert.StartsWith("Zeile 1\nÄrger mit ? und #", body);
-        Assert.Contains("SharpLab 1.0.5", body);
+        Assert.Contains("C#Lab 1.0.5", body);
         Assert.Contains("Antwort an: w@example.de", body);
         Assert.DoesNotContain("&", link[(link.IndexOf("&body=") + 6)..]);
-        Assert.Equal("mailto:info@geringdigital.de?subject=SharpLab%3A", Feedback.MailtoLink(D(betreff: "")).Split("&body=")[0]);
+        Assert.Equal("mailto:info@geringdigital.de?subject=C%23Lab%3A", Feedback.MailtoLink(D(betreff: "")).Split("&body=")[0]);
     }
 
     [Fact]

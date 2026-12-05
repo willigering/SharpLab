@@ -1,3 +1,10 @@
+C#Lab 1.0.27
+
+- SharpLab heißt jetzt C#Lab. Dein Lernstand, deine Einstellungen und der Installationsordner bleiben unverändert, Updates funktionieren wie bisher.
+- 46 neue freie Aufgaben (jetzt 26 leichte, 31 mittlere und 25 schwere), z. B. Wechselgeld, Mürrischer Teenager, Römische Zahlen, Minensucher, Spiel des Lebens, Bowling-Punkte und Kaprekar-Konstante.
+- Neue Reihenfolge im Menü: Einstellungen direkt unter Projekte, darunter abgesetzt Feedback, darunter Compiler, Begriffe, Fortschritt, Erfolge und Design.
+- C#Lab startet immer maximiert; die Taskleiste bleibt sichtbar und das Fenster lässt sich weiter verkleinern.
+
 SharpLab 1.0.26
 
 - Neu: Unter jeder Aufgabe gibt es „Aufgabe erklären (KI)“. Die KI erklärt die Aufgabenstellung in einfachen Worten, ohne die Lösung zu verraten. Danach kannst du direkt nachfragen.

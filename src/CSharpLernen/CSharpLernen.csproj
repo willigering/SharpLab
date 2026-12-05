@@ -10,14 +10,14 @@
     <RootNamespace>CSharpLernen</RootNamespace>
     <AssemblyName>SharpLab</AssemblyName>
     <ApplicationIcon>Ressourcen\app.ico</ApplicationIcon>
-    <Version>1.0.26</Version>
-    <Product>SharpLab – Der interaktive C#-Trainer</Product>
-    <Title>SharpLab</Title>
+    <Version>1.0.27</Version>
+    <Product>C#Lab – Der interaktive C#-Trainer</Product>
+    <Title>C#Lab</Title>
     <Authors>Willi Gering</Authors>
     <Company>Gering Digital</Company>
     <Copyright>Copyright (c) 2026 Willi Gering, Gering Digital</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Description>SharpLab – interaktiver C#-Trainer mit eingebautem Compiler</Description>
+    <Description>C#Lab – interaktiver C#-Trainer mit eingebautem Compiler</Description>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
     <InvariantGlobalization>false</InvariantGlobalization>
     <!-- Veröffentlichen als eine einzige .exe -->

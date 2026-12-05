@@ -64,7 +64,7 @@ public partial class MainWindow
             ? $"Tipp: Mit „OneDrive verwenden“ liegt dein Lernstand in {Speicherort.LernstandOrdner(oneDrive)} – auf dem anderen Rechner genauso wählen und „Diesen übernehmen“ klicken."
             : "Tipp: Wähle einen Ordner in OneDrive, Dropbox oder auf einem USB-Stick – auf dem anderen Rechner denselben Ordner wählen und „Diesen übernehmen“ klicken.";
         k.Children.Add(Ui.Text(tipp, 11, "TextGedimmt", rand: new Thickness(0, 4, 0, 4)));
-        k.Children.Add(Ui.Text("SharpLab legt dort einen Unterordner „SharpLab“ an. Der Stand wird beim Start geladen – nutze SharpLab nicht gleichzeitig auf zwei Rechnern. Einstellungen wie Schriftgröße, Matrixcode und Autovervollständigung bleiben auf jedem Rechner eigen.",
+        k.Children.Add(Ui.Text("C#Lab legt dort einen Unterordner „SharpLab“ an (der Name bleibt, damit dein Lernstand erhalten bleibt). Der Stand wird beim Start geladen – nutze C#Lab nicht gleichzeitig auf zwei Rechnern. Einstellungen wie Schriftgröße, Matrixcode und Autovervollständigung bleiben auf jedem Rechner eigen.",
             11, "TextGedimmt", rand: new Thickness(0, 0, 0, 10)));
         k.Children.Add(Ui.Text($"Eigene Lektionen: Lege eine Datei „Lektionen.json“ (gleiches Format wie die eingebaute) in {Fortschritt.Ordner} – dann lädt die App beim nächsten Start deine Lektionen.",
             11, "TextGedimmt", rand: new Thickness(0, 0, 0, 10)));
@@ -108,7 +108,7 @@ public partial class MainWindow
         catch (Exception ex)
         {
             Fortschritt.Protokoll(ex, "Speicherort wählen");
-            await DialogService.ShowAsync("Ungültiger Ordner", "Mit diesem Ordner kann SharpLab nichts anfangen. Bitte wähle einen anderen.", DialogKind.Warnung, "OK");
+            await DialogService.ShowAsync("Ungültiger Ordner", "Mit diesem Ordner kann C#Lab nichts anfangen. Bitte wähle einen anderen.", DialogKind.Warnung, "OK");
             return;
         }
         if (Speicherort.IstGleich(ziel, Fortschritt.LernstandOrdner ?? Fortschritt.Ordner))
@@ -120,7 +120,7 @@ public partial class MainWindow
         {
             Fortschritt.Protokoll(new IOException($"Lernstand-Ordner nicht beschreibbar: {ziel} – {fehler}"), "Speicherort wählen");
             await DialogService.ShowAsync("Ordner nicht nutzbar",
-                $"In diesen Ordner kann SharpLab nicht schreiben:\n{ziel}\n\nDein Lernstand bleibt, wo er ist. Wähle bitte einen anderen Ordner.",
+                $"In diesen Ordner kann C#Lab nicht schreiben:\n{ziel}\n\nDein Lernstand bleibt, wo er ist. Wähle bitte einen anderen Ordner.",
                 DialogKind.Warnung, "OK", hint: "Details stehen in %AppData%\\CSharpLernen\\fehler.log");
             return;
         }

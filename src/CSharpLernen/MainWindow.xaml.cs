@@ -79,8 +79,8 @@ public partial class MainWindow : Window
         Loaded += (_, _) =>
         {
             DunklerTitel();
-            if (SystemParameters.WorkArea.Width < 1660 || SystemParameters.WorkArea.Height < 960)
-                WindowState = WindowState.Maximized;
+            // Immer maximiert starten (Taskleiste bleibt sichtbar). Breite/Höhe bleiben für Wiederherstellen.
+            WindowState = WindowState.Maximized;
             Task.Run(CodeAusfuehrer.Vorwaermen);
             UpdateBeimStartEinrichten();
         };

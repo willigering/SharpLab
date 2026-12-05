@@ -43,10 +43,10 @@ if (count($zeiten) >= LIMIT_PRO_STUNDE) antwort(429, false, 'Zu viele Nachrichte
 $zeiten[] = $jetzt;
 @file_put_contents($datei, json_encode($zeiten), LOCK_EX);
 
-$subject = 'SharpLab: ' . ($betreff !== '' ? $betreff : 'Feedback');
-$body = $text . "\n\n---\nSharpLab $version · $os\n" . ($email !== '' ? "Antwort an: $email\n" : "Keine Antwortadresse angegeben.\n");
+$subject = 'C#Lab: ' . ($betreff !== '' ? $betreff : 'Feedback');
+$body = $text . "\n\n---\nC#Lab $version · $os\n" . ($email !== '' ? "Antwort an: $email\n" : "Keine Antwortadresse angegeben.\n");
 if ($log !== '') $body .= "\n--- fehler.log (Auszug) ---\n" . $log . "\n";
-$header = ['From' => 'SharpLab Feedback <' . ABSENDER . '>', 'Content-Type' => 'text/plain; charset=UTF-8', 'X-SharpLab-Version' => $version];
+$header = ['From' => 'C#Lab Feedback <' . ABSENDER . '>', 'Content-Type' => 'text/plain; charset=UTF-8', 'X-SharpLab-Version' => $version];
 if ($email !== '') $header['Reply-To'] = $email;
 
 $ok = mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $header);

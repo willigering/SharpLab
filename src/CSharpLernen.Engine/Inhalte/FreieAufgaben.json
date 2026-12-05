@@ -469,6 +469,753 @@
      "wrong": [
       "int n = int.Parse(Console.ReadLine());\nstring zeile = \"Gerade Zahlen:\";\nfor (int i = 2; i < n; i = i + 2) zeile = zeile + \" \" + i;\nConsole.WriteLine(zeile);\n"
      ]
+    },
+    {
+     "id": "fl13",
+     "title": "Eins für dich",
+     "topic": "Texte & Entscheidungen",
+     "task": "Das Programm liest einen Namen ein und teilt gerecht. Bleibt die Eingabe leer, ist einfach „dich“ gemeint.\n\n```\nAnna    →  Eins für Anna, eins für mich.\n(leer)  →  Eins für dich, eins für mich.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string name = Console.ReadLine()?.Trim();\nif (string.IsNullOrEmpty(name))\n    name = \"dich\";\nConsole.WriteLine($\"Eins für {name}, eins für mich.\");\n",
+     "hint": "Prüfe zuerst, ob überhaupt etwas eingegeben wurde, und setz erst dann den Satz zusammen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Anna"
+       ],
+       "expected": "Eins für Anna, eins für mich."
+      },
+      {
+       "input": [
+        ""
+       ],
+       "expected": "Eins für dich, eins für mich."
+      },
+      {
+       "input": [
+        "Mehmet"
+       ],
+       "expected": "Eins für Mehmet, eins für mich."
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string name = Console.ReadLine();\nConsole.WriteLine($\"Eins für {name}, eins für mich.\");\n"
+     ]
+    },
+    {
+     "id": "fl14",
+     "title": "Eintritt im Zoo",
+     "topic": "Entscheidungen",
+     "task": "Im Zoo gelten diese Preise: Kinder unter 4 Jahren sind frei, bis einschließlich 15 Jahre kostet es 8 €, Erwachsene zahlen 15 € und ab 65 Jahren 11 €. Das Programm liest das Alter ein und nennt den Eintritt. Eine Frage vor der Eingabe ist erlaubt.\n\n```\n3   →  Eintritt: frei\n4   →  Eintritt: 8 €\n40  →  Eintritt: 15 €\n65  →  Eintritt: 11 €\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Alter: \");\nint alter = int.Parse(Console.ReadLine());\nif (alter < 4)\n    Console.WriteLine(\"Eintritt: frei\");\nelse if (alter <= 15)\n    Console.WriteLine(\"Eintritt: 8 €\");\nelse if (alter < 65)\n    Console.WriteLine(\"Eintritt: 15 €\");\nelse\n    Console.WriteLine(\"Eintritt: 11 €\");\n",
+     "hint": "Geh die Altersgruppen der Reihe nach von jung nach alt durch und achte genau auf die Grenzen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Eintritt: frei"
+      },
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "Eintritt: 8 €"
+      },
+      {
+       "input": [
+        "15"
+       ],
+       "expected": "Eintritt: 8 €"
+      },
+      {
+       "input": [
+        "16"
+       ],
+       "expected": "Eintritt: 15 €"
+      },
+      {
+       "input": [
+        "64"
+       ],
+       "expected": "Eintritt: 15 €"
+      },
+      {
+       "input": [
+        "65"
+       ],
+       "expected": "Eintritt: 11 €"
+      },
+      {
+       "input": [
+        "90"
+       ],
+       "expected": "Eintritt: 11 €"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Eintritt: frei"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int alter = int.Parse(Console.ReadLine());\nif (alter <= 4) Console.WriteLine(\"Eintritt: frei\");\nelse if (alter <= 15) Console.WriteLine(\"Eintritt: 8 €\");\nelse if (alter < 65) Console.WriteLine(\"Eintritt: 15 €\");\nelse Console.WriteLine(\"Eintritt: 11 €\");\n",
+      "int alter = int.Parse(Console.ReadLine());\nif (alter < 4) Console.WriteLine(\"Eintritt: frei\");\nelse if (alter < 15) Console.WriteLine(\"Eintritt: 8 €\");\nelse if (alter <= 65) Console.WriteLine(\"Eintritt: 15 €\");\nelse Console.WriteLine(\"Eintritt: 11 €\");\n"
+     ]
+    },
+    {
+     "id": "fl15",
+     "title": "Handytarif",
+     "topic": "Rechnen & Entscheidungen",
+     "task": "Ein Handytarif kostet 4,99 € im Monat, 100 Gesprächsminuten sind inklusive. Jede weitere Minute kostet 9 Cent. Das Programm liest die telefonierten Minuten ein und gibt den Rechnungsbetrag mit zwei Nachkommastellen aus. Eine Frage vor der Eingabe ist erlaubt.\n\n```\n80   →  Rechnung: 4,99 €\n150  →  Rechnung: 9,49 €\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Minuten: \");\nint minuten = int.Parse(Console.ReadLine());\ndecimal betrag = 4.99m;\nif (minuten > 100)\n    betrag += (minuten - 100) * 0.09m;\nConsole.WriteLine($\"Rechnung: {betrag:F2} €\");\n",
+     "hint": "Nur die Minuten über der Freigrenze kosten extra. Für Geldbeträge gibt es einen Datentyp, der Kommazahlen genau speichert.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "80"
+       ],
+       "expected": "Rechnung: 4,99 €"
+      },
+      {
+       "input": [
+        "150"
+       ],
+       "expected": "Rechnung: 9,49 €"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Rechnung: 4,99 €"
+      },
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "Rechnung: 4,99 €"
+      },
+      {
+       "input": [
+        "101"
+       ],
+       "expected": "Rechnung: 5,08 €"
+      },
+      {
+       "input": [
+        "1000"
+       ],
+       "expected": "Rechnung: 85,99 €"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int minuten = int.Parse(Console.ReadLine());\ndecimal betrag = 4.99m + minuten * 0.09m;\nConsole.WriteLine($\"Rechnung: {betrag:F2} €\");\n"
+     ]
+    },
+    {
+     "id": "fl16",
+     "title": "BMI-Rechner",
+     "topic": "Rechnen & Entscheidungen",
+     "task": "Der Body-Mass-Index ist das Gewicht in Kilogramm geteilt durch das Quadrat der Körpergröße in Metern. Das Programm liest das Gewicht (kg) und die Größe (cm) ein, gibt den BMI mit einer Nachkommastelle aus und ordnet ihn ein: unter 18,5 Untergewicht, unter 25 Normalgewicht, unter 30 Übergewicht, sonst Adipositas. Fragen vor den Eingaben sind erlaubt.\n\n```\n70 kg, 175 cm  →  BMI: 22,9\n                  Einstufung: Normalgewicht\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Gewicht in kg: \");\nint kg = int.Parse(Console.ReadLine());\nConsole.Write(\"Größe in cm: \");\nint cm = int.Parse(Console.ReadLine());\ndouble meter = cm / 100.0;\ndouble bmi = kg / (meter * meter);\nConsole.WriteLine($\"BMI: {bmi:F1}\");\nif (bmi < 18.5)\n    Console.WriteLine(\"Einstufung: Untergewicht\");\nelse if (bmi < 25)\n    Console.WriteLine(\"Einstufung: Normalgewicht\");\nelse if (bmi < 30)\n    Console.WriteLine(\"Einstufung: Übergewicht\");\nelse\n    Console.WriteLine(\"Einstufung: Adipositas\");\n",
+     "hint": "Wandle die Zentimeter zuerst in Meter um. Vorsicht: Teilst du zwei ganze Zahlen, fallen die Nachkommastellen weg.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "70",
+        "175"
+       ],
+       "expected": "BMI: 22,9\nEinstufung: Normalgewicht"
+      },
+      {
+       "input": [
+        "50",
+        "180"
+       ],
+       "expected": "BMI: 15,4\nEinstufung: Untergewicht"
+      },
+      {
+       "input": [
+        "90",
+        "180"
+       ],
+       "expected": "BMI: 27,8\nEinstufung: Übergewicht"
+      },
+      {
+       "input": [
+        "120",
+        "170"
+       ],
+       "expected": "BMI: 41,5\nEinstufung: Adipositas"
+      },
+      {
+       "input": [
+        "62",
+        "160"
+       ],
+       "expected": "BMI: 24,2\nEinstufung: Normalgewicht"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int kg = int.Parse(Console.ReadLine());\nint cm = int.Parse(Console.ReadLine());\nint meter = cm / 100;\ndouble bmi = kg / (meter * meter);\nConsole.WriteLine($\"BMI: {bmi:F1}\");\nif (bmi < 18.5) Console.WriteLine(\"Einstufung: Untergewicht\");\nelse if (bmi < 25) Console.WriteLine(\"Einstufung: Normalgewicht\");\nelse if (bmi < 30) Console.WriteLine(\"Einstufung: Übergewicht\");\nelse Console.WriteLine(\"Einstufung: Adipositas\");\n"
+     ]
+    },
+    {
+     "id": "fl17",
+     "title": "Dreiecksprüfer",
+     "topic": "Entscheidungen",
+     "task": "Das Programm liest drei Seitenlängen (ganze Zahlen) ein und sagt, was für ein Dreieck daraus entsteht. Lassen sich die drei Seiten nicht zu einem echten Dreieck zusammenlegen, meldet es „Kein Dreieck“. Das gilt auch, wenn das Dreieck völlig flach wäre. Fragen vor den Eingaben sind erlaubt.\n\n```\n3, 3, 3  →  Gleichseitiges Dreieck\n5, 3, 3  →  Gleichschenkliges Dreieck\n3, 4, 5  →  Allgemeines Dreieck\n1, 2, 3  →  Kein Dreieck\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint c = int.Parse(Console.ReadLine());\nif (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a)\n    Console.WriteLine(\"Kein Dreieck\");\nelse if (a == b && b == c)\n    Console.WriteLine(\"Gleichseitiges Dreieck\");\nelse if (a == b || b == c || a == c)\n    Console.WriteLine(\"Gleichschenkliges Dreieck\");\nelse\n    Console.WriteLine(\"Allgemeines Dreieck\");\n",
+     "hint": "Ein Dreieck gibt es nur, wenn jede Seite kürzer ist als die beiden anderen zusammen. Prüfe das zuerst.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "3",
+        "3"
+       ],
+       "expected": "Gleichseitiges Dreieck"
+      },
+      {
+       "input": [
+        "3",
+        "3",
+        "5"
+       ],
+       "expected": "Gleichschenkliges Dreieck"
+      },
+      {
+       "input": [
+        "5",
+        "3",
+        "3"
+       ],
+       "expected": "Gleichschenkliges Dreieck"
+      },
+      {
+       "input": [
+        "3",
+        "5",
+        "3"
+       ],
+       "expected": "Gleichschenkliges Dreieck"
+      },
+      {
+       "input": [
+        "3",
+        "4",
+        "5"
+       ],
+       "expected": "Allgemeines Dreieck"
+      },
+      {
+       "input": [
+        "1",
+        "2",
+        "3"
+       ],
+       "expected": "Kein Dreieck"
+      },
+      {
+       "input": [
+        "1",
+        "1",
+        "5"
+       ],
+       "expected": "Kein Dreieck"
+      },
+      {
+       "input": [
+        "2",
+        "5",
+        "5"
+       ],
+       "expected": "Gleichschenkliges Dreieck"
+      },
+      {
+       "input": [
+        "0",
+        "0",
+        "0"
+       ],
+       "expected": "Kein Dreieck"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint c = int.Parse(Console.ReadLine());\nif (a == b && b == c) Console.WriteLine(\"Gleichseitiges Dreieck\");\nelse if (a == b || b == c || a == c) Console.WriteLine(\"Gleichschenkliges Dreieck\");\nelse Console.WriteLine(\"Allgemeines Dreieck\");\n",
+      "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint c = int.Parse(Console.ReadLine());\nif (a + b <= c || a + c <= b || b + c <= a) Console.WriteLine(\"Kein Dreieck\");\nelse if (a == b && b == c) Console.WriteLine(\"Gleichseitiges Dreieck\");\nelse if (a == b) Console.WriteLine(\"Gleichschenkliges Dreieck\");\nelse Console.WriteLine(\"Allgemeines Dreieck\");\n"
+     ]
+    },
+    {
+     "id": "fl18",
+     "title": "Sparschwein",
+     "topic": "Rechnen",
+     "task": "Du sparst für ein Ziel und wirfst jeden Monat denselben Betrag ins Sparschwein. Das Programm liest zuerst den Zielbetrag und dann den Monatsbetrag ein (beides ganze Euro) und gibt aus, nach wie vielen Monaten das Ziel erreicht oder überschritten ist. Fragen vor den Eingaben sind erlaubt.\n\n```\n100 €, 15 € pro Monat  →  Monate bis zum Ziel: 7\n60 €, 20 € pro Monat   →  Monate bis zum Ziel: 3\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Ziel: \");\nint ziel = int.Parse(Console.ReadLine());\nConsole.Write(\"Pro Monat: \");\nint rate = int.Parse(Console.ReadLine());\nint monate = 0;\nint gespart = 0;\nwhile (gespart < ziel)\n{\n    gespart += rate;\n    monate++;\n}\nConsole.WriteLine($\"Monate bis zum Ziel: {monate}\");\n",
+     "hint": "Auch ein angefangener Monat zählt: Fehlt am Ende noch ein Rest, brauchst du einen Monat mehr.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "100",
+        "15"
+       ],
+       "expected": "Monate bis zum Ziel: 7"
+      },
+      {
+       "input": [
+        "60",
+        "20"
+       ],
+       "expected": "Monate bis zum Ziel: 3"
+      },
+      {
+       "input": [
+        "10",
+        "50"
+       ],
+       "expected": "Monate bis zum Ziel: 1"
+      },
+      {
+       "input": [
+        "1000",
+        "1"
+       ],
+       "expected": "Monate bis zum Ziel: 1000"
+      },
+      {
+       "input": [
+        "99",
+        "33"
+       ],
+       "expected": "Monate bis zum Ziel: 3"
+      },
+      {
+       "input": [
+        "250",
+        "40"
+       ],
+       "expected": "Monate bis zum Ziel: 7"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int ziel = int.Parse(Console.ReadLine());\nint rate = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Monate bis zum Ziel: {ziel / rate}\");\n"
+     ]
+    },
+    {
+     "id": "fl19",
+     "title": "Stellen zählen",
+     "topic": "Zahlen & Texte",
+     "task": "Das Programm liest eine ganze Zahl ein und gibt aus, wie viele Ziffern sie hat. Ein Minuszeichen ist keine Ziffer. Eine Frage vor der Eingabe ist erlaubt.\n\n```\n2026  →  Stellen: 4\n-250  →  Stellen: 3\n0     →  Stellen: 1\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Zahl: \");\nint zahl = Math.Abs(int.Parse(Console.ReadLine()));\nint stellen = 1;\nwhile (zahl >= 10)\n{\n    zahl /= 10;\n    stellen++;\n}\nConsole.WriteLine($\"Stellen: {stellen}\");\n",
+     "hint": "Überleg dir, was mit einer Zahl passiert, wenn du sie immer wieder durch 10 teilst. Und was machst du mit dem Vorzeichen?",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Stellen: 1"
+      },
+      {
+       "input": [
+        "2026"
+       ],
+       "expected": "Stellen: 4"
+      },
+      {
+       "input": [
+        "-250"
+       ],
+       "expected": "Stellen: 3"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Stellen: 1"
+      },
+      {
+       "input": [
+        "1000000"
+       ],
+       "expected": "Stellen: 7"
+      },
+      {
+       "input": [
+        "-5"
+       ],
+       "expected": "Stellen: 1"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string eingabe = Console.ReadLine();\nConsole.WriteLine($\"Stellen: {eingabe.Length}\");\n"
+     ]
+    },
+    {
+     "id": "fl20",
+     "title": "Spiegelzahl",
+     "topic": "Zahlen",
+     "task": "Das Programm liest eine ganze Zahl (0 oder größer) ein und gibt ihre Ziffern in umgekehrter Reihenfolge als Zahl aus. Führende Nullen fallen dabei weg. Eine Frage vor der Eingabe ist erlaubt.\n\n```\n1234  →  Gespiegelt: 4321\n1200  →  Gespiegelt: 21\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Zahl: \");\nint zahl = int.Parse(Console.ReadLine());\nint gespiegelt = 0;\nwhile (zahl > 0)\n{\n    gespiegelt = gespiegelt * 10 + zahl % 10;\n    zahl /= 10;\n}\nConsole.WriteLine($\"Gespiegelt: {gespiegelt}\");\n",
+     "hint": "Die letzte Ziffer einer Zahl bekommst du mit dem Rest beim Teilen durch 10.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1234"
+       ],
+       "expected": "Gespiegelt: 4321"
+      },
+      {
+       "input": [
+        "1200"
+       ],
+       "expected": "Gespiegelt: 21"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Gespiegelt: 7"
+      },
+      {
+       "input": [
+        "90210"
+       ],
+       "expected": "Gespiegelt: 1209"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Gespiegelt: 0"
+      },
+      {
+       "input": [
+        "1000001"
+       ],
+       "expected": "Gespiegelt: 1000001"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int zahl = int.Parse(Console.ReadLine());\nint gespiegelt = 0;\nwhile (zahl > 0)\n{\n    gespiegelt += zahl % 10;\n    zahl /= 10;\n}\nConsole.WriteLine($\"Gespiegelt: {gespiegelt}\");\n"
+     ]
+    },
+    {
+     "id": "fl21",
+     "title": "Bilderrahmen",
+     "topic": "Schleifen",
+     "task": "Das Programm liest erst die Breite, dann die Höhe ein (beide mindestens 1) und zeichnet einen Rahmen aus `#`. Innen bleibt der Rahmen leer. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n5, 3  →  #####\n         #   #\n         #####\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int breite = int.Parse(Console.ReadLine());\nint hoehe = int.Parse(Console.ReadLine());\nfor (int zeile = 0; zeile < hoehe; zeile++)\n{\n    if (zeile == 0 || zeile == hoehe - 1 || breite == 1)\n        Console.WriteLine(new string('#', breite));\n    else\n        Console.WriteLine(\"#\" + new string(' ', breite - 2) + \"#\");\n}\n",
+     "hint": "Die erste und die letzte Zeile sind voll, alle anderen haben nur am Rand ein Zeichen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "5",
+        "3"
+       ],
+       "expected": "#####\n#   #\n#####"
+      },
+      {
+       "input": [
+        "2",
+        "2"
+       ],
+       "expected": "##\n##"
+      },
+      {
+       "input": [
+        "4",
+        "1"
+       ],
+       "expected": "####"
+      },
+      {
+       "input": [
+        "1",
+        "4"
+       ],
+       "expected": "#\n#\n#\n#"
+      },
+      {
+       "input": [
+        "6",
+        "5"
+       ],
+       "expected": "######\n#    #\n#    #\n#    #\n######"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int breite = int.Parse(Console.ReadLine());\nint hoehe = int.Parse(Console.ReadLine());\nfor (int zeile = 0; zeile < hoehe; zeile++)\n    Console.WriteLine(new string('#', breite));\n"
+     ]
+    },
+    {
+     "id": "fl22",
+     "title": "Quadrat-Differenz",
+     "topic": "Schleifen & Rechnen",
+     "task": "Für eine Zahl n rechnet das Programm zweierlei aus: das Quadrat der Summe 1 + 2 + … + n und die Summe der Quadrate 1² + 2² + … + n². Danach gibt es den Unterschied aus. Eine Frage vor der Eingabe ist erlaubt.\n\n```\n10  →  Quadrat der Summe: 3025\n        Summe der Quadrate: 385\n        Differenz: 2640\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"n: \");\nint n = int.Parse(Console.ReadLine());\nlong summe = 0;\nlong quadrate = 0;\nfor (int i = 1; i <= n; i++)\n{\n    summe += i;\n    quadrate += (long)i * i;\n}\nConsole.WriteLine($\"Quadrat der Summe: {summe * summe}\");\nConsole.WriteLine($\"Summe der Quadrate: {quadrate}\");\nConsole.WriteLine($\"Differenz: {summe * summe - quadrate}\");\n",
+     "hint": "Sammle beide Summen gleichzeitig in zwei eigenen Variablen. Das Quadrieren der ersten Summe kommt erst ganz am Ende.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Quadrat der Summe: 3025\nSumme der Quadrate: 385\nDifferenz: 2640"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Quadrat der Summe: 1\nSumme der Quadrate: 1\nDifferenz: 0"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Quadrat der Summe: 225\nSumme der Quadrate: 55\nDifferenz: 170"
+      },
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "Quadrat der Summe: 25502500\nSumme der Quadrate: 338350\nDifferenz: 25164150"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int n = int.Parse(Console.ReadLine());\nlong summe = 0, quadrate = 0;\nfor (int i = 1; i <= n; i++) { summe += i * i; quadrate += i * i; }\nConsole.WriteLine($\"Quadrat der Summe: {summe}\");\nConsole.WriteLine($\"Summe der Quadrate: {quadrate}\");\nConsole.WriteLine($\"Differenz: {summe - quadrate}\");\n"
+     ]
+    },
+    {
+     "id": "fl23",
+     "title": "DNA-Vergleich",
+     "topic": "Texte",
+     "task": "Zwei DNA-Stränge aus den Buchstaben A, C, G und T werden nacheinander eingegeben. Das Programm zählt, an wie vielen Stellen sich die beiden unterscheiden. Sind sie verschieden lang, ist kein Vergleich möglich. Fragen vor den Eingaben sind erlaubt.\n\n```\nGGACG und GGTCA  →  Unterschiede: 2\nAGT und AGTC     →  Die Stränge sind unterschiedlich lang.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string a = Console.ReadLine().Trim();\nstring b = Console.ReadLine().Trim();\nif (a.Length != b.Length)\n{\n    Console.WriteLine(\"Die Stränge sind unterschiedlich lang.\");\n}\nelse\n{\n    int unterschiede = 0;\n    for (int i = 0; i < a.Length; i++)\n    {\n        if (a[i] != b[i])\n            unterschiede++;\n    }\n    Console.WriteLine($\"Unterschiede: {unterschiede}\");\n}\n",
+     "hint": "Vergleiche die beiden Texte Buchstabe für Buchstabe an derselben Position.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "GGACG",
+        "GGTCA"
+       ],
+       "expected": "Unterschiede: 2"
+      },
+      {
+       "input": [
+        "AGT",
+        "AGTC"
+       ],
+       "expected": "Die Stränge sind unterschiedlich lang."
+      },
+      {
+       "input": [
+        "A",
+        "A"
+       ],
+       "expected": "Unterschiede: 0"
+      },
+      {
+       "input": [
+        "GAGCCTACTAACGGGAT",
+        "CATCGTAATGACGGCCT"
+       ],
+       "expected": "Unterschiede: 7"
+      },
+      {
+       "input": [
+        "ACGT",
+        "TGCA"
+       ],
+       "expected": "Unterschiede: 4"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string a = Console.ReadLine();\nstring b = Console.ReadLine();\nint unterschiede = 0;\nfor (int i = 0; i < Math.Min(a.Length, b.Length); i++)\n    if (a[i] != b[i]) unterschiede++;\nConsole.WriteLine($\"Unterschiede: {unterschiede}\");\n"
+     ]
+    },
+    {
+     "id": "fl24",
+     "title": "Wecker stellen",
+     "topic": "Rechnen & Texte",
+     "task": "Das Programm liest eine Uhrzeit im Format `HH:MM` und danach eine Anzahl Minuten ein. Es gibt aus, wie spät es nach dieser Zeit ist, wieder im Format `HH:MM`. Über Mitternacht geht es einfach am nächsten Tag weiter. Fragen vor den Eingaben sind erlaubt.\n\n```\n08:00 und 90  →  Neue Uhrzeit: 09:30\n23:50 und 25  →  Neue Uhrzeit: 00:15\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Uhrzeit: \");\nstring[] teile = Console.ReadLine().Split(':');\nConsole.Write(\"Minuten: \");\nint dazu = int.Parse(Console.ReadLine());\nint minuten = int.Parse(teile[0]) * 60 + int.Parse(teile[1]) + dazu;\nminuten %= 24 * 60;\nConsole.WriteLine($\"Neue Uhrzeit: {minuten / 60:D2}:{minuten % 60:D2}\");\n",
+     "hint": "Rechne alles in Minuten seit Mitternacht um. Ein Tag hat 1440 Minuten, was darüber hinausgeht, fängt wieder bei null an.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "08:00",
+        "90"
+       ],
+       "expected": "Neue Uhrzeit: 09:30"
+      },
+      {
+       "input": [
+        "23:50",
+        "25"
+       ],
+       "expected": "Neue Uhrzeit: 00:15"
+      },
+      {
+       "input": [
+        "12:34",
+        "0"
+       ],
+       "expected": "Neue Uhrzeit: 12:34"
+      },
+      {
+       "input": [
+        "10:00",
+        "1440"
+       ],
+       "expected": "Neue Uhrzeit: 10:00"
+      },
+      {
+       "input": [
+        "22:15",
+        "200"
+       ],
+       "expected": "Neue Uhrzeit: 01:35"
+      },
+      {
+       "input": [
+        "06:45",
+        "3000"
+       ],
+       "expected": "Neue Uhrzeit: 08:45"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] teile = Console.ReadLine().Split(':');\nint dazu = int.Parse(Console.ReadLine());\nint minuten = int.Parse(teile[0]) * 60 + int.Parse(teile[1]) + dazu;\nConsole.WriteLine($\"Neue Uhrzeit: {minuten / 60:D2}:{minuten % 60:D2}\");\n"
+     ]
+    },
+    {
+     "id": "fl25",
+     "title": "Schnapszahl",
+     "topic": "Texte & Entscheidungen",
+     "task": "Eine Schnapszahl hat mindestens zwei Stellen, und alle Ziffern sind gleich. Das Programm liest eine natürliche Zahl ein und sagt, ob es eine ist. Eine Frage vor der Eingabe ist erlaubt.\n\n```\n777   →  Schnapszahl: ja\n7     →  Schnapszahl: nein\n1211  →  Schnapszahl: nein\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Zahl: \");\nstring zahl = Console.ReadLine().Trim();\nbool gleich = zahl.Length >= 2;\nforeach (char ziffer in zahl)\n{\n    if (ziffer != zahl[0])\n        gleich = false;\n}\nConsole.WriteLine(gleich ? \"Schnapszahl: ja\" : \"Schnapszahl: nein\");\n",
+     "hint": "Vergleiche jede Ziffer mit der ersten. Und denk an die Mindestlänge.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "777"
+       ],
+       "expected": "Schnapszahl: ja"
+      },
+      {
+       "input": [
+        "11"
+       ],
+       "expected": "Schnapszahl: ja"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Schnapszahl: nein"
+      },
+      {
+       "input": [
+        "1211"
+       ],
+       "expected": "Schnapszahl: nein"
+      },
+      {
+       "input": [
+        "99999"
+       ],
+       "expected": "Schnapszahl: ja"
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Schnapszahl: nein"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string zahl = Console.ReadLine().Trim();\nbool gleich = true;\nforeach (char ziffer in zahl) if (ziffer != zahl[0]) gleich = false;\nConsole.WriteLine(gleich ? \"Schnapszahl: ja\" : \"Schnapszahl: nein\");\n",
+      "string zahl = Console.ReadLine().Trim();\nConsole.WriteLine(zahl.Length >= 2 && zahl[0] == zahl[zahl.Length - 1] ? \"Schnapszahl: ja\" : \"Schnapszahl: nein\");\n"
+     ]
+    },
+    {
+     "id": "fl26",
+     "title": "Balkendiagramm",
+     "topic": "Schleifen",
+     "task": "Das Programm liest Zahlen von 1 bis 20 ein, bis eine leere Zeile kommt. Für jede Zahl zeichnet es eine Zeile mit der Zahl und einem Balken aus genau so vielen Sternen. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n3, 5, 1  →  3 | ***\n            5 | *****\n            1 | *\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "while (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    int n = int.Parse(zeile);\n    Console.WriteLine($\"{n} | {new string('*', n)}\");\n}\n",
+     "hint": "Lies so lange weiter, bis die Zeile leer ist. Jede Zahl wird sofort zu einer Ausgabezeile.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "5",
+        "1",
+        ""
+       ],
+       "expected": "3 | ***\n5 | *****\n1 | *"
+      },
+      {
+       "input": [
+        "10",
+        ""
+       ],
+       "expected": "10 | **********"
+      },
+      {
+       "input": [
+        "2",
+        "2",
+        "20",
+        ""
+       ],
+       "expected": "2 | **\n2 | **\n20 | ********************"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "while (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    int n = int.Parse(zeile);\n    Console.WriteLine($\"{n} | {new string('*', n + 1)}\");\n}\n"
+     ]
     }
    ]
   },
@@ -1004,6 +1751,1079 @@
      "requirements": [],
      "wrong": [
       "string[] woerter = Console.ReadLine().Split(' ');\nstring laengstes = woerter[0];\nforeach (string wort in woerter) if (wort.Length >= laengstes.Length) laengstes = wort;\nConsole.WriteLine($\"Längstes Wort: {laengstes} ({laengstes.Length} Buchstaben)\");\n"
+     ]
+    },
+    {
+     "id": "fm13",
+     "title": "Wechselgeld",
+     "topic": "Rechnen & Schleifen",
+     "task": "An der Kasse liest das Programm den Preis und den gegebenen Betrag ein (in Euro, mit Komma). Es gibt das Rückgeld aus und zerlegt es in möglichst wenige Scheine und Münzen (50 €, 20 €, 10 €, 5 €, 2 €, 1 €, 50 Cent, 20 Cent, 10 Cent, 5 Cent, 2 Cent, 1 Cent), vom größten zum kleinsten. Reicht das Geld nicht, sagt es das. Fragen vor den Eingaben sind erlaubt.\n\n```\n10,70 und 20  →  Rückgeld: 9,30 €\n                 1 × 5 €\n                 2 × 2 €\n                 1 × 20 Cent\n                 1 × 10 Cent\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Preis: \");\ndecimal preis = decimal.Parse(Console.ReadLine());\nConsole.Write(\"Gegeben: \");\ndecimal gegeben = decimal.Parse(Console.ReadLine());\nif (gegeben < preis)\n{\n    Console.WriteLine(\"Das Geld reicht nicht.\");\n    return;\n}\nConsole.WriteLine($\"Rückgeld: {gegeben - preis:F2} €\");\nint rest = (int)((gegeben - preis) * 100);\nint[] werte = { 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1 };\nforeach (int wert in werte)\n{\n    int anzahl = rest / wert;\n    if (anzahl > 0)\n    {\n        string name = wert >= 100 ? $\"{wert / 100} €\" : $\"{wert} Cent\";\n        Console.WriteLine($\"{anzahl} × {name}\");\n        rest %= wert;\n    }\n}\n",
+     "hint": "Rechne das Rückgeld in ganze Cent um, dann rechnet es sich ohne Rundungsfehler. Nimm von jedem Wert so viele Stücke, wie hineinpassen, und mach mit dem Rest weiter.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10,70",
+        "20"
+       ],
+       "expected": "Rückgeld: 9,30 €\n1 × 5 €\n2 × 2 €\n1 × 20 Cent\n1 × 10 Cent"
+      },
+      {
+       "input": [
+        "3,99",
+        "5"
+       ],
+       "expected": "Rückgeld: 1,01 €\n1 × 1 €\n1 × 1 Cent"
+      },
+      {
+       "input": [
+        "12",
+        "12"
+       ],
+       "expected": "Rückgeld: 0,00 €"
+      },
+      {
+       "input": [
+        "50",
+        "20"
+       ],
+       "expected": "Das Geld reicht nicht."
+      },
+      {
+       "input": [
+        "0,01",
+        "100"
+       ],
+       "expected": "Rückgeld: 99,99 €\n1 × 50 €\n2 × 20 €\n1 × 5 €\n2 × 2 €\n1 × 50 Cent\n2 × 20 Cent\n1 × 5 Cent\n2 × 2 Cent"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "decimal preis = decimal.Parse(Console.ReadLine());\ndecimal gegeben = decimal.Parse(Console.ReadLine());\nif (gegeben < preis) { Console.WriteLine(\"Das Geld reicht nicht.\"); return; }\nConsole.WriteLine($\"Rückgeld: {gegeben - preis:F2} €\");\nint rest = (int)((gegeben - preis) * 100);\nint[] werte = { 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1 };\nforeach (int wert in werte)\n    while (rest >= wert)\n    {\n        Console.WriteLine(\"1 × \" + (wert >= 100 ? $\"{wert / 100} €\" : $\"{wert} Cent\"));\n        rest -= wert;\n    }\n"
+     ]
+    },
+    {
+     "id": "fm14",
+     "title": "Zahlenpyramide",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Höhe von 1 bis 9 ein und baut eine Zahlenpyramide. In jeder Zeile zählen die Ziffern bis zur Zeilennummer hinauf und wieder hinunter, ohne Leerzeichen dazwischen. Die Pyramide steht mittig, die unterste Zeile beginnt ganz links. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n4  →     1\n        121\n       12321\n      1234321\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int hoehe = int.Parse(Console.ReadLine());\nfor (int zeile = 1; zeile <= hoehe; zeile++)\n{\n    string text = new string(' ', hoehe - zeile);\n    for (int i = 1; i <= zeile; i++)\n        text += i;\n    for (int i = zeile - 1; i >= 1; i--)\n        text += i;\n    Console.WriteLine(text);\n}\n",
+     "hint": "Jede Zeile besteht aus drei Teilen: Leerzeichen davor, ein Teil, der hinaufzählt, und einer, der wieder hinunterzählt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "   1\n  121\n 12321\n1234321"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "1"
+      },
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "     1\n    121\n   12321\n  1234321\n 123454321\n12345654321"
+      },
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "        1\n       121\n      12321\n     1234321\n    123454321\n   12345654321\n  1234567654321\n 123456787654321\n12345678987654321"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int hoehe = int.Parse(Console.ReadLine());\nfor (int zeile = 1; zeile <= hoehe; zeile++)\n{\n    string text = new string(' ', hoehe - zeile);\n    for (int i = 1; i <= zeile; i++) text += i;\n    Console.WriteLine(text);\n}\n"
+     ]
+    },
+    {
+     "id": "fm15",
+     "title": "Pangramm",
+     "topic": "Texte",
+     "task": "Ein Pangramm ist ein Satz, in dem jeder Buchstabe von A bis Z mindestens einmal vorkommt. Groß- und Kleinschreibung spielt keine Rolle, Umlaute und ß werden nicht gebraucht. Das Programm liest einen Satz ein und sagt, ob er ein Pangramm ist.\n\n```\nFranz jagt im komplett verwahrlosten Taxi quer durch Bayern  →  Pangramm: ja\nHallo Welt  →  Pangramm: nein\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string satz = Console.ReadLine().ToLower();\nbool alle = true;\nfor (char buchstabe = 'a'; buchstabe <= 'z'; buchstabe++)\n{\n    if (!satz.Contains(buchstabe))\n        alle = false;\n}\nConsole.WriteLine(alle ? \"Pangramm: ja\" : \"Pangramm: nein\");\n",
+     "hint": "Geh das Alphabet Buchstabe für Buchstabe durch und schau, ob jeder im Satz vorkommt. Vorher alles in eine Schreibweise bringen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern"
+       ],
+       "expected": "Pangramm: ja"
+      },
+      {
+       "input": [
+        "Hallo Welt"
+       ],
+       "expected": "Pangramm: nein"
+      },
+      {
+       "input": [
+        "The quick brown fox jumps over the lazy dog"
+       ],
+       "expected": "Pangramm: ja"
+      },
+      {
+       "input": [
+        "Zwölf Boxkämpfer jagen Viktor quer über den großen Sylter Deich"
+       ],
+       "expected": "Pangramm: ja"
+      },
+      {
+       "input": [
+        "abcdefghijklmnopqrstuvwxy"
+       ],
+       "expected": "Pangramm: nein"
+      },
+      {
+       "input": [
+        "Jörg fährt 12 Kilometer mit dem Quad, Zoë läuft barfuß!"
+       ],
+       "expected": "Pangramm: nein"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string satz = Console.ReadLine();\nbool alle = true;\nfor (char buchstabe = 'a'; buchstabe <= 'z'; buchstabe++)\n    if (!satz.Contains(buchstabe)) alle = false;\nConsole.WriteLine(alle ? \"Pangramm: ja\" : \"Pangramm: nein\");\n",
+      "string satz = Console.ReadLine().ToLower();\nConsole.WriteLine(satz.Distinct().Count() >= 26 ? \"Pangramm: ja\" : \"Pangramm: nein\");\n"
+     ]
+    },
+    {
+     "id": "fm16",
+     "title": "Isogramm",
+     "topic": "Texte",
+     "task": "In einem Isogramm kommt kein Buchstabe doppelt vor. Groß- und Kleinschreibung zählt dabei gleich, Leerzeichen und Bindestriche werden nicht mitgezählt. Das Programm liest ein Wort oder eine Wortgruppe ein und sagt, ob es ein Isogramm ist.\n\n```\nZwickel       →  Isogramm: ja\nAlpha         →  Isogramm: nein\nsix-year-old  →  Isogramm: ja\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string text = Console.ReadLine().ToLower();\nList<char> gesehen = new List<char>();\nbool isogramm = true;\nforeach (char zeichen in text)\n{\n    if (!char.IsLetter(zeichen))\n        continue;\n    if (gesehen.Contains(zeichen))\n        isogramm = false;\n    gesehen.Add(zeichen);\n}\nConsole.WriteLine(isogramm ? \"Isogramm: ja\" : \"Isogramm: nein\");\n",
+     "hint": "Merk dir jeden Buchstaben, den du schon gesehen hast. Taucht einer ein zweites Mal auf, ist die Sache klar.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Zwickel"
+       ],
+       "expected": "Isogramm: ja"
+      },
+      {
+       "input": [
+        "Alpha"
+       ],
+       "expected": "Isogramm: nein"
+      },
+      {
+       "input": [
+        "six-year-old"
+       ],
+       "expected": "Isogramm: ja"
+      },
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Isogramm: nein"
+      },
+      {
+       "input": [
+        "Blitz-Quark"
+       ],
+       "expected": "Isogramm: ja"
+      },
+      {
+       "input": [
+        "Ein Tag"
+       ],
+       "expected": "Isogramm: ja"
+      },
+      {
+       "input": [
+        "Dermatoglyphics"
+       ],
+       "expected": "Isogramm: ja"
+      },
+      {
+       "input": [
+        "Anna"
+       ],
+       "expected": "Isogramm: nein"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string text = Console.ReadLine();\nConsole.WriteLine(text.Distinct().Count() == text.Length ? \"Isogramm: ja\" : \"Isogramm: nein\");\n",
+      "string text = Console.ReadLine().ToLower();\nConsole.WriteLine(text.Distinct().Count() == text.Length ? \"Isogramm: ja\" : \"Isogramm: nein\");\n"
+     ]
+    },
+    {
+     "id": "fm17",
+     "title": "Armstrong-Zahl",
+     "topic": "Zahlen",
+     "task": "Eine Armstrong-Zahl ist gleich der Summe ihrer Ziffern, wobei jede Ziffer hoch der Anzahl der Stellen genommen wird. Beispiel: 153 = 1³ + 5³ + 3³. Das Programm liest eine natürliche Zahl ein und sagt, ob sie eine Armstrong-Zahl ist.\n\n```\n153   →  Armstrong-Zahl: ja\n154   →  Armstrong-Zahl: nein\n9474  →  Armstrong-Zahl: ja\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string text = Console.ReadLine().Trim();\nint zahl = int.Parse(text);\nlong summe = 0;\nforeach (char ziffer in text)\n{\n    summe += (long)Math.Pow(ziffer - '0', text.Length);\n}\nConsole.WriteLine(summe == zahl ? \"Armstrong-Zahl: ja\" : \"Armstrong-Zahl: nein\");\n",
+     "hint": "Du brauchst zwei Dinge: die einzelnen Ziffern und wie viele es sind. Beides bekommst du bequem, wenn du die Zahl als Text betrachtest.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "153"
+       ],
+       "expected": "Armstrong-Zahl: ja"
+      },
+      {
+       "input": [
+        "154"
+       ],
+       "expected": "Armstrong-Zahl: nein"
+      },
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "Armstrong-Zahl: ja"
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Armstrong-Zahl: nein"
+      },
+      {
+       "input": [
+        "9474"
+       ],
+       "expected": "Armstrong-Zahl: ja"
+      },
+      {
+       "input": [
+        "9475"
+       ],
+       "expected": "Armstrong-Zahl: nein"
+      },
+      {
+       "input": [
+        "370"
+       ],
+       "expected": "Armstrong-Zahl: ja"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Armstrong-Zahl: ja"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string text = Console.ReadLine().Trim();\nint zahl = int.Parse(text);\nint summe = 0;\nforeach (char ziffer in text) summe += (ziffer - '0') * (ziffer - '0') * (ziffer - '0');\nConsole.WriteLine(summe == zahl ? \"Armstrong-Zahl: ja\" : \"Armstrong-Zahl: nein\");\n"
+     ]
+    },
+    {
+     "id": "fm18",
+     "title": "Vollkommene Zahlen",
+     "topic": "Zahlen & Schleifen",
+     "task": "Addiert man alle Teiler einer Zahl außer der Zahl selbst, ist das Ergebnis gleich der Zahl (vollkommen), größer (abundant) oder kleiner (defizient). Das Programm liest eine Zahl ab 1 ein und ordnet sie ein. Beispiel: Die Teiler von 6 sind 1, 2 und 3, zusammen 6.\n\n```\n6   →  Einordnung: vollkommen\n12  →  Einordnung: abundant\n8   →  Einordnung: defizient\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = int.Parse(Console.ReadLine());\nint summe = 0;\nfor (int teiler = 1; teiler < zahl; teiler++)\n{\n    if (zahl % teiler == 0)\n        summe += teiler;\n}\nif (summe == zahl)\n    Console.WriteLine(\"Einordnung: vollkommen\");\nelse if (summe > zahl)\n    Console.WriteLine(\"Einordnung: abundant\");\nelse\n    Console.WriteLine(\"Einordnung: defizient\");\n",
+     "hint": "Probier alle möglichen Teiler unterhalb der Zahl durch. Ob einer passt, verrät der Rest beim Teilen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "Einordnung: vollkommen"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "Einordnung: abundant"
+      },
+      {
+       "input": [
+        "8"
+       ],
+       "expected": "Einordnung: defizient"
+      },
+      {
+       "input": [
+        "28"
+       ],
+       "expected": "Einordnung: vollkommen"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Einordnung: defizient"
+      },
+      {
+       "input": [
+        "13"
+       ],
+       "expected": "Einordnung: defizient"
+      },
+      {
+       "input": [
+        "496"
+       ],
+       "expected": "Einordnung: vollkommen"
+      },
+      {
+       "input": [
+        "945"
+       ],
+       "expected": "Einordnung: abundant"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int zahl = int.Parse(Console.ReadLine());\nint summe = 0;\nfor (int teiler = 1; teiler <= zahl; teiler++) if (zahl % teiler == 0) summe += teiler;\nif (summe == zahl) Console.WriteLine(\"Einordnung: vollkommen\");\nelse if (summe > zahl) Console.WriteLine(\"Einordnung: abundant\");\nelse Console.WriteLine(\"Einordnung: defizient\");\n"
+     ]
+    },
+    {
+     "id": "fm19",
+     "title": "Scrabble-Punkte",
+     "topic": "Texte",
+     "task": "Beim Scrabble bringt jeder Buchstabe Punkte. Das Programm liest ein Wort ein und gibt die Summe aus. Groß- und Kleinschreibung zählt gleich. Die Punkte (deutsche Ausgabe):\n\n```\n1 Punkt:    E N S I R T U A D\n2 Punkte:   H G L O\n3 Punkte:   M B W Z\n4 Punkte:   C F K P\n6 Punkte:   Ä J Ü V\n8 Punkte:   Ö X\n10 Punkte:  Q Y\n\nHallo  →  Punkte: 9\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string wort = Console.ReadLine().Trim();\nint punkte = 0;\nforeach (char zeichen in wort.ToUpper())\n{\n    punkte += Wert(zeichen);\n}\nConsole.WriteLine($\"Punkte: {punkte}\");\n\nstatic int Wert(char b)\n{\n    if (\"ENSIRTUAD\".Contains(b)) return 1;\n    if (\"HGLO\".Contains(b)) return 2;\n    if (\"MBWZ\".Contains(b)) return 3;\n    if (\"CFKP\".Contains(b)) return 4;\n    if (\"ÄJÜV\".Contains(b)) return 6;\n    if (\"ÖX\".Contains(b)) return 8;\n    if (\"QY\".Contains(b)) return 10;\n    return 0;\n}\n",
+     "hint": "Bring das Wort zuerst in eine einheitliche Schreibweise. Dann brauchst du für jeden Buchstaben nur noch seinen Wert aus der Tabelle.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Punkte: 9"
+      },
+      {
+       "input": [
+        "Quiz"
+       ],
+       "expected": "Punkte: 15"
+      },
+      {
+       "input": [
+        "Käse"
+       ],
+       "expected": "Punkte: 12"
+      },
+      {
+       "input": [
+        "xylophon"
+       ],
+       "expected": "Punkte: 31"
+      },
+      {
+       "input": [
+        "Öl"
+       ],
+       "expected": "Punkte: 10"
+      },
+      {
+       "input": [
+        "Programmieren"
+       ],
+       "expected": "Punkte: 22"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string wort = Console.ReadLine().Trim();\nint punkte = 0;\nforeach (char b in wort)\n{\n    if (\"ENSIRTUAD\".Contains(b)) punkte += 1;\n    else if (\"HGLO\".Contains(b)) punkte += 2;\n    else if (\"MBWZ\".Contains(b)) punkte += 3;\n    else if (\"CFKP\".Contains(b)) punkte += 4;\n    else if (\"ÄJÜV\".Contains(b)) punkte += 6;\n    else if (\"ÖX\".Contains(b)) punkte += 8;\n    else if (\"QY\".Contains(b)) punkte += 10;\n}\nConsole.WriteLine($\"Punkte: {punkte}\");\n"
+     ]
+    },
+    {
+     "id": "fm20",
+     "title": "Mürrischer Teenager",
+     "topic": "Texte & Entscheidungen",
+     "task": "Lea ist 15 und antwortet auf alles mit einem von fünf Sätzen. Das Programm liest, was man zu ihr sagt, und gibt ihre Antwort aus:\n\n- Nichts gesagt (leer oder nur Leerzeichen): „Na gut, dann eben nicht.“\n- Eine Frage, komplett in Großbuchstaben gebrüllt: „Chill mal, ich denk ja schon nach!“\n- Sonst etwas Gebrülltes, also mit Buchstaben, die alle groß sind: „Hey, nicht so laut!“\n- Eine normale Frage, erkennbar am Fragezeichen am Ende: „Klar.“\n- Alles andere: „Ist mir egal.“\n\n```\nWie geht's?            →  Klar.\nRÄUM DEIN ZIMMER AUF!  →  Hey, nicht so laut!\n1, 2, 3                →  Ist mir egal.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string satz = (Console.ReadLine() ?? \"\").Trim();\nbool frage = satz.EndsWith(\"?\");\nbool hatBuchstaben = false;\nforeach (char z in satz)\n    if (char.IsLetter(z)) hatBuchstaben = true;\nbool laut = hatBuchstaben && satz == satz.ToUpper();\n\nif (satz == \"\")\n    Console.WriteLine(\"Na gut, dann eben nicht.\");\nelse if (laut && frage)\n    Console.WriteLine(\"Chill mal, ich denk ja schon nach!\");\nelse if (laut)\n    Console.WriteLine(\"Hey, nicht so laut!\");\nelse if (frage)\n    Console.WriteLine(\"Klar.\");\nelse\n    Console.WriteLine(\"Ist mir egal.\");\n",
+     "hint": "Bestimme zuerst ein paar Eigenschaften des Satzes (leer? Frage? gebrüllt?) und entscheide dann in der richtigen Reihenfolge. Ein Satz ganz ohne Buchstaben kann nicht gebrüllt sein.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Wie geht's?"
+       ],
+       "expected": "Klar."
+      },
+      {
+       "input": [
+        "RÄUM DEIN ZIMMER AUF!"
+       ],
+       "expected": "Hey, nicht so laut!"
+      },
+      {
+       "input": [
+        "WARUM?"
+       ],
+       "expected": "Chill mal, ich denk ja schon nach!"
+      },
+      {
+       "input": [
+        ""
+       ],
+       "expected": "Na gut, dann eben nicht."
+      },
+      {
+       "input": [
+        "   "
+       ],
+       "expected": "Na gut, dann eben nicht."
+      },
+      {
+       "input": [
+        "Okay."
+       ],
+       "expected": "Ist mir egal."
+      },
+      {
+       "input": [
+        "1, 2, 3?"
+       ],
+       "expected": "Klar."
+      },
+      {
+       "input": [
+        "1, 2, 3"
+       ],
+       "expected": "Ist mir egal."
+      },
+      {
+       "input": [
+        "Hast du Zeit?   "
+       ],
+       "expected": "Klar."
+      },
+      {
+       "input": [
+        "OK"
+       ],
+       "expected": "Hey, nicht so laut!"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string satz = (Console.ReadLine() ?? \"\").Trim();\nbool frage = satz.EndsWith(\"?\");\nbool laut = satz == satz.ToUpper();\nif (satz == \"\") Console.WriteLine(\"Na gut, dann eben nicht.\");\nelse if (laut && frage) Console.WriteLine(\"Chill mal, ich denk ja schon nach!\");\nelse if (laut) Console.WriteLine(\"Hey, nicht so laut!\");\nelse if (frage) Console.WriteLine(\"Klar.\");\nelse Console.WriteLine(\"Ist mir egal.\");\n"
+     ]
+    },
+    {
+     "id": "fm21",
+     "title": "ggT und kgV",
+     "topic": "Zahlen & Schleifen",
+     "task": "Das Programm liest zwei positive ganze Zahlen ein und gibt ihren größten gemeinsamen Teiler (ggT) und ihr kleinstes gemeinsames Vielfaches (kgV) aus. Fragen vor den Eingaben sind erlaubt.\n\n```\n12 und 18  →  ggT: 6\n              kgV: 36\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint x = a, y = b;\nwhile (y != 0)\n{\n    int rest = x % y;\n    x = y;\n    y = rest;\n}\nlong kgv = (long)a / x * b;\nConsole.WriteLine($\"ggT: {x}\");\nConsole.WriteLine($\"kgV: {kgv}\");\n",
+     "hint": "Für den ggT gibt es ein sehr altes, schnelles Verfahren von Euklid. Ist der ggT bekannt, folgt das kgV mit einer einzigen Rechnung.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "12",
+        "18"
+       ],
+       "expected": "ggT: 6\nkgV: 36"
+      },
+      {
+       "input": [
+        "7",
+        "13"
+       ],
+       "expected": "ggT: 1\nkgV: 91"
+      },
+      {
+       "input": [
+        "20",
+        "5"
+       ],
+       "expected": "ggT: 5\nkgV: 20"
+      },
+      {
+       "input": [
+        "100000",
+        "75000"
+       ],
+       "expected": "ggT: 25000\nkgV: 300000"
+      },
+      {
+       "input": [
+        "1",
+        "1"
+       ],
+       "expected": "ggT: 1\nkgV: 1"
+      },
+      {
+       "input": [
+        "36",
+        "48"
+       ],
+       "expected": "ggT: 12\nkgV: 144"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint x = a, y = b;\nwhile (y != 0) { int r = x % y; x = y; y = r; }\nConsole.WriteLine($\"ggT: {x}\");\nConsole.WriteLine($\"kgV: {(long)a * b}\");\n"
+     ]
+    },
+    {
+     "id": "fm22",
+     "title": "Tabelle drehen",
+     "topic": "Arrays & Texte",
+     "task": "Das Programm liest Zeilen mit Zahlen ein, die durch Leerzeichen getrennt sind, bis eine leere Zeile kommt. Alle Zeilen sind gleich lang. Danach gibt es die Tabelle gedreht aus: Aus jeder Spalte wird eine Zeile, die Zahlen wieder durch ein Leerzeichen getrennt. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n1 2 3\n4 5 6\n\n→  1 4\n   2 5\n   3 6\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string[]> zeilen = new List<string[]>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    zeilen.Add(zeile.Split(' ', StringSplitOptions.RemoveEmptyEntries));\n}\nfor (int spalte = 0; spalte < zeilen[0].Length; spalte++)\n{\n    List<string> neu = new List<string>();\n    foreach (string[] z in zeilen)\n        neu.Add(z[spalte]);\n    Console.WriteLine(string.Join(\" \", neu));\n}\n",
+     "hint": "Speichere erst alle Zeilen, zerlegt in ihre einzelnen Zahlen. Danach gehst du Spalte für Spalte durch und sammelst aus jeder Zeile den passenden Eintrag.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "1 2 3",
+        "4 5 6",
+        ""
+       ],
+       "expected": "1 4\n2 5\n3 6"
+      },
+      {
+       "input": [
+        "1 2",
+        "3 4",
+        "5 6",
+        ""
+       ],
+       "expected": "1 3 5\n2 4 6"
+      },
+      {
+       "input": [
+        "7",
+        ""
+       ],
+       "expected": "7"
+      },
+      {
+       "input": [
+        "10 20 30 40",
+        ""
+       ],
+       "expected": "10\n20\n30\n40"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "while (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    Console.WriteLine(zeile);\n}\n"
+     ]
+    },
+    {
+     "id": "fm23",
+     "title": "Römische Zahlen",
+     "topic": "Zahlen & Texte",
+     "task": "Das Programm liest eine Zahl von 1 bis 3999 ein und schreibt sie als römische Zahl. Es gelten die üblichen Kurzformen wie IV für 4, IX für 9, XL für 40, XC für 90, CD für 400 und CM für 900.\n\n```\n1994  →  Römisch: MCMXCIV\n2026  →  Römisch: MMXXVI\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = int.Parse(Console.ReadLine());\nint[] werte = { 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1 };\nstring[] zeichen = { \"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\" };\nstring roemisch = \"\";\nfor (int i = 0; i < werte.Length; i++)\n{\n    while (zahl >= werte[i])\n    {\n        roemisch += zeichen[i];\n        zahl -= werte[i];\n    }\n}\nConsole.WriteLine($\"Römisch: {roemisch}\");\n",
+     "hint": "Wenn du die Kurzformen wie eigene Zeichen behandelst, reicht es, immer das größte passende Zeichen zu nehmen, bis nichts mehr übrig ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1994"
+       ],
+       "expected": "Römisch: MCMXCIV"
+      },
+      {
+       "input": [
+        "2026"
+       ],
+       "expected": "Römisch: MMXXVI"
+      },
+      {
+       "input": [
+        "3999"
+       ],
+       "expected": "Römisch: MMMCMXCIX"
+      },
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "Römisch: IV"
+      },
+      {
+       "input": [
+        "40"
+       ],
+       "expected": "Römisch: XL"
+      },
+      {
+       "input": [
+        "444"
+       ],
+       "expected": "Römisch: CDXLIV"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Römisch: III"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int zahl = int.Parse(Console.ReadLine());\nint[] werte = { 1000, 500, 100, 50, 10, 5, 1 };\nstring[] zeichen = { \"M\", \"D\", \"C\", \"L\", \"X\", \"V\", \"I\" };\nstring roemisch = \"\";\nfor (int i = 0; i < werte.Length; i++)\n    while (zahl >= werte[i]) { roemisch += zeichen[i]; zahl -= werte[i]; }\nConsole.WriteLine($\"Römisch: {roemisch}\");\n"
+     ]
+    },
+    {
+     "id": "fm24",
+     "title": "Ziffernwurzel",
+     "topic": "Zahlen & Schleifen",
+     "task": "Addiert man die Ziffern einer Zahl, dann die Ziffern des Ergebnisses und so weiter, bleibt irgendwann eine einzige Ziffer übrig: die Ziffernwurzel. Das Programm liest eine natürliche Zahl ein und gibt sie aus.\n\n```\n38    →  Ziffernwurzel: 2     (3 + 8 = 11, 1 + 1 = 2)\n9875  →  Ziffernwurzel: 2\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string zahl = Console.ReadLine().Trim();\nwhile (zahl.Length > 1)\n{\n    int summe = 0;\n    foreach (char ziffer in zahl)\n        summe += ziffer - '0';\n    zahl = summe.ToString();\n}\nConsole.WriteLine($\"Ziffernwurzel: {zahl}\");\n",
+     "hint": "Wiederhole das Addieren der Ziffern, solange das Ergebnis noch mehr als eine Stelle hat.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "38"
+       ],
+       "expected": "Ziffernwurzel: 2"
+      },
+      {
+       "input": [
+        "9875"
+       ],
+       "expected": "Ziffernwurzel: 2"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Ziffernwurzel: 0"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Ziffernwurzel: 7"
+      },
+      {
+       "input": [
+        "123456789"
+       ],
+       "expected": "Ziffernwurzel: 9"
+      },
+      {
+       "input": [
+        "1000000"
+       ],
+       "expected": "Ziffernwurzel: 1"
+      },
+      {
+       "input": [
+        "199"
+       ],
+       "expected": "Ziffernwurzel: 1"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string zahl = Console.ReadLine().Trim();\nint summe = 0;\nforeach (char ziffer in zahl) summe += ziffer - '0';\nConsole.WriteLine($\"Ziffernwurzel: {summe}\");\n"
+     ]
+    },
+    {
+     "id": "fm25",
+     "title": "Längste Serie",
+     "topic": "Listen & Schleifen",
+     "task": "Das Programm liest ganze Zahlen ein, bis eine leere Zeile kommt. Danach gibt es aus, welche Zahl am häufigsten direkt hintereinander vorkam und wie oft. Gibt es mehrere gleich lange Serien, gewinnt die erste.\n\n```\n1 7 7 7 2 2  →  Längste Serie: 3 × 7\n2 2 5 2 2    →  Längste Serie: 2 × 2\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int laengste = 0, wert = 0, lauf = 0, vorige = 0;\nbool erste = true;\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    int zahl = int.Parse(zeile);\n    lauf = !erste && zahl == vorige ? lauf + 1 : 1;\n    if (lauf > laengste)\n    {\n        laengste = lauf;\n        wert = zahl;\n    }\n    vorige = zahl;\n    erste = false;\n}\nConsole.WriteLine($\"Längste Serie: {laengste} × {wert}\");\n",
+     "hint": "Merk dir die vorige Zahl und wie lang die aktuelle Serie gerade ist. Nur wenn eine Serie die bisher beste übertrifft, wird sie die neue Bestmarke.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1",
+        "7",
+        "7",
+        "7",
+        "2",
+        "2",
+        ""
+       ],
+       "expected": "Längste Serie: 3 × 7"
+      },
+      {
+       "input": [
+        "2",
+        "2",
+        "5",
+        "2",
+        "2",
+        ""
+       ],
+       "expected": "Längste Serie: 2 × 2"
+      },
+      {
+       "input": [
+        "5",
+        ""
+       ],
+       "expected": "Längste Serie: 1 × 5"
+      },
+      {
+       "input": [
+        "4",
+        "4",
+        "1",
+        "1",
+        ""
+       ],
+       "expected": "Längste Serie: 2 × 4"
+      },
+      {
+       "input": [
+        "3",
+        "1",
+        "1",
+        "1",
+        "1",
+        "3",
+        "3",
+        "3",
+        ""
+       ],
+       "expected": "Längste Serie: 4 × 1"
+      },
+      {
+       "input": [
+        "-1",
+        "-1",
+        "0",
+        ""
+       ],
+       "expected": "Längste Serie: 2 × -1"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "List<int> zahlen = new List<int>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    zahlen.Add(int.Parse(zeile));\n}\nint besteAnzahl = 0, wert = 0;\nforeach (int z in zahlen)\n{\n    int anzahl = zahlen.Count(x => x == z);\n    if (anzahl > besteAnzahl) { besteAnzahl = anzahl; wert = z; }\n}\nConsole.WriteLine($\"Längste Serie: {besteAnzahl} × {wert}\");\n"
+     ]
+    },
+    {
+     "id": "fm26",
+     "title": "Satz rückwärts",
+     "topic": "Texte",
+     "task": "Das Programm liest einen Satz ein und gibt die Wörter in umgekehrter Reihenfolge aus. Die Wörter selbst bleiben, wie sie sind. Mehrere Leerzeichen hintereinander zählen wie eines.\n\n```\nIch lerne heute C#  →  C# heute lerne Ich\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] woerter = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\nArray.Reverse(woerter);\nConsole.WriteLine(string.Join(\" \", woerter));\n",
+     "hint": "Zerleg den Satz in einzelne Wörter, dreh deren Reihenfolge um und füg sie wieder zusammen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Ich lerne heute C#"
+       ],
+       "expected": "C# heute lerne Ich"
+      },
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Hallo"
+      },
+      {
+       "input": [
+        "eins  zwei   drei"
+       ],
+       "expected": "drei zwei eins"
+      },
+      {
+       "input": [
+        "Morgen ist auch noch ein Tag"
+       ],
+       "expected": "Tag ein noch auch ist Morgen"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "char[] zeichen = Console.ReadLine().ToCharArray();\nArray.Reverse(zeichen);\nConsole.WriteLine(new string(zeichen));\n"
+     ]
+    },
+    {
+     "id": "fm27",
+     "title": "Abkürzungen",
+     "topic": "Texte",
+     "task": "Das Programm liest einen Begriff aus mehreren Wörtern ein und bildet die Abkürzung aus den Anfangsbuchstaben, immer groß geschrieben. Wörter werden durch Leerzeichen oder Bindestriche getrennt.\n\n```\nPortable Network Graphics  →  Abkürzung: PNG\nRot-Grün-Blau              →  Abkürzung: RGB\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] woerter = Console.ReadLine().Split(new[] { ' ', '-' }, StringSplitOptions.RemoveEmptyEntries);\nstring abkuerzung = \"\";\nforeach (string wort in woerter)\n    abkuerzung += char.ToUpper(wort[0]);\nConsole.WriteLine($\"Abkürzung: {abkuerzung}\");\n",
+     "hint": "Beim Zerlegen kannst du mehr als ein Trennzeichen angeben.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Portable Network Graphics"
+       ],
+       "expected": "Abkürzung: PNG"
+      },
+      {
+       "input": [
+        "Rot-Grün-Blau"
+       ],
+       "expected": "Abkürzung: RGB"
+      },
+      {
+       "input": [
+        "Hyper Text Markup Language"
+       ],
+       "expected": "Abkürzung: HTML"
+      },
+      {
+       "input": [
+        "Kraftfahrzeug-Haftpflicht-Versicherung"
+       ],
+       "expected": "Abkürzung: KHV"
+      },
+      {
+       "input": [
+        "frequently asked questions"
+       ],
+       "expected": "Abkürzung: FAQ"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] woerter = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\nstring abkuerzung = \"\";\nforeach (string wort in woerter) abkuerzung += char.ToUpper(wort[0]);\nConsole.WriteLine($\"Abkürzung: {abkuerzung}\");\n",
+      "string[] woerter = Console.ReadLine().Split(new[] { ' ', '-' }, StringSplitOptions.RemoveEmptyEntries);\nstring abkuerzung = \"\";\nforeach (string wort in woerter) abkuerzung += wort[0];\nConsole.WriteLine($\"Abkürzung: {abkuerzung}\");\n"
+     ]
+    },
+    {
+     "id": "fm28",
+     "title": "Fairer Durchschnitt",
+     "topic": "Listen & Rechnen",
+     "task": "Bei einem Wettbewerb vergeben Juroren ganze Punktzahlen. Damit niemand das Ergebnis verzerrt, fällt die höchste und die niedrigste Wertung weg (jeweils nur eine). Das Programm liest mindestens drei Wertungen ein, bis eine leere Zeile kommt, und gibt den Durchschnitt der übrigen mit einer Nachkommastelle aus.\n\n```\n7 9 8 10 6  →  Wertung: 8,0\n6 9 7 8     →  Wertung: 7,5\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<int> punkte = new List<int>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    punkte.Add(int.Parse(zeile));\n}\npunkte.Sort();\npunkte.RemoveAt(punkte.Count - 1);\npunkte.RemoveAt(0);\ndouble schnitt = (double)punkte.Sum() / punkte.Count;\nConsole.WriteLine($\"Wertung: {schnitt:F1}\");\n",
+     "hint": "Sammle alle Wertungen zuerst. Sortiert liegen die beiden Ausreißer ganz vorn und ganz hinten.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "7",
+        "9",
+        "8",
+        "10",
+        "6",
+        ""
+       ],
+       "expected": "Wertung: 8,0"
+      },
+      {
+       "input": [
+        "6",
+        "9",
+        "7",
+        "8",
+        ""
+       ],
+       "expected": "Wertung: 7,5"
+      },
+      {
+       "input": [
+        "5",
+        "5",
+        "5",
+        ""
+       ],
+       "expected": "Wertung: 5,0"
+      },
+      {
+       "input": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "100",
+        ""
+       ],
+       "expected": "Wertung: 3,0"
+      },
+      {
+       "input": [
+        "3",
+        "8",
+        "4",
+        ""
+       ],
+       "expected": "Wertung: 4,0"
+      },
+      {
+       "input": [
+        "10",
+        "10",
+        "1",
+        "1",
+        "7",
+        ""
+       ],
+       "expected": "Wertung: 6,0"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "List<int> punkte = new List<int>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    punkte.Add(int.Parse(zeile));\n}\nConsole.WriteLine($\"Wertung: {punkte.Average():F1}\");\n"
+     ]
+    },
+    {
+     "id": "fm29",
+     "title": "Reis auf dem Schachbrett",
+     "topic": "Zahlen & Schleifen",
+     "task": "Der Legende nach wünschte sich der Erfinder des Schachspiels ein Reiskorn auf dem ersten Feld, zwei auf dem zweiten, vier auf dem dritten und so weiter, auf jedem Feld doppelt so viele. Das Programm liest eine Feldnummer von 1 bis 64 ein und gibt aus, wie viele Körner auf diesem Feld liegen und wie viele es bis dahin insgesamt sind.\n\n```\n10  →  Auf Feld 10: 512 Körner\n        Insgesamt: 1023 Körner\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int feld = int.Parse(Console.ReadLine());\nulong koerner = 1;\nulong gesamt = 0;\nfor (int i = 1; i <= feld; i++)\n{\n    gesamt += koerner;\n    if (i < feld)\n        koerner *= 2;\n}\nConsole.WriteLine($\"Auf Feld {feld}: {koerner} Körner\");\nConsole.WriteLine($\"Insgesamt: {gesamt} Körner\");\n",
+     "hint": "Teste ruhig mit Feld 64. Die Zahlen werden riesig, und nicht jeder Zahlentyp hält das aus.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Auf Feld 1: 1 Körner\nInsgesamt: 1 Körner"
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Auf Feld 10: 512 Körner\nInsgesamt: 1023 Körner"
+      },
+      {
+       "input": [
+        "32"
+       ],
+       "expected": "Auf Feld 32: 2147483648 Körner\nInsgesamt: 4294967295 Körner"
+      },
+      {
+       "input": [
+        "64"
+       ],
+       "expected": "Auf Feld 64: 9223372036854775808 Körner\nInsgesamt: 18446744073709551615 Körner"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int feld = int.Parse(Console.ReadLine());\nlong koerner = 1, gesamt = 0;\nfor (int i = 1; i <= feld; i++) { gesamt += koerner; if (i < feld) koerner *= 2; }\nConsole.WriteLine($\"Auf Feld {feld}: {koerner} Körner\");\nConsole.WriteLine($\"Insgesamt: {gesamt} Körner\");\n"
+     ]
+    },
+    {
+     "id": "fm30",
+     "title": "Löffelsprache",
+     "topic": "Texte",
+     "task": "In der Löffelsprache folgt auf jeden Vokal (a, e, i, o, u, ä, ö, ü) die Silbe „lew“ und noch einmal derselbe Vokal, klein geschrieben. Alle anderen Zeichen bleiben, wie sie sind. Das Programm liest einen Text ein und übersetzt ihn.\n\n```\nHallo  →  Halewallolewo\nEis    →  Eleweilewis\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string text = Console.ReadLine();\nstring vokale = \"aeiouäöüAEIOUÄÖÜ\";\nstring ergebnis = \"\";\nforeach (char zeichen in text)\n{\n    ergebnis += zeichen;\n    if (vokale.Contains(zeichen))\n        ergebnis += \"lew\" + char.ToLower(zeichen);\n}\nConsole.WriteLine(ergebnis);\n",
+     "hint": "Bau das Ergebnis Zeichen für Zeichen neu auf. Vergiss die großen Vokale am Wortanfang nicht.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Halewallolewo"
+      },
+      {
+       "input": [
+        "Eis"
+       ],
+       "expected": "Eleweilewis"
+      },
+      {
+       "input": [
+        "Guten Morgen"
+       ],
+       "expected": "Gulewutelewen Moleworgelewen"
+      },
+      {
+       "input": [
+        "Übermut"
+       ],
+       "expected": "Ülewübelewermulewut"
+      },
+      {
+       "input": [
+        "C# rockt!"
+       ],
+       "expected": "C# rolewockt!"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string text = Console.ReadLine();\nstring ergebnis = \"\";\nforeach (char zeichen in text)\n{\n    ergebnis += zeichen;\n    if (\"aeiou\".Contains(zeichen)) ergebnis += \"lew\" + zeichen;\n}\nConsole.WriteLine(ergebnis);\n"
+     ]
+    },
+    {
+     "id": "fm31",
+     "title": "Tag im Jahr",
+     "topic": "Rechnen & Entscheidungen",
+     "task": "Das Programm liest ein Datum im Format `TT.MM.JJJJ` ein und gibt aus, der wievielte Tag des Jahres es ist und wie viele Tage das Jahr hat. Ein Schaltjahr ist durch 4 teilbar, aber nicht durch 100, es sei denn, es ist durch 400 teilbar.\n\n```\n29.02.2024  →  Tag 60 von 366\n01.03.2100  →  Tag 60 von 365\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] teile = Console.ReadLine().Split('.');\nint tag = int.Parse(teile[0]);\nint monat = int.Parse(teile[1]);\nint jahr = int.Parse(teile[2]);\nbool schaltjahr = (jahr % 4 == 0 && jahr % 100 != 0) || jahr % 400 == 0;\nint[] tageImMonat = { 31, schaltjahr ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };\nint nummer = tag;\nfor (int m = 0; m < monat - 1; m++)\n    nummer += tageImMonat[m];\nConsole.WriteLine($\"Tag {nummer} von {(schaltjahr ? 366 : 365)}\");\n",
+     "hint": "Zähl die Tage aller vollen Monate vor dem Datum zusammen und addiere dann den Tag selbst. Nur der Februar hängt vom Jahr ab.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "29.02.2024"
+       ],
+       "expected": "Tag 60 von 366"
+      },
+      {
+       "input": [
+        "01.03.2100"
+       ],
+       "expected": "Tag 60 von 365"
+      },
+      {
+       "input": [
+        "01.01.2025"
+       ],
+       "expected": "Tag 1 von 365"
+      },
+      {
+       "input": [
+        "31.12.2023"
+       ],
+       "expected": "Tag 365 von 365"
+      },
+      {
+       "input": [
+        "31.12.2024"
+       ],
+       "expected": "Tag 366 von 366"
+      },
+      {
+       "input": [
+        "15.08.2000"
+       ],
+       "expected": "Tag 228 von 366"
+      },
+      {
+       "input": [
+        "01.03.1900"
+       ],
+       "expected": "Tag 60 von 365"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] teile = Console.ReadLine().Split('.');\nint tag = int.Parse(teile[0]), monat = int.Parse(teile[1]), jahr = int.Parse(teile[2]);\nbool schaltjahr = jahr % 4 == 0;\nint[] tageImMonat = { 31, schaltjahr ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };\nint nummer = tag;\nfor (int m = 0; m < monat - 1; m++) nummer += tageImMonat[m];\nConsole.WriteLine($\"Tag {nummer} von {(schaltjahr ? 366 : 365)}\");\n"
      ]
     }
    ]
@@ -1715,6 +3535,733 @@
      "wrong": [
       "string[] s = Console.ReadLine().Split(':');\nstring[] e = Console.ReadLine().Split(':');\nint stunden = int.Parse(e[0]) - int.Parse(s[0]);\nint minuten = int.Parse(e[1]) - int.Parse(s[1]);\nConsole.WriteLine($\"Dauer: {stunden} Std. {minuten} Min.\");\n",
       "string[] s = Console.ReadLine().Split(':');\nstring[] e = Console.ReadLine().Split(':');\nint dauer = int.Parse(e[0]) * 60 + int.Parse(e[1]) - (int.Parse(s[0]) * 60 + int.Parse(s[1]));\ndauer = Math.Abs(dauer);\nConsole.WriteLine($\"Dauer: {dauer / 60} Std. {dauer % 60} Min.\");\n"
+     ]
+    },
+    {
+     "id": "fs13",
+     "title": "ISBN-10 prüfen",
+     "topic": "Texte & Rechnen",
+     "task": "Eine ISBN-10 besteht aus zehn Zeichen, Bindestriche dazwischen zählen nicht. Die ersten neun sind Ziffern, das letzte ist eine Ziffer oder `X` (steht für 10). Gültig ist sie, wenn die Summe aus erste Ziffer × 10 + zweite × 9 + … + letzte × 1 durch 11 teilbar ist. Das Programm liest eine ISBN ein und prüft sie.\n\n```\n3-598-21508-8  →  ISBN in Ordnung\n3-598-21508-9  →  ISBN fehlerhaft\n3-598-21507-X  →  ISBN in Ordnung\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string isbn = Console.ReadLine().Trim().Replace(\"-\", \"\");\nbool gueltig = isbn.Length == 10;\nint summe = 0;\nfor (int i = 0; gueltig && i < 10; i++)\n{\n    char z = isbn[i];\n    int wert;\n    if (z >= '0' && z <= '9')\n        wert = z - '0';\n    else if ((z == 'X' || z == 'x') && i == 9)\n        wert = 10;\n    else\n    {\n        gueltig = false;\n        break;\n    }\n    summe += wert * (10 - i);\n}\nConsole.WriteLine(gueltig && summe % 11 == 0 ? \"ISBN in Ordnung\" : \"ISBN fehlerhaft\");\n",
+     "hint": "Entferne zuerst die Bindestriche. Dann prüfst du Länge und Zeichen, bevor du die gewichtete Summe bildest. Das X ist nur an der letzten Stelle erlaubt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3-598-21508-8"
+       ],
+       "expected": "ISBN in Ordnung"
+      },
+      {
+       "input": [
+        "3-598-21508-9"
+       ],
+       "expected": "ISBN fehlerhaft"
+      },
+      {
+       "input": [
+        "3-598-21507-X"
+       ],
+       "expected": "ISBN in Ordnung"
+      },
+      {
+       "input": [
+        "3-598-2X507-9"
+       ],
+       "expected": "ISBN fehlerhaft"
+      },
+      {
+       "input": [
+        "359821507X"
+       ],
+       "expected": "ISBN in Ordnung"
+      },
+      {
+       "input": [
+        "3-598-21507"
+       ],
+       "expected": "ISBN fehlerhaft"
+      },
+      {
+       "input": [
+        "3-598-21507-XX"
+       ],
+       "expected": "ISBN fehlerhaft"
+      },
+      {
+       "input": [
+        "0-306-40615-2"
+       ],
+       "expected": "ISBN in Ordnung"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string isbn = Console.ReadLine().Trim().Replace(\"-\", \"\");\nbool gueltig = isbn.Length == 10;\nint summe = 0;\nfor (int i = 0; gueltig && i < 10; i++)\n{\n    if (!char.IsDigit(isbn[i])) { gueltig = false; break; }\n    summe += (isbn[i] - '0') * (10 - i);\n}\nConsole.WriteLine(gueltig && summe % 11 == 0 ? \"ISBN in Ordnung\" : \"ISBN fehlerhaft\");\n",
+      "string isbn = Console.ReadLine().Trim().Replace(\"-\", \"\");\nint summe = 0;\nfor (int i = 0; i < isbn.Length; i++)\n{\n    int wert = isbn[i] == 'X' ? 10 : isbn[i] - '0';\n    summe += wert * (10 - i);\n}\nConsole.WriteLine(summe % 11 == 0 ? \"ISBN in Ordnung\" : \"ISBN fehlerhaft\");\n"
+     ]
+    },
+    {
+     "id": "fs14",
+     "title": "Zahl in Worten",
+     "topic": "Texte & Zahlen",
+     "task": "Das Programm liest eine Zahl von 0 bis 999 ein und schreibt sie so aus, wie man sie auf einen Scheck schreiben würde: klein und in einem Wort. Hunderter beginnen immer mit der Anzahl, also „einhundert“, nicht „hundert“.\n\n```\n0    →  null\n21   →  einundzwanzig\n101  →  einhunderteins\n316  →  dreihundertsechzehn\n999  →  neunhundertneunundneunzig\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] einer = { \"null\", \"eins\", \"zwei\", \"drei\", \"vier\", \"fünf\", \"sechs\", \"sieben\", \"acht\", \"neun\", \"zehn\",\n                   \"elf\", \"zwölf\", \"dreizehn\", \"vierzehn\", \"fünfzehn\", \"sechzehn\", \"siebzehn\", \"achtzehn\", \"neunzehn\" };\nstring[] zehner = { \"\", \"\", \"zwanzig\", \"dreißig\", \"vierzig\", \"fünfzig\", \"sechzig\", \"siebzig\", \"achtzig\", \"neunzig\" };\n\nint zahl = int.Parse(Console.ReadLine());\nif (zahl == 0)\n{\n    Console.WriteLine(\"null\");\n    return;\n}\nstring text = \"\";\nint hunderter = zahl / 100;\nint rest = zahl % 100;\nif (hunderter > 0)\n    text += (hunderter == 1 ? \"ein\" : einer[hunderter]) + \"hundert\";\nif (rest > 0 && rest < 20)\n    text += einer[rest];\nelse if (rest >= 20)\n{\n    int e = rest % 10;\n    if (e > 0)\n        text += (e == 1 ? \"ein\" : einer[e]) + \"und\";\n    text += zehner[rest / 10];\n}\nConsole.WriteLine(text);\n",
+     "hint": "Die Zahlen bis 19 sind unregelmäßig, die legst du am besten als Tabelle an. Ab 20 kommt im Deutschen der Einer zuerst und dann der Zehner. Achte auf die Sonderfälle mit eins.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "null"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "sieben"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "zwölf"
+      },
+      {
+       "input": [
+        "17"
+       ],
+       "expected": "siebzehn"
+      },
+      {
+       "input": [
+        "21"
+       ],
+       "expected": "einundzwanzig"
+      },
+      {
+       "input": [
+        "30"
+       ],
+       "expected": "dreißig"
+      },
+      {
+       "input": [
+        "61"
+       ],
+       "expected": "einundsechzig"
+      },
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "einhundert"
+      },
+      {
+       "input": [
+        "101"
+       ],
+       "expected": "einhunderteins"
+      },
+      {
+       "input": [
+        "270"
+       ],
+       "expected": "zweihundertsiebzig"
+      },
+      {
+       "input": [
+        "316"
+       ],
+       "expected": "dreihundertsechzehn"
+      },
+      {
+       "input": [
+        "999"
+       ],
+       "expected": "neunhundertneunundneunzig"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] einer = { \"null\", \"eins\", \"zwei\", \"drei\", \"vier\", \"fünf\", \"sechs\", \"sieben\", \"acht\", \"neun\", \"zehn\",\n                   \"elf\", \"zwölf\", \"dreizehn\", \"vierzehn\", \"fünfzehn\", \"sechzehn\", \"siebzehn\", \"achtzehn\", \"neunzehn\" };\nstring[] zehner = { \"\", \"\", \"zwanzig\", \"dreißig\", \"vierzig\", \"fünfzig\", \"sechzig\", \"siebzig\", \"achtzig\", \"neunzig\" };\nint zahl = int.Parse(Console.ReadLine());\nstring text = \"\";\nif (zahl >= 100) text += einer[zahl / 100] + \"hundert\";\nint rest = zahl % 100;\nif (rest > 0 && rest < 20) text += einer[rest];\nelse if (rest >= 20) text += zehner[rest / 10] + (rest % 10 > 0 ? \"und\" + einer[rest % 10] : \"\");\nConsole.WriteLine(zahl == 0 ? \"null\" : text);\n"
+     ]
+    },
+    {
+     "id": "fs15",
+     "title": "Römische Zahlen lesen",
+     "topic": "Texte & Zahlen",
+     "task": "Das Programm liest eine römische Zahl ein (groß oder klein geschrieben) und gibt ihren Wert aus. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen, sonst addiert. Kommen andere Zeichen als I, V, X, L, C, D und M vor, ist es keine römische Zahl.\n\n```\nMCMXCIV  →  Wert: 1994\niv       →  Wert: 4\nABC      →  Keine römische Zahl.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string text = Console.ReadLine().Trim().ToUpper();\nbool gueltig = text.Length > 0;\nforeach (char z in text)\n    if (Wert(z) == 0) gueltig = false;\nif (!gueltig)\n{\n    Console.WriteLine(\"Keine römische Zahl.\");\n    return;\n}\nint summe = 0;\nfor (int i = 0; i < text.Length; i++)\n{\n    int w = Wert(text[i]);\n    if (i + 1 < text.Length && w < Wert(text[i + 1]))\n        summe -= w;\n    else\n        summe += w;\n}\nConsole.WriteLine($\"Wert: {summe}\");\n\nstatic int Wert(char z) => z switch\n{\n    'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, 'C' => 100, 'D' => 500, 'M' => 1000, _ => 0\n};\n",
+     "hint": "Schau bei jedem Zeichen auch auf das nächste. Ob addiert oder abgezogen wird, hängt nur von diesem Vergleich ab.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "MCMXCIV"
+       ],
+       "expected": "Wert: 1994"
+      },
+      {
+       "input": [
+        "iv"
+       ],
+       "expected": "Wert: 4"
+      },
+      {
+       "input": [
+        "ABC"
+       ],
+       "expected": "Keine römische Zahl."
+      },
+      {
+       "input": [
+        "MMXXVI"
+       ],
+       "expected": "Wert: 2026"
+      },
+      {
+       "input": [
+        "XLII"
+       ],
+       "expected": "Wert: 42"
+      },
+      {
+       "input": [
+        "MMMCMXCIX"
+       ],
+       "expected": "Wert: 3999"
+      },
+      {
+       "input": [
+        "cdxliv"
+       ],
+       "expected": "Wert: 444"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string text = Console.ReadLine().Trim().ToUpper();\nint summe = 0;\nforeach (char z in text)\n    summe += z switch { 'I' => 1, 'V' => 5, 'X' => 10, 'L' => 50, 'C' => 100, 'D' => 500, 'M' => 1000, _ => 0 };\nConsole.WriteLine(summe == 0 ? \"Keine römische Zahl.\" : $\"Wert: {summe}\");\n"
+     ]
+    },
+    {
+     "id": "fs16",
+     "title": "Minensucher",
+     "topic": "Arrays & Schleifen",
+     "task": "Das Programm liest ein Spielfeld Zeile für Zeile ein, bis eine leere Zeile kommt. `*` ist eine Mine, `-` ein freies Feld, alle Zeilen sind gleich lang. Danach gibt es das Feld wieder aus. Jedes freie Feld zeigt jetzt, wie viele Minen um es herum liegen (auch schräg). Felder ohne Nachbarminen bleiben `-`. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n-*--      1*1-\n----  →   1221\n--*-      -1*1\n----      -111\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> feld = new List<string>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    feld.Add(zeile.Trim());\n}\nfor (int r = 0; r < feld.Count; r++)\n{\n    string ausgabe = \"\";\n    for (int s = 0; s < feld[r].Length; s++)\n    {\n        if (feld[r][s] == '*')\n        {\n            ausgabe += '*';\n            continue;\n        }\n        int minen = 0;\n        for (int dr = -1; dr <= 1; dr++)\n            for (int ds = -1; ds <= 1; ds++)\n            {\n                int nr = r + dr, ns = s + ds;\n                if (nr >= 0 && nr < feld.Count && ns >= 0 && ns < feld[r].Length && feld[nr][ns] == '*')\n                    minen++;\n            }\n        ausgabe += minen == 0 ? \"-\" : minen.ToString();\n    }\n    Console.WriteLine(ausgabe);\n}\n",
+     "hint": "Jedes Feld hat bis zu acht Nachbarn. Prüfe für jeden Nachbarn, ob er überhaupt noch im Spielfeld liegt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "-*--",
+        "----",
+        "--*-",
+        "----",
+        ""
+       ],
+       "expected": "1*1-\n1221\n-1*1\n-111"
+      },
+      {
+       "input": [
+        "***",
+        "*-*",
+        "***",
+        ""
+       ],
+       "expected": "***\n*8*\n***"
+      },
+      {
+       "input": [
+        "*---*",
+        "-----",
+        "--*--",
+        ""
+       ],
+       "expected": "*1-1*\n12121\n-1*1-"
+      },
+      {
+       "input": [
+        "----",
+        "----",
+        ""
+       ],
+       "expected": "----\n----"
+      },
+      {
+       "input": [
+        "*",
+        ""
+       ],
+       "expected": "*"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "List<string> feld = new List<string>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    feld.Add(zeile.Trim());\n}\nfor (int r = 0; r < feld.Count; r++)\n{\n    string ausgabe = \"\";\n    for (int s = 0; s < feld[r].Length; s++)\n    {\n        if (feld[r][s] == '*') { ausgabe += '*'; continue; }\n        int minen = 0;\n        if (r > 0 && feld[r - 1][s] == '*') minen++;\n        if (r < feld.Count - 1 && feld[r + 1][s] == '*') minen++;\n        if (s > 0 && feld[r][s - 1] == '*') minen++;\n        if (s < feld[r].Length - 1 && feld[r][s + 1] == '*') minen++;\n        ausgabe += minen == 0 ? \"-\" : minen.ToString();\n    }\n    Console.WriteLine(ausgabe);\n}\n"
+     ]
+    },
+    {
+     "id": "fs17",
+     "title": "Zahlenschnecke",
+     "topic": "Arrays & Schleifen",
+     "task": "Das Programm liest eine Zahl n von 1 bis 9 ein und füllt ein Quadrat aus n × n Feldern mit den Zahlen 1 bis n², spiralförmig im Uhrzeigersinn von links oben nach innen. Jede Zahl wird rechtsbündig in drei Zeichen Breite ausgegeben. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n4  →    1  2  3  4\n        12 13 14  5\n        11 16 15  6\n        10  9  8  7\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int n = int.Parse(Console.ReadLine());\nint[,] feld = new int[n, n];\nint zeile = 0, spalte = 0, dz = 0, ds = 1;\nfor (int zahl = 1; zahl <= n * n; zahl++)\n{\n    feld[zeile, spalte] = zahl;\n    int nz = zeile + dz, ns = spalte + ds;\n    if (nz < 0 || nz >= n || ns < 0 || ns >= n || feld[nz, ns] != 0)\n    {\n        (dz, ds) = (ds, -dz);\n        nz = zeile + dz;\n        ns = spalte + ds;\n    }\n    zeile = nz;\n    spalte = ns;\n}\nfor (int z = 0; z < n; z++)\n{\n    string text = \"\";\n    for (int s = 0; s < n; s++)\n        text += feld[z, s].ToString().PadLeft(3);\n    Console.WriteLine(text);\n}\n",
+     "hint": "Lauf wie eine Spielfigur durch das Feld: geradeaus, bis du an den Rand oder auf ein schon belegtes Feld stößt, dann rechts abbiegen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "  1"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "  1  2  3\n  8  9  4\n  7  6  5"
+      },
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "  1  2  3  4\n 12 13 14  5\n 11 16 15  6\n 10  9  8  7"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "  1  2  3  4  5\n 16 17 18 19  6\n 15 24 25 20  7\n 14 23 22 21  8\n 13 12 11 10  9"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int n = int.Parse(Console.ReadLine());\nfor (int z = 0; z < n; z++)\n{\n    string text = \"\";\n    for (int s = 0; s < n; s++) text += (z * n + s + 1).ToString().PadLeft(3);\n    Console.WriteLine(text);\n}\n"
+     ]
+    },
+    {
+     "id": "fs18",
+     "title": "Bowling-Punkte",
+     "topic": "Arrays & Schleifen",
+     "task": "Ein Bowling-Spiel hat 10 Frames mit je bis zu zwei Würfen auf 10 Pins. Ein Strike (alle 10 im ersten Wurf) zählt 10 plus die Pins der nächsten zwei Würfe. Ein Spare (alle 10 mit zwei Würfen) zählt 10 plus die Pins des nächsten Wurfs. Sonst zählen einfach die Pins. Nach einem Strike oder Spare im 10. Frame gibt es die nötigen Bonuswürfe. Das Programm liest alle Würfe eines vollständigen Spiels in einer Zeile ein (durch Leerzeichen getrennt) und gibt die Punktzahl aus.\n\n```\n10 10 10 10 10 10 10 10 10 10 10 10  →  Punkte: 300\n9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0  →  Punkte: 90\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] teile = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\nint[] w = new int[teile.Length];\nfor (int i = 0; i < teile.Length; i++)\n    w[i] = int.Parse(teile[i]);\nint punkte = 0, wurf = 0;\nfor (int frame = 0; frame < 10; frame++)\n{\n    if (w[wurf] == 10)\n    {\n        punkte += 10 + w[wurf + 1] + w[wurf + 2];\n        wurf += 1;\n    }\n    else if (w[wurf] + w[wurf + 1] == 10)\n    {\n        punkte += 10 + w[wurf + 2];\n        wurf += 2;\n    }\n    else\n    {\n        punkte += w[wurf] + w[wurf + 1];\n        wurf += 2;\n    }\n}\nConsole.WriteLine($\"Punkte: {punkte}\");\n",
+     "hint": "Geh Frame für Frame vor und merk dir, bei welchem Wurf der Frame beginnt. Ein Strike-Frame verbraucht nur einen Wurf, die Boni liest du einfach voraus.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10 10 10 10 10 10 10 10 10 10 10 10"
+       ],
+       "expected": "Punkte: 300"
+      },
+      {
+       "input": [
+        "9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0 9 0"
+       ],
+       "expected": "Punkte: 90"
+      },
+      {
+       "input": [
+        "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+       ],
+       "expected": "Punkte: 0"
+      },
+      {
+       "input": [
+        "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5"
+       ],
+       "expected": "Punkte: 150"
+      },
+      {
+       "input": [
+        "10 7 3 9 0 10 0 8 8 2 0 6 10 10 10 8 1"
+       ],
+       "expected": "Punkte: 167"
+      },
+      {
+       "input": [
+        "3 4 6 4 10 2 3 0 0 10 10 10 9 1 7 2"
+       ],
+       "expected": "Punkte: 152"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] teile = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\nint punkte = 0;\nforeach (string t in teile) punkte += int.Parse(t);\nConsole.WriteLine($\"Punkte: {punkte}\");\n"
+     ]
+    },
+    {
+     "id": "fs19",
+     "title": "Mastermind",
+     "topic": "Texte & Schleifen",
+     "task": "Beim Mastermind gibt es einen geheimen Code aus vier Farben (R, G, B, Y, O, P), Farben dürfen sich wiederholen. Das Programm liest zuerst den Code und dann einen Rateversuch ein und bewertet ihn: Schwarz zählt die richtigen Farben an der richtigen Stelle. Weiß zählt die richtigen Farben an der falschen Stelle, wobei jedes Zeichen im Code nur einmal zählen darf.\n\n```\nRGBY und RGBY  →  Schwarz: 4, Weiß: 0\nRRBB und RBRB  →  Schwarz: 2, Weiß: 2\nRRRG und RGGG  →  Schwarz: 2, Weiß: 0\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string code = Console.ReadLine().Trim().ToUpper();\nstring tipp = Console.ReadLine().Trim().ToUpper();\nint schwarz = 0;\nList<char> restCode = new List<char>();\nList<char> restTipp = new List<char>();\nfor (int i = 0; i < 4; i++)\n{\n    if (code[i] == tipp[i])\n        schwarz++;\n    else\n    {\n        restCode.Add(code[i]);\n        restTipp.Add(tipp[i]);\n    }\n}\nint weiss = 0;\nforeach (char farbe in restTipp)\n{\n    if (restCode.Remove(farbe))\n        weiss++;\n}\nConsole.WriteLine($\"Schwarz: {schwarz}, Weiß: {weiss}\");\n",
+     "hint": "Zähl zuerst die Volltreffer und leg sie beiseite. Für Weiß darfst du jede übrige Code-Farbe nur einmal verbrauchen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "RGBY",
+        "RGBY"
+       ],
+       "expected": "Schwarz: 4, Weiß: 0"
+      },
+      {
+       "input": [
+        "RGBY",
+        "YBGR"
+       ],
+       "expected": "Schwarz: 0, Weiß: 4"
+      },
+      {
+       "input": [
+        "RRBB",
+        "RBRB"
+       ],
+       "expected": "Schwarz: 2, Weiß: 2"
+      },
+      {
+       "input": [
+        "RGBY",
+        "OOOO"
+       ],
+       "expected": "Schwarz: 0, Weiß: 0"
+      },
+      {
+       "input": [
+        "RRRG",
+        "RGGG"
+       ],
+       "expected": "Schwarz: 2, Weiß: 0"
+      },
+      {
+       "input": [
+        "RRGB",
+        "GRRY"
+       ],
+       "expected": "Schwarz: 1, Weiß: 2"
+      },
+      {
+       "input": [
+        "PPOO",
+        "OPPP"
+       ],
+       "expected": "Schwarz: 1, Weiß: 2"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string code = Console.ReadLine().Trim().ToUpper();\nstring tipp = Console.ReadLine().Trim().ToUpper();\nint schwarz = 0, weiss = 0;\nfor (int i = 0; i < 4; i++)\n{\n    if (code[i] == tipp[i]) schwarz++;\n    else if (code.Contains(tipp[i])) weiss++;\n}\nConsole.WriteLine($\"Schwarz: {schwarz}, Weiß: {weiss}\");\n"
+     ]
+    },
+    {
+     "id": "fs20",
+     "title": "Punkt vor Strich",
+     "topic": "Texte & Rechnen",
+     "task": "Das Programm liest eine Rechnung mit ganzen Zahlen und den Zeichen +, -, * und / ein. Zwischen allen Teilen steht ein Leerzeichen, Klammern kommen nicht vor. Es gilt Punkt vor Strich, sonst wird von links nach rechts gerechnet. Geteilt wird ganzzahlig, der Rest fällt weg.\n\n```\n3 + 4 * 2      →  Ergebnis: 11\n10 - 2 - 3     →  Ergebnis: 5\n7 / 2 + 7 / 2  →  Ergebnis: 6\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] teile = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\nint ergebnis = 0;\nint term = int.Parse(teile[0]);\nint vorzeichen = 1;\nfor (int i = 1; i < teile.Length; i += 2)\n{\n    string op = teile[i];\n    int zahl = int.Parse(teile[i + 1]);\n    if (op == \"*\")\n        term *= zahl;\n    else if (op == \"/\")\n        term /= zahl;\n    else\n    {\n        ergebnis += vorzeichen * term;\n        vorzeichen = op == \"+\" ? 1 : -1;\n        term = zahl;\n    }\n}\nergebnis += vorzeichen * term;\nConsole.WriteLine($\"Ergebnis: {ergebnis}\");\n",
+     "hint": "Rechne Mal und Geteilt sofort in einen laufenden Teilwert hinein. Erst wenn ein Plus oder Minus kommt, ist dieser Teil fertig und wird verrechnet.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3 + 4 * 2"
+       ],
+       "expected": "Ergebnis: 11"
+      },
+      {
+       "input": [
+        "10 - 2 - 3"
+       ],
+       "expected": "Ergebnis: 5"
+      },
+      {
+       "input": [
+        "7 / 2 + 7 / 2"
+       ],
+       "expected": "Ergebnis: 6"
+      },
+      {
+       "input": [
+        "8 / 2 * 3"
+       ],
+       "expected": "Ergebnis: 12"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Ergebnis: 7"
+      },
+      {
+       "input": [
+        "2 * 3 + 4 * 5 - 6 / 2"
+       ],
+       "expected": "Ergebnis: 23"
+      },
+      {
+       "input": [
+        "1 - 2 * 3"
+       ],
+       "expected": "Ergebnis: -5"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] teile = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\nint ergebnis = int.Parse(teile[0]);\nfor (int i = 1; i < teile.Length; i += 2)\n{\n    int zahl = int.Parse(teile[i + 1]);\n    if (teile[i] == \"+\") ergebnis += zahl;\n    else if (teile[i] == \"-\") ergebnis -= zahl;\n    else if (teile[i] == \"*\") ergebnis *= zahl;\n    else ergebnis /= zahl;\n}\nConsole.WriteLine($\"Ergebnis: {ergebnis}\");\n"
+     ]
+    },
+    {
+     "id": "fs21",
+     "title": "Spiel des Lebens",
+     "topic": "Arrays & Schleifen",
+     "task": "Das Programm liest ein Feld Zeile für Zeile ein, bis eine leere Zeile kommt: `#` ist eine lebende Zelle, `-` eine tote. Es gibt die nächste Generation aus. Eine lebende Zelle mit zwei oder drei lebenden Nachbarn (auch schräg) bleibt am Leben, sonst stirbt sie. Eine tote Zelle mit genau drei lebenden Nachbarn wird lebendig. Außerhalb des Feldes ist alles tot. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\n-----      -----\n--#--      -----\n--#--  →   -###-\n--#--      -----\n-----      -----\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> feld = new List<string>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    feld.Add(zeile.Trim());\n}\nfor (int r = 0; r < feld.Count; r++)\n{\n    string neu = \"\";\n    for (int s = 0; s < feld[r].Length; s++)\n    {\n        int nachbarn = 0;\n        for (int dr = -1; dr <= 1; dr++)\n            for (int ds = -1; ds <= 1; ds++)\n            {\n                if (dr == 0 && ds == 0) continue;\n                int nr = r + dr, ns = s + ds;\n                if (nr >= 0 && nr < feld.Count && ns >= 0 && ns < feld[r].Length && feld[nr][ns] == '#')\n                    nachbarn++;\n            }\n        bool lebt = feld[r][s] == '#';\n        neu += (lebt && (nachbarn == 2 || nachbarn == 3)) || (!lebt && nachbarn == 3) ? '#' : '-';\n    }\n    Console.WriteLine(neu);\n}\n",
+     "hint": "Alle Zellen wechseln gleichzeitig. Berechne die neue Generation deshalb komplett aus der alten, ohne die alte unterwegs zu verändern.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "-----",
+        "--#--",
+        "--#--",
+        "--#--",
+        "-----",
+        ""
+       ],
+       "expected": "-----\n-----\n-###-\n-----\n-----"
+      },
+      {
+       "input": [
+        "----",
+        "-##-",
+        "-##-",
+        "----",
+        ""
+       ],
+       "expected": "----\n-##-\n-##-\n----"
+      },
+      {
+       "input": [
+        "-#----",
+        "--#---",
+        "###---",
+        "------",
+        "------",
+        ""
+       ],
+       "expected": "------\n#-#---\n-##---\n-#----\n------"
+      },
+      {
+       "input": [
+        "#",
+        ""
+       ],
+       "expected": "-"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "List<char[]> feld = new List<char[]>();\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    feld.Add(zeile.Trim().ToCharArray());\n}\nfor (int r = 0; r < feld.Count; r++)\n{\n    for (int s = 0; s < feld[r].Length; s++)\n    {\n        int n = 0;\n        for (int dr = -1; dr <= 1; dr++)\n            for (int ds = -1; ds <= 1; ds++)\n            {\n                if (dr == 0 && ds == 0) continue;\n                int nr = r + dr, ns = s + ds;\n                if (nr >= 0 && nr < feld.Count && ns >= 0 && ns < feld[r].Length && feld[nr][ns] == '#') n++;\n            }\n        bool lebt = feld[r][s] == '#';\n        feld[r][s] = (lebt && (n == 2 || n == 3)) || (!lebt && n == 3) ? '#' : '-';\n    }\n    Console.WriteLine(new string(feld[r]));\n}\n"
+     ]
+    },
+    {
+     "id": "fs22",
+     "title": "Buchstaben-Diamant",
+     "topic": "Schleifen & Texte",
+     "task": "Das Programm liest einen Großbuchstaben ein und zeichnet einen Diamanten: oben und unten ein A, in der Mitte der eingegebene Buchstabe ganz links und ganz rechts. Dazwischen stehen Leerzeichen, am Zeilenende keine. Außer dem Ergebnis erscheint nichts in der Konsole, also auch keine Fragen.\n\n```\nC  →    A\n       B B\n      C   C\n       B B\n        A\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "char ende = char.ToUpper(Console.ReadLine().Trim()[0]);\nint n = ende - 'A';\nfor (int k = -n; k <= n; k++)\n{\n    int i = n - Math.Abs(k);\n    char b = (char)('A' + i);\n    string zeile = new string(' ', n - i) + b;\n    if (i > 0)\n        zeile += new string(' ', 2 * i - 1) + b;\n    Console.WriteLine(zeile);\n}\n",
+     "hint": "Die obere Hälfte und die untere sind Spiegelbilder. Für jede Zeile hängen die Leerzeichen außen und innen nur davon ab, wie weit der Buchstabe von A entfernt ist.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "A"
+       ],
+       "expected": "A"
+      },
+      {
+       "input": [
+        "C"
+       ],
+       "expected": "  A\n B B\nC   C\n B B\n  A"
+      },
+      {
+       "input": [
+        "E"
+       ],
+       "expected": "    A\n   B B\n  C   C\n D     D\nE       E\n D     D\n  C   C\n   B B\n    A"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "char ende = char.ToUpper(Console.ReadLine().Trim()[0]);\nint n = ende - 'A';\nfor (int i = 0; i <= n; i++)\n{\n    char b = (char)('A' + i);\n    string zeile = new string(' ', n - i) + b;\n    if (i > 0) zeile += new string(' ', 2 * i - 1) + b;\n    Console.WriteLine(zeile);\n}\n"
+     ]
+    },
+    {
+     "id": "fs23",
+     "title": "Sudoku-Prüfer",
+     "topic": "Arrays & Schleifen",
+     "task": "Das Programm liest ein ausgefülltes Sudoku ein: neun Zeilen mit je neun Ziffern ohne Leerzeichen. Es prüft, ob in jeder Zeile, jeder Spalte und jedem der neun 3×3-Blöcke die Ziffern 1 bis 9 genau einmal vorkommen.\n\n```\n(gültiges Sudoku)    →  Alles korrekt.\n(ein Fehler darin)   →  Fehler gefunden.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] feld = new string[9];\nfor (int i = 0; i < 9; i++)\n    feld[i] = Console.ReadLine().Trim();\n\nbool ok = true;\nfor (int i = 0; i < 9; i++)\n{\n    string zeile = \"\", spalte = \"\", block = \"\";\n    for (int j = 0; j < 9; j++)\n    {\n        zeile += feld[i][j];\n        spalte += feld[j][i];\n        block += feld[i / 3 * 3 + j / 3][i % 3 * 3 + j % 3];\n    }\n    if (!Vollstaendig(zeile) || !Vollstaendig(spalte) || !Vollstaendig(block))\n        ok = false;\n}\nConsole.WriteLine(ok ? \"Alles korrekt.\" : \"Fehler gefunden.\");\n\nstatic bool Vollstaendig(string neun)\n{\n    for (char z = '1'; z <= '9'; z++)\n        if (!neun.Contains(z)) return false;\n    return true;\n}\n",
+     "hint": "Für jede der 27 Gruppen (9 Zeilen, 9 Spalten, 9 Blöcke) reicht dieselbe Prüfung. Überleg dir, wie du aus einer Blocknummer und einer Position im Block Zeile und Spalte berechnest.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "123456789",
+        "456789123",
+        "789123456",
+        "234567891",
+        "567891234",
+        "891234567",
+        "345678912",
+        "678912345",
+        "912345678"
+       ],
+       "expected": "Alles korrekt."
+      },
+      {
+       "input": [
+        "213456789",
+        "456789123",
+        "789123456",
+        "234567891",
+        "567891234",
+        "891234567",
+        "345678912",
+        "678912345",
+        "912345678"
+       ],
+       "expected": "Fehler gefunden."
+      },
+      {
+       "input": [
+        "123456789",
+        "234567891",
+        "345678912",
+        "456789123",
+        "567891234",
+        "678912345",
+        "789123456",
+        "891234567",
+        "912345678"
+       ],
+       "expected": "Fehler gefunden."
+      },
+      {
+       "input": [
+        "123456781",
+        "456789123",
+        "789123456",
+        "234567891",
+        "567891234",
+        "891234567",
+        "345678912",
+        "678912345",
+        "912345678"
+       ],
+       "expected": "Fehler gefunden."
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "string[] feld = new string[9];\nfor (int i = 0; i < 9; i++) feld[i] = Console.ReadLine().Trim();\nbool ok = true;\nfor (int i = 0; i < 9; i++)\n{\n    string zeile = \"\", spalte = \"\";\n    for (int j = 0; j < 9; j++) { zeile += feld[i][j]; spalte += feld[j][i]; }\n    for (char z = '1'; z <= '9'; z++)\n        if (!zeile.Contains(z) || !spalte.Contains(z)) ok = false;\n}\nConsole.WriteLine(ok ? \"Alles korrekt.\" : \"Fehler gefunden.\");\n",
+      "string[] feld = new string[9];\nfor (int i = 0; i < 9; i++) feld[i] = Console.ReadLine().Trim();\nbool ok = true;\nforeach (string zeile in feld)\n    for (char z = '1'; z <= '9'; z++)\n        if (!zeile.Contains(z)) ok = false;\nConsole.WriteLine(ok ? \"Alles korrekt.\" : \"Fehler gefunden.\");\n"
+     ]
+    },
+    {
+     "id": "fs24",
+     "title": "Textstatistik",
+     "topic": "Texte & Listen",
+     "task": "Das Programm liest Textzeilen ein, bis eine leere Zeile kommt. Dann gibt es aus: die Anzahl der Zeilen, der Wörter (durch Leerzeichen getrennt) und der Buchstaben sowie das längste Wort ohne Satzzeichen am Anfang oder Ende. Bei Gleichstand zählt das erste.\n\n```\nIch lerne C# mit Freude.\nProgrammieren macht Spaß!\n\n→  Zeilen: 2\n   Wörter: 8\n   Buchstaben: 38\n   Längstes Wort: Programmieren\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zeilen = 0, woerter = 0, buchstaben = 0;\nstring laengstes = \"\";\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile))\n        break;\n    zeilen++;\n    foreach (char z in zeile)\n        if (char.IsLetter(z)) buchstaben++;\n    foreach (string wort in zeile.Split(' ', StringSplitOptions.RemoveEmptyEntries))\n    {\n        woerter++;\n        string kern = wort.Trim('.', ',', ';', ':', '!', '?', '#', '\"', '(', ')', '-');\n        if (kern.Length > laengstes.Length)\n            laengstes = kern;\n    }\n}\nConsole.WriteLine($\"Zeilen: {zeilen}\");\nConsole.WriteLine($\"Wörter: {woerter}\");\nConsole.WriteLine($\"Buchstaben: {buchstaben}\");\nConsole.WriteLine($\"Längstes Wort: {laengstes}\");\n",
+     "hint": "Zähl alles in einem einzigen Durchgang mit. Für das längste Wort schneidest du die Satzzeichen an beiden Enden ab, bevor du vergleichst.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Ich lerne C# mit Freude.",
+        "Programmieren macht Spaß!",
+        ""
+       ],
+       "expected": "Zeilen: 2\nWörter: 8\nBuchstaben: 40\nLängstes Wort: Programmieren"
+      },
+      {
+       "input": [
+        "Hallo",
+        ""
+       ],
+       "expected": "Zeilen: 1\nWörter: 1\nBuchstaben: 5\nLängstes Wort: Hallo"
+      },
+      {
+       "input": [
+        "Eins, zwei, drei!",
+        "Vier fünf sechs",
+        "Ende.",
+        ""
+       ],
+       "expected": "Zeilen: 3\nWörter: 7\nBuchstaben: 29\nLängstes Wort: sechs"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int zeilen = 0, woerter = 0, buchstaben = 0;\nstring laengstes = \"\";\nwhile (true)\n{\n    string zeile = Console.ReadLine();\n    if (string.IsNullOrWhiteSpace(zeile)) break;\n    zeilen++;\n    buchstaben += zeile.Length;\n    foreach (string wort in zeile.Split(' ', StringSplitOptions.RemoveEmptyEntries))\n    {\n        woerter++;\n        if (wort.Length > laengstes.Length) laengstes = wort;\n    }\n}\nConsole.WriteLine($\"Zeilen: {zeilen}\");\nConsole.WriteLine($\"Wörter: {woerter}\");\nConsole.WriteLine($\"Buchstaben: {buchstaben}\");\nConsole.WriteLine($\"Längstes Wort: {laengstes}\");\n"
+     ]
+    },
+    {
+     "id": "fs25",
+     "title": "Kaprekar-Konstante",
+     "topic": "Zahlen & Schleifen",
+     "task": "Nimm eine vierstellige Zahl, deren Ziffern nicht alle gleich sind. Sortiere ihre Ziffern absteigend und aufsteigend (mit führenden Nullen auf vier Stellen) und zieh die kleinere Zahl von der größeren ab. Mit dem Ergebnis geht es genauso weiter, bis 6174 herauskommt. Das Programm gibt jeden Schritt aus und am Ende die Anzahl der Schritte.\n\n```\n3524  →  5432 - 2345 = 3087\n         8730 - 0378 = 8352\n         8532 - 2358 = 6174\n         Schritte: 3\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = int.Parse(Console.ReadLine());\nint schritte = 0;\ndo\n{\n    char[] ziffern = zahl.ToString(\"D4\").ToCharArray();\n    Array.Sort(ziffern);\n    string auf = new string(ziffern);\n    Array.Reverse(ziffern);\n    string ab = new string(ziffern);\n    zahl = int.Parse(ab) - int.Parse(auf);\n    schritte++;\n    Console.WriteLine($\"{ab} - {auf} = {zahl:D4}\");\n} while (zahl != 6174);\nConsole.WriteLine($\"Schritte: {schritte}\");\n",
+     "hint": "Arbeite mit den Ziffern als Text, dann lassen sie sich leicht sortieren. Führende Nullen musst du vorher selbst ergänzen. Auch wer mit 6174 startet, macht einen Schritt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3524"
+       ],
+       "expected": "5432 - 2345 = 3087\n8730 - 0378 = 8352\n8532 - 2358 = 6174\nSchritte: 3"
+      },
+      {
+       "input": [
+        "6174"
+       ],
+       "expected": "7641 - 1467 = 6174\nSchritte: 1"
+      },
+      {
+       "input": [
+        "2111"
+       ],
+       "expected": "2111 - 1112 = 0999\n9990 - 0999 = 8991\n9981 - 1899 = 8082\n8820 - 0288 = 8532\n8532 - 2358 = 6174\nSchritte: 5"
+      },
+      {
+       "input": [
+        "9831"
+       ],
+       "expected": "9831 - 1389 = 8442\n8442 - 2448 = 5994\n9954 - 4599 = 5355\n5553 - 3555 = 1998\n9981 - 1899 = 8082\n8820 - 0288 = 8532\n8532 - 2358 = 6174\nSchritte: 7"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "int zahl = int.Parse(Console.ReadLine());\nint schritte = 0;\nwhile (zahl != 6174)\n{\n    char[] ziffern = zahl.ToString().ToCharArray();\n    Array.Sort(ziffern);\n    string auf = new string(ziffern);\n    Array.Reverse(ziffern);\n    string ab = new string(ziffern);\n    zahl = int.Parse(ab) - int.Parse(auf);\n    schritte++;\n    Console.WriteLine($\"{ab} - {auf} = {zahl}\");\n}\nConsole.WriteLine($\"Schritte: {schritte}\");\n"
      ]
     }
    ]

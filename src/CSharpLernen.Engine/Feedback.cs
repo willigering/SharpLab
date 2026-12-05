@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace CSharpLernen.Engine;
 
-/// <summary>Inhalt einer Feedback-Nachricht (Nutzer-Betreff ohne „SharpLab: “ – das setzt der Server davor).</summary>
+/// <summary>Inhalt einer Feedback-Nachricht (Nutzer-Betreff ohne „C#Lab: “ – das setzt der Server davor).</summary>
 public sealed record FeedbackDaten(string Betreff, string Nachricht, string? Email, string AppVersion, string Os, string? Protokoll = null);
 
 public sealed record FeedbackErgebnis(bool Erfolg, string? Fehler = null);
@@ -17,7 +17,7 @@ public static class Feedback
 {
     public const string Endpunkt = "https://geringdigital.de/sharplab/feedback.php";
     public const string Empfaenger = "info@geringdigital.de";
-    public const string BetreffPraefix = "SharpLab: ";
+    public const string BetreffPraefix = "C#Lab: ";
     public const int MaxBetreff = 120;
     public const int MaxNachricht = 5000;
     public const int MaxEmail = 254;
@@ -40,11 +40,11 @@ public static class Feedback
         return f;
     }
 
-    /// <summary>Betreff: eine Zeile, ohne Steuerzeichen, gekürzt; ein vom Nutzer selbst getipptes „SharpLab:“ wird nicht verdoppelt.</summary>
+    /// <summary>Betreff: eine Zeile, ohne Steuerzeichen, gekürzt; ein vom Nutzer selbst getipptes „C#Lab:“ (oder altes „SharpLab:“) wird nicht verdoppelt.</summary>
     public static string BetreffBereinigen(string? betreff)
     {
         string b = Regex.Replace(betreff ?? "", @"[\r\n\t\p{Cc}]+", " ").Trim();
-        b = Regex.Replace(b, @"^SharpLab\s*:\s*", "", RegexOptions.IgnoreCase);
+        b = Regex.Replace(b, @"^(SharpLab|C#Lab|CSharpLab)\s*:\s*", "", RegexOptions.IgnoreCase);
         return b.Length > MaxBetreff ? b[..MaxBetreff].TrimEnd() : b;
     }
 
@@ -102,11 +102,11 @@ public static class Feedback
         catch (HttpRequestException ex) { return new(false, "Keine Verbindung zum Server (" + ex.Message + ")."); }
     }
 
-    /// <summary>Ausweichweg: mailto-Link mit „SharpLab: Betreff“ und der Nachricht (gekürzt, falls der Link zu lang würde).</summary>
+    /// <summary>Ausweichweg: mailto-Link mit „C#Lab: Betreff“ und der Nachricht (gekürzt, falls der Link zu lang würde).</summary>
     public static string MailtoLink(FeedbackDaten d)
     {
         string betreff = (BetreffPraefix + d.Betreff).TrimEnd();
-        string fuss = $"\n\n---\nSharpLab {d.AppVersion} · {d.Os}" + (string.IsNullOrEmpty(d.Email) ? "" : $"\nAntwort an: {d.Email}");
+        string fuss = $"\n\n---\nC#Lab {d.AppVersion} · {d.Os}" + (string.IsNullOrEmpty(d.Email) ? "" : $"\nAntwort an: {d.Email}");
         string Link(string nachricht) =>
             $"mailto:{Empfaenger}?subject={Uri.EscapeDataString(betreff)}&body={Uri.EscapeDataString(nachricht + fuss)}";
         string n = d.Nachricht;

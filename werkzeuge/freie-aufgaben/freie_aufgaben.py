@@ -1381,6 +1381,14 @@ a("fs12", "Zeitrechner", "Rechnen & Texte",
   ''')]),
 ]
 
+# Zusätzliche, recherchierte Aufgaben (C#Lab 1.0.27) aus freie_aufgaben_neu.py
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from freie_aufgaben_neu import leicht_neu, mittel_neu, schwer_neu
+leicht += leicht_neu
+mittel += mittel_neu
+schwer += schwer_neu
+
 katalog = {
     "levels": [
         {"id": "leicht", "title": "Leicht",

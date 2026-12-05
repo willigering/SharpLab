@@ -121,7 +121,7 @@ public partial class MainWindow
                     <TargetFramework>net10.0</TargetFramework>
                     <LangVersion>14.0</LangVersion>
                     <ImplicitUsings>enable</ImplicitUsings>
-                    <AssemblyName>SharpLabProgramm</AssemblyName>
+                    <AssemblyName>CSharpLabProgramm</AssemblyName>
                     <PublishSingleFile>true</PublishSingleFile>
                     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
                     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
@@ -165,7 +165,7 @@ public partial class MainWindow
             LogZeile(await ausgabe);
             string diagnose = await fehler;
             if (!string.IsNullOrWhiteSpace(diagnose)) LogZeile(diagnose);
-            string ergebnis = Path.Combine(zielOrdner, "SharpLabProgramm.exe");
+            string ergebnis = Path.Combine(zielOrdner, "CSharpLabProgramm.exe");
             if (prozess.ExitCode != 0 || !File.Exists(ergebnis))
             {
                 TabLog.IsChecked = true;

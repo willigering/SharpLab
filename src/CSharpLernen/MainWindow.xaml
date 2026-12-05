@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit"
         xmlns:local="clr-namespace:CSharpLernen"
-        Title="SharpLab – Der interaktive C#-Trainer"
+        Title="C#Lab – Der interaktive C#-Trainer"
         Width="1640" Height="960" MinWidth="1180" MinHeight="680"
+        WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource Hintergrund}"
         Foreground="{StaticResource TextHell}"
@@ -40,7 +41,7 @@
                             <TextBlock Text="C#" FontWeight="Bold" FontSize="13.5" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource TextHell}" />
                         </Grid>
                         <StackPanel Grid.Column="1" Margin="8,1,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="SharpLab" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="C#Lab" FontSize="16" FontWeight="Bold" TextWrapping="Wrap" />
                             <TextBlock Text="Von Basics bis Profi" FontSize="9.5" Foreground="{StaticResource Akzent}" TextWrapping="Wrap" Margin="0,1,0,0" />
                         </StackPanel>
                     </Grid>
@@ -53,13 +54,15 @@
                         <local:NavReiter x:Name="NavEditor" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE943;" Content="Code-Editor" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavNotizen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE70B;" Content="Code-Notizen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavProjekte" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE8B7;" Content="Projekte" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavEinstellungen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <Border Height="14" IsHitTestVisible="False" /> <!-- Abstand -->
+                        <Button x:Name="NavFeedback" Style="{StaticResource NavAktionKnopf}" Tag="&#xED15;" Content="Feedback" ToolTip="Lob, Fehler, Wünsche – direkt an Gering Digital" Click="Feedback_Click" />
+                        <Border Height="14" IsHitTestVisible="False" /> <!-- Abstand -->
                         <local:NavReiter x:Name="NavCompiler" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE90F;" Content="Compiler" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavBegriffe" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE82D;" Content="Begriffe" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavFortschritt" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE9D2;" Content="Fortschritt" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavErfolge" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE734;" Content="Erfolge" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavDesign" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE790;" Content="Design" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavEinstellungen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <Button x:Name="NavFeedback" Style="{StaticResource NavAktionKnopf}" Tag="&#xED15;" Content="Feedback" ToolTip="Lob, Fehler, Wünsche – direkt an Gering Digital" Click="Feedback_Click" />
                     </StackPanel>
                     </ScrollViewer>
 
@@ -112,7 +115,7 @@
                         </Border>
 
                         <!-- Entwickler (zweizeilig, damit nichts abgeschnitten wird) -->
-                        <StackPanel Margin="2,8,0,0" ToolTip="SharpLab – entwickelt von Willi Gering, Gering Digital">
+                        <StackPanel Margin="2,8,0,0" ToolTip="C#Lab – entwickelt von Willi Gering, Gering Digital">
                             <TextBlock Text="© Willi Gering" FontSize="10" Foreground="{StaticResource TextGedimmt}" TextWrapping="Wrap" />
                             <TextBlock Text="Gering Digital" FontSize="10" Foreground="{StaticResource AkzentDunkel}" TextWrapping="Wrap" />
                         </StackPanel>

@@ -56,7 +56,7 @@ public class FreieAufgabenTests
         foreach (var s in Katalog.Stufen)
         {
             Assert.False(string.IsNullOrWhiteSpace(s.Beschreibung), s.Id);
-            Assert.InRange(s.Aufgaben.Count, 10, 15);
+            Assert.InRange(s.Aufgaben.Count, 10, 40);
             foreach (var a in s.Aufgaben)
             {
                 Assert.Matches(@"^f[lms]\d\d$", a.Id);
