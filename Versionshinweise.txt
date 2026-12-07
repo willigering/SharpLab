@@ -1,3 +1,8 @@
+SharpLab 1.0.27
+
+- Aufgaben zeigen Eingaben und erwartete Ausgabe bereits vor dem Prüfen getrennt an, mit den tatsächlich geforderten Zeilenumbrüchen. Weitere Beispiele sind auswählbar. Gilt für Lernpfad und freie Aufgaben.
+- Die Rechteckaufgabe nennt die zwei verlangten Ergebniszeilen ausdrücklich.
+
 SharpLab 1.0.26
 
 - Neu: Unter jeder Aufgabe gibt es „Aufgabe erklären (KI)“. Die KI erklärt die Aufgabenstellung in einfachen Worten, ohne die Lösung zu verraten. Danach kannst du direkt nachfragen.
