@@ -6,8 +6,11 @@ for m in ['teil1','teil2','teil3','teil4','teil5','begriffe','review','aufgabent
     except ModuleNotFoundError as e:
         if e.name != m: raise
         print("fehlt:", m)
+import l28_umwandlung
 import neu_texte
 neu_texte.anwenden()
+import lehrtexte
+lehrtexte.anwenden()
 ids=[l['id'] for l in gen.LESSONS]; assert len(ids)==len(set(ids))
 out={"stages":gen.STAGES,"lessons":gen.LESSONS,"glossary":sorted(gen.GLOSSARY,key=lambda g:g['term'].lower())}
 json.dump(out, open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..','src','CSharpLernen.Engine','Inhalte','Lektionen.json'),'w',encoding='utf-8'), ensure_ascii=False, indent=1)

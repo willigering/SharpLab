@@ -1,3 +1,11 @@
+SharpLab 1.0.28
+
+- Alle Lektionen sind neu und ausführlich erklärt: Lernziel, Problem, lauffähige Beispiele mit echter Ausgabe, Tabellen zum Ablauf, typische Fehler und Verständnisfragen.
+- Neue Lektion „Typen umwandeln: Cast und Convert“ mit acht Aufgaben. Neuer Reihenfolge: sichere Eingabe mit TryParse direkt nach den Schleifen. Dein Lernstand bleibt erhalten.
+- Korrigiert: do-while-Beispiel mit nicht angelegter Variable, Erklärung zu static und void, Regel zu break im switch, Durchschnitt ohne gültige Zahl.
+- Eingaben und Ausgaben werden nicht mehr wie Quelltext dargestellt, Pfeilschreibweisen sind aus den Aufgaben entfernt.
+- Kommazahlen erscheinen auch auf nicht deutschem Windows mit Komma.
+
 SharpLab 1.0.27
 
 - Aufgaben zeigen Eingaben und erwartete Ausgabe bereits vor dem Prüfen getrennt an, mit den tatsächlich geforderten Zeilenumbrüchen. Weitere Beispiele sind auswählbar. Gilt für Lernpfad und freie Aufgaben.

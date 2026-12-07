@@ -8,7 +8,7 @@ Entwickelt von Willi Gering · Gering Digital
 
 ![SharpLab](docs/sharplab-1.0.5.png)
 
-Eine Windows-App, mit der du C# von null an lernst: 27 Lektionen in 5 Stufen, 216 automatisch geprüfte Übungen, Quizfragen, ein Begriffstrainer und ein eingebauter C#-Compiler, mit dem du deinen Code direkt in der App ausführst.
+Eine Windows-App, mit der du C# von null an lernst: 28 Lektionen in 5 Stufen, 224 automatisch geprüfte Übungen, Quizfragen, ein Begriffstrainer und ein eingebauter C#-Compiler, mit dem du deinen Code direkt in der App ausführst.
 
 ## Download
 
