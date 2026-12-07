@@ -1,7 +1,8 @@
 SharpLab 1.0.28
 
+- Neu: Menü, Kursliste, Aufgabe, Editor und Ausgabe lassen sich einzeln aus- und einblenden und in der Größe ziehen. Dazu Fokusansicht (F11), Zurücksetzen (Strg+0) und Strg+1 bis Strg+5. Die Aufteilung bleibt nach dem Neustart erhalten, auch kleine Bildschirme werden berücksichtigt.
 - Alle Lektionen sind neu und ausführlich erklärt: Lernziel, Problem, lauffähige Beispiele mit echter Ausgabe, Tabellen zum Ablauf, typische Fehler und Verständnisfragen.
-- Neue Lektion „Typen umwandeln: Cast und Convert“ mit acht Aufgaben. Neuer Reihenfolge: sichere Eingabe mit TryParse direkt nach den Schleifen. Dein Lernstand bleibt erhalten.
+- Neue Lektion „Typen umwandeln: Cast und Convert“ mit acht Aufgaben. Neue Reihenfolge: sichere Eingabe mit TryParse direkt nach den Schleifen. Dein Lernstand bleibt erhalten.
 - Korrigiert: do-while-Beispiel mit nicht angelegter Variable, Erklärung zu static und void, Regel zu break im switch, Durchschnitt ohne gültige Zahl.
 - Eingaben und Ausgaben werden nicht mehr wie Quelltext dargestellt, Pfeilschreibweisen sind aus den Aufgaben entfernt.
 - Kommazahlen erscheinen auch auf nicht deutschem Windows mit Komma.
