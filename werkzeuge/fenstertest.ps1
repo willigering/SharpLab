@@ -1,6 +1,6 @@
-# Startet die App auf echtem Windows, bedient die Fensteraufteilung und prüft, dass nichts abgeschnitten ist.
+﻿# Startet die App auf echtem Windows, bedient die Fensteraufteilung und prüft, dass nichts abgeschnitten ist.
 param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$DatenOrdner,
-      [string[]]$Pflicht = @('Standard', 'Fokus'), [string]$Bilder = "$env:TEMP\fenstertest")
+      [string[]]$Pflicht = @('Standard', 'Fokus', 'Programm ausführen'), [string]$Bilder = "$env:TEMP\fenstertest")
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
 Add-Type @'

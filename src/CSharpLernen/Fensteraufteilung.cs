@@ -74,7 +74,8 @@ public sealed class Fensteraufteilung
         t.AusgabeTeiler.DragCompleted += (_, _) => Merken();
 
         t.Fenster.PreviewKeyDown += Tasten;
-        t.Haupt.SizeChanged += (_, e) => { if (e.WidthChanged || e.HeightChanged) Anwenden(); };
+        t.Wurzel.SizeChanged += (_, _) => Anwenden();
+        t.Fenster.Loaded += (_, _) => Anwenden();
         t.Fenster.Closing += (_, _) => Layoutregeln.Speichern(z, t.Datei);
         Anwenden();
     }
@@ -107,7 +108,7 @@ public sealed class Fensteraufteilung
         : t.Seiten.Visibility == Visibility.Visible ? Seitenart.Seite
         : Seitenart.Lernpfad;
 
-    double Breite => t.Haupt.ActualWidth > 0 ? t.Haupt.ActualWidth + 24 : t.Fenster.Width;
+    double Breite => t.Wurzel.ActualWidth > 0 ? t.Wurzel.ActualWidth : t.Fenster.Width;
 
     /// <summary>Nach jedem Seitenwechsel und bei Größenänderungen aufrufen.</summary>
     public void Anwenden()

@@ -24,7 +24,7 @@ public static class Layoutregeln
 
     public const double NavStandard = 226, NavMin = 170, NavMax = 360;
     public const double ListeStandard = 280, ListeMin = 200, ListeMax = 460;
-    public const double LektionMin = 280, ArbeitMin = 360, SeiteMin = 420;
+    public const double LektionMin = 280, ArbeitMin = 340, SeiteMin = 420;
     public const double AusgabeStandard = 360, AusgabeMin = 190, EditorMin = 140;
     /// <summary>Ränder und Teiler, die immer Platz brauchen.</summary>
     public const double Rand = 34;
