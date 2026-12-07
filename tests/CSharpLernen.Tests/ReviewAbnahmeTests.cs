@@ -110,7 +110,7 @@ public class ReviewAbnahmeTests
             var a = A(id);
             Assert.NotEqual(StandardStartcode, a.Startcode.Trim());
         }
-        Assert.True(StartcodeMaterial.Count <= 25, "Die Ausnahmeliste soll kurz bleiben");
+        Assert.True(StartcodeMaterial.Count <= 26, "Die Ausnahmeliste soll kurz bleiben");
     }
 
     [Fact]

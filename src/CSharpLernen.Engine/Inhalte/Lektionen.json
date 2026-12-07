@@ -3996,7 +3996,7 @@
      "task": "Das Programm liest so lange Eingaben, bis `fertig` kommt. Gültige ganze Zahlen werden für den Durchschnitt gesammelt. Zu jeder ungültigen Eingabe meldet es `Ungültig: …` mit dem eingegebenen Text. Am Ende gibt es den Durchschnitt aus (zwei Nachkommastellen). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nGab es keine einzige gültige Zahl, erscheint statt des Durchschnitts `Keine gültige Zahl eingegeben.`",
      "starter": "// Schreib hier deinen Code\n",
      "solution": "int summe = 0;\nint anzahl = 0;\nstring eingabe = Console.ReadLine();\nwhile (eingabe != \"fertig\")\n{\n    if (int.TryParse(eingabe, out int zahl))\n    {\n        summe = summe + zahl;\n        anzahl++;\n    }\n    else\n    {\n        Console.WriteLine($\"Ungültig: {eingabe}\");\n    }\n    eingabe = Console.ReadLine();\n}\nif (anzahl > 0)\n{\n    Console.WriteLine($\"Durchschnitt: {(double)summe / anzahl:F2}\");\n}\nelse\n{\n    Console.WriteLine(\"Keine gültige Zahl eingegeben.\");\n}\n",
-     "hint": "Eine Kommazahl wie 2,5 ist für den Zahlentyp ganze Zahl ungültig. Summe und Anzahl brauchst du beide. Überlege, was passiert, wenn gar keine Zahl dabei war: Durch null kann man nicht sinnvoll teilen.",
+     "hint": "Eine Kommazahl wie 2,5 ist für den Zahlentyp ganze Zahl ungültig. Summe und Anzahl brauchst du beide, und ohne eine einzige gültige Zahl darf nicht geteilt werden.",
      "compare": "lenient",
      "tests": [
       {
@@ -5775,7 +5775,7 @@
     },
     {
      "title": "Pizza-Rechner",
-     "task": "Jede Person isst drei Stücke Pizza, eine Pizza hat 8 Stücke. Das Programm liest die Anzahl der Personen ein und gibt aus, wie viele Pizzen bestellt werden müssen (es darf nichts fehlen, es wird also aufgerundet). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.",
+     "task": "Jede Person isst drei Stücke Pizza, eine Pizza hat 8 Stücke. Das Programm liest die Anzahl der Personen ein und gibt aus, wie viele Pizzen bestellt werden müssen (es darf nichts fehlen, es wird also aufgerundet). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nBeispiel mit der Eingabe `10`:\n\n```ausgabe\nAnzahl Pizzen: 4\n```",
      "starter": "// Schreib hier deinen Code\n",
      "solution": "int personen = int.Parse(Console.ReadLine());\nint stuecke = personen * 3;\nint pizzen = (int)Math.Ceiling(stuecke / 8.0);\nConsole.WriteLine($\"Anzahl Pizzen: {pizzen}\");\n",
      "hint": "Wenn die Division nicht aufgeht, brauchst du eine volle Pizza mehr. Dafür gibt es eine Methode.",
