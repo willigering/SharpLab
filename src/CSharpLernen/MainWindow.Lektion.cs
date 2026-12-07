@@ -565,7 +565,7 @@ public partial class MainWindow
     {
         if (aufgabe.Tests.Count == 0) return;
         var karte = new StackPanel { Margin = new Thickness(0, 0, 0, 14) };
-        karte.Children.Add(Ui.Text("Eingabe und erwartete Ausgabe", 14, "TextHell", FontWeights.SemiBold));
+        karte.Children.Add(Ui.Text("Beispiel für diese Aufgabe", 14, "TextHell", FontWeights.SemiBold));
         karte.Children.Add(Ui.Text(
             "Die Ausgabe muss so auf die Zeilen verteilt sein wie unten gezeigt. Leerzeichen ersetzen keinen Zeilenumbruch.",
             12, "TextMittel", rand: new Thickness(0, 4, 0, 8)));
@@ -586,7 +586,7 @@ public partial class MainWindow
                         test.Eingabe[i].Length == 0 ? "(leere Eingabe – nur Enter)" : test.Eingabe[i]));
             }
             else inhalt.Children.Add(Ui.Text("Keine Eingabe erforderlich.", 12, "TextMittel"));
-            inhalt.Children.Add(AusgabeSpalte("Erwartete Ausgabe", test.Erwartet.Length == 0 ? "(keine Ausgabe)" : test.Erwartet));
+            inhalt.Children.Add(AusgabeSpalte("Deine Ausgabe sollte wie folgt aussehen:", test.Erwartet.Length == 0 ? "(keine Ausgabe)" : test.Erwartet));
             if (aufgabe.Vergleich == "lenient")
                 inhalt.Children.Add(Ui.Text("Zusätzliche Eingabeaufforderungen sind erlaubt. Die Ergebniszeilen müssen trotzdem wie gezeigt getrennt ausgegeben werden.",
                     12, "TextMittel", rand: new Thickness(0, 6, 0, 0)));
