@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 91933)
-Total output lines: 8032
-
 {
  "stages": [
   {
@@ -2434,7 +2431,3760 @@ Total output lines: 8032
   },
   {
    "id": "l10",
-   "title": "Mehrfach…41933 tokens truncated…age": "Die Klasse braucht einen Konstruktor, der nur den Inhaber bekommt."
+   "title": "Mehrfachauswahl mit switch",
+   "stage": 2,
+   "intro": "Wenn du eine Variable mit vielen festen Werten vergleichst, ist switch übersichtlicher als viele else if.",
+   "explanation": "## Aufbau\n```\nswitch (zahl)\n{\n    case 1:\n        Console.WriteLine(\"Eins\");\n        break;\n    case 2:\n        Console.WriteLine(\"Zwei\");\n        break;\n    default:\n        Console.WriteLine(\"Andere Zahl\");\n        break;\n}\n```\n- `case 1:` – dieser Fall gilt, wenn `zahl == 1` ist.\n- `break;` – beendet den Fall. **Jeder** case braucht ein `break;`.\n- `default:` – gilt, wenn kein case passt (wie `else`).\n\n## Mehrere Werte, ein Fall\n```\ncase \"Samstag\":\ncase \"Sonntag\":\n    Console.WriteLine(\"Wochenende\");\n    break;\n```\n\n## switch-Ausdruck (modern)\n```\nstring text = note switch\n{\n    1 => \"sehr gut\",\n    2 => \"gut\",\n    _ => \"anders\"\n};\n```\n`_` steht für „alles andere“.\n\nMehrere Werte kannst du mit `or` zusammenfassen: `6 or 7 => \"Wochenende\"` bedeutet „wenn der Wert 6 **oder** 7 ist“. So ein Vergleich heißt **Muster** (Pattern).",
+   "example": "string farbe = \"grün\";\n\nswitch (farbe)\n{\n    case \"rot\":\n        Console.WriteLine(\"Stopp!\");\n        break;\n    case \"gelb\":\n        Console.WriteLine(\"Achtung!\");\n        break;\n    case \"grün\":\n        Console.WriteLine(\"Fahren!\");\n        break;\n    default:\n        Console.WriteLine(\"Unbekannte Farbe\");\n        break;\n}\n\nint tag = 6;\nstring art = tag switch\n{\n    6 or 7 => \"Wochenende\",\n    _ => \"Werktag\"\n};\nConsole.WriteLine(art);\n",
+   "exampleInput": [],
+   "note": "Vergisst du ein break; meldet der Compiler einen Fehler – in C# kann man nicht versehentlich in den nächsten case „durchfallen“.",
+   "exercises": [
+    {
+     "title": "Wochentag-Nummer",
+     "task": "Das Programm liest eine Zahl von 1 bis 7 ein und gibt den passenden Wochentag aus (1 ist Montag, 7 ist Sonntag). Jede andere Zahl ergibt `Ungültig`. Löse es mit der Mehrfachauswahl aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n1  →  Montag\n3  →  Mittwoch\n7  →  Sonntag\n8  →  Ungültig\n0  →  Ungültig\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int nummer = int.Parse(Console.ReadLine());\n\nswitch (nummer)\n{\n    case 1: Console.WriteLine(\"Montag\"); break;\n    case 2: Console.WriteLine(\"Dienstag\"); break;\n    case 3: Console.WriteLine(\"Mittwoch\"); break;\n    case 4: Console.WriteLine(\"Donnerstag\"); break;\n    case 5: Console.WriteLine(\"Freitag\"); break;\n    case 6: Console.WriteLine(\"Samstag\"); break;\n    case 7: Console.WriteLine(\"Sonntag\"); break;\n    default: Console.WriteLine(\"Ungültig\"); break;\n}\n",
+     "hint": "Jede Zahl ist ein eigener Fall. Für alle übrigen Zahlen gibt es einen Auffangfall.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Montag"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Mittwoch"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Sonntag"
+      },
+      {
+       "input": [
+        "8"
+       ],
+       "expected": "Ungültig"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Ungültig"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      },
+      {
+       "pattern": "\\bdefault\\b",
+       "message": "Für alle anderen Zahlen braucht die Mehrfachauswahl einen Auffangfall."
+      }
+     ],
+     "id": "l10a1"
+    },
+    {
+     "title": "Mini-Taschenrechner",
+     "task": "Mini-Taschenrechner: Das Programm liest zwei ganze Zahlen und danach ein Rechenzeichen (`+`, `-`, `*` oder `/`) ein und gibt das Ergebnis aus. Bei jedem anderen Zeichen meldet es `Unbekanntes Zeichen`. Löse es mit der Mehrfachauswahl. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n8, 2, *  →  Ergebnis: 16\n8, 2, +  →  Ergebnis: 10\n8, 2, -  →  Ergebnis: 6\n8, 2, /  →  Ergebnis: 4\n8, 2, ?  →  Unbekanntes Zeichen\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nstring op = Console.ReadLine();\n\nswitch (op)\n{\n    case \"+\": Console.WriteLine($\"Ergebnis: {a + b}\"); break;\n    case \"-\": Console.WriteLine($\"Ergebnis: {a - b}\"); break;\n    case \"*\": Console.WriteLine($\"Ergebnis: {a * b}\"); break;\n    case \"/\": Console.WriteLine($\"Ergebnis: {a / b}\"); break;\n    default: Console.WriteLine(\"Unbekanntes Zeichen\"); break;\n}\n",
+     "hint": "Die Mehrfachauswahl kann auch Text vergleichen, nicht nur Zahlen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "8",
+        "2",
+        "*"
+       ],
+       "expected": "Ergebnis: 16"
+      },
+      {
+       "input": [
+        "8",
+        "2",
+        "+"
+       ],
+       "expected": "Ergebnis: 10"
+      },
+      {
+       "input": [
+        "8",
+        "2",
+        "-"
+       ],
+       "expected": "Ergebnis: 6"
+      },
+      {
+       "input": [
+        "8",
+        "2",
+        "/"
+       ],
+       "expected": "Ergebnis: 4"
+      },
+      {
+       "input": [
+        "8",
+        "2",
+        "?"
+       ],
+       "expected": "Unbekanntes Zeichen"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      }
+     ],
+     "id": "l10a2"
+    },
+    {
+     "title": "Jahreszeit",
+     "task": "Das Programm liest eine Monatsnummer ein und nennt die Jahreszeit: Dezember bis Februar Winter, März bis Mai Frühling, Juni bis August Sommer, September bis November Herbst. Alles andere ergibt `Ungültiger Monat`. Löse es mit der Mehrfachauswahl. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n1  →  Winter\n12  →  Winter\n4  →  Frühling\n8  →  Sommer\n11  →  Herbst\n13  →  Ungültiger Monat\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int monat = int.Parse(Console.ReadLine());\nswitch (monat)\n{\n    case 12:\n    case 1:\n    case 2:\n        Console.WriteLine(\"Winter\");\n        break;\n    case 3:\n    case 4:\n    case 5:\n        Console.WriteLine(\"Frühling\");\n        break;\n    case 6:\n    case 7:\n    case 8:\n        Console.WriteLine(\"Sommer\");\n        break;\n    case 9:\n    case 10:\n    case 11:\n        Console.WriteLine(\"Herbst\");\n        break;\n    default:\n        Console.WriteLine(\"Ungültiger Monat\");\n        break;\n}\n",
+     "hint": "Mehrere Fälle dürfen zu derselben Ausgabe führen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Winter"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "Winter"
+      },
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "Frühling"
+      },
+      {
+       "input": [
+        "8"
+       ],
+       "expected": "Sommer"
+      },
+      {
+       "input": [
+        "11"
+       ],
+       "expected": "Herbst"
+      },
+      {
+       "input": [
+        "13"
+       ],
+       "expected": "Ungültiger Monat"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      }
+     ],
+     "id": "l10a3"
+    },
+    {
+     "title": "Ampel",
+     "task": "Eine Ampel: Das Programm liest eine Farbe ein. Bei `rot` kommt `Stehen bleiben!`, bei `gelb` `Achtung!`, bei `grün` `Gehen!`. Jede andere Farbe ergibt `Unbekannte Farbe`. Löse es mit der Mehrfachauswahl. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nrot  →  Stehen bleiben!\ngelb  →  Achtung!\ngrün  →  Gehen!\nblau  →  Unbekannte Farbe\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string farbe = Console.ReadLine();\nswitch (farbe)\n{\n    case \"rot\":\n        Console.WriteLine(\"Stehen bleiben!\");\n        break;\n    case \"gelb\":\n        Console.WriteLine(\"Achtung!\");\n        break;\n    case \"grün\":\n        Console.WriteLine(\"Gehen!\");\n        break;\n    default:\n        Console.WriteLine(\"Unbekannte Farbe\");\n        break;\n}\n",
+     "hint": "Jede Farbe ist ein Fall. Alles andere landet im Auffangfall.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "rot"
+       ],
+       "expected": "Stehen bleiben!"
+      },
+      {
+       "input": [
+        "gelb"
+       ],
+       "expected": "Achtung!"
+      },
+      {
+       "input": [
+        "grün"
+       ],
+       "expected": "Gehen!"
+      },
+      {
+       "input": [
+        "blau"
+       ],
+       "expected": "Unbekannte Farbe"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      }
+     ],
+     "id": "l10a4"
+    },
+    {
+     "title": "Note als Wort",
+     "task": "Das Programm liest eine Schulnote von 1 bis 6 ein und gibt sie als Wort aus (1 sehr gut, 2 gut, 3 befriedigend, 4 ausreichend, 5 mangelhaft, 6 ungenügend). Alles andere ergibt `Keine gültige Note`. Löse es mit der Mehrfachauswahl. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3  →  befriedigend\n1  →  sehr gut\n6  →  ungenügend\n7  →  Keine gültige Note\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int note = int.Parse(Console.ReadLine());\nswitch (note)\n{\n    case 1: Console.WriteLine(\"sehr gut\"); break;\n    case 2: Console.WriteLine(\"gut\"); break;\n    case 3: Console.WriteLine(\"befriedigend\"); break;\n    case 4: Console.WriteLine(\"ausreichend\"); break;\n    case 5: Console.WriteLine(\"mangelhaft\"); break;\n    case 6: Console.WriteLine(\"ungenügend\"); break;\n    default: Console.WriteLine(\"Keine gültige Note\"); break;\n}\n",
+     "hint": "Sechs Fälle plus der Auffangfall für ungültige Zahlen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "befriedigend"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "sehr gut"
+      },
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "ungenügend"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Keine gültige Note"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      }
+     ],
+     "id": "l10a5"
+    },
+    {
+     "title": "Tage im Monat",
+     "task": "Das Programm liest eine Monatsnummer ein und sagt, wie viele Tage der Monat hat (der Februar zählt 28). Alles andere ergibt `Keinen solchen Monat`. Mehrere Monate mit gleicher Antwort sollen sich einen Fall teilen. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n4  →  30 Tage\n1  →  31 Tage\n12  →  31 Tage\n2  →  28 Tage\n13  →  Keinen solchen Monat\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int monat = int.Parse(Console.ReadLine());\nswitch (monat)\n{\n    case 1: case 3: case 5: case 7: case 8: case 10: case 12:\n        Console.WriteLine(\"31 Tage\");\n        break;\n    case 4: case 6: case 9: case 11:\n        Console.WriteLine(\"30 Tage\");\n        break;\n    case 2:\n        Console.WriteLine(\"28 Tage\");\n        break;\n    default:\n        Console.WriteLine(\"Keinen solchen Monat\");\n        break;\n}\n",
+     "hint": "Mehrere Fälle dürfen untereinander stehen und teilen sich dann dieselben Befehle.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "30 Tage"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "31 Tage"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "31 Tage"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "28 Tage"
+      },
+      {
+       "input": [
+        "13"
+       ],
+       "expected": "Keinen solchen Monat"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      },
+      {
+       "pattern": "case\\s+\\d+\\s*:\\s*case|\\bor\\b",
+       "message": "Monate mit gleicher Antwort sollen sich einen Fall teilen. Die Lektion zeigt, wie man Fälle zusammenlegt."
+      }
+     ],
+     "id": "l10a6"
+    },
+    {
+     "title": "Getränkeautomat",
+     "task": "Ein Getränkeautomat: Das Programm liest eine Nummer ein. 1 ist Wasser, 2 Saft, 3 Kakao, alles andere `Gibt es nicht`. Speichere das Getränk zuerst in einer Variablen und gib dann den Satz aus. Löse es mit der kompakten Variante der Mehrfachauswahl, die direkt einen Wert liefert. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n2  →  Du bekommst: Saft\n1  →  Du bekommst: Wasser\n3  →  Du bekommst: Kakao\n9  →  Du bekommst: Gibt es nicht\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int nummer = int.Parse(Console.ReadLine());\nstring getraenk = nummer switch\n{\n    1 => \"Wasser\",\n    2 => \"Saft\",\n    3 => \"Kakao\",\n    _ => \"Gibt es nicht\"\n};\nConsole.WriteLine($\"Du bekommst: {getraenk}\");\n",
+     "hint": "In der Lektion gibt es eine zweite, kürzere Schreibweise, die ihr Ergebnis direkt einer Variablen zuweist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "Du bekommst: Saft"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Du bekommst: Wasser"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Du bekommst: Kakao"
+      },
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "Du bekommst: Gibt es nicht"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\w\\s+switch\\s*\\{",
+       "message": "Nutze die kompakte Variante der Mehrfachauswahl, die direkt einen Wert liefert."
+      }
+     ],
+     "id": "l10a7"
+    },
+    {
+     "title": "Wochenplan",
+     "task": "Das Programm liest einen Wochentag ein. Montag bis Freitag ist `Schule`, Samstag und Sonntag ist `Wochenende`. Alles andere ergibt `Unbekannter Tag`. Mehrere Tage mit gleicher Antwort sollen sich einen Fall teilen. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nSamstag  →  Wochenende\nMontag  →  Schule\nFreitag  →  Schule\nSonntag  →  Wochenende\nFeiertag  →  Unbekannter Tag\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string tag = Console.ReadLine();\nswitch (tag)\n{\n    case \"Montag\":\n    case \"Dienstag\":\n    case \"Mittwoch\":\n    case \"Donnerstag\":\n    case \"Freitag\":\n        Console.WriteLine(\"Schule\");\n        break;\n    case \"Samstag\":\n    case \"Sonntag\":\n        Console.WriteLine(\"Wochenende\");\n        break;\n    default:\n        Console.WriteLine(\"Unbekannter Tag\");\n        break;\n}\n",
+     "hint": "Fünf Tage führen zur selben Ausgabe, zwei andere zu einer anderen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Samstag"
+       ],
+       "expected": "Wochenende"
+      },
+      {
+       "input": [
+        "Montag"
+       ],
+       "expected": "Schule"
+      },
+      {
+       "input": [
+        "Freitag"
+       ],
+       "expected": "Schule"
+      },
+      {
+       "input": [
+        "Sonntag"
+       ],
+       "expected": "Wochenende"
+      },
+      {
+       "input": [
+        "Feiertag"
+       ],
+       "expected": "Unbekannter Tag"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bswitch\\b",
+       "message": "Nutze die Mehrfachauswahl aus dieser Lektion."
+      },
+      {
+       "pattern": "case\\s+\"\\w+\"\\s*:\\s*case|\\bor\\b",
+       "message": "Tage mit gleicher Antwort sollen sich einen Fall teilen."
+      }
+     ],
+     "id": "l10a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Wofür steht default in einem switch?",
+     "options": [
+      "Den ersten Fall",
+      "Den Fall, wenn kein case passt",
+      "Einen Fehler",
+      "Das Ende des Programms"
+     ],
+     "correct": 1,
+     "explanation": "default ist der Auffang-Fall und läuft, wenn keiner der case-Werte passt."
+    },
+    {
+     "question": "Womit endet jeder case-Block?",
+     "options": [
+      "end;",
+      "stop;",
+      "break;",
+      "}"
+     ],
+     "correct": 2,
+     "explanation": "break; beendet den case – ohne break meldet C# einen Fehler, damit nicht versehentlich der nächste case mitläuft."
+    },
+    {
+     "question": "Was bedeutet _ in einem switch-Ausdruck?",
+     "options": [
+      "Leerzeichen",
+      "Alles andere",
+      "Null",
+      "Fehler"
+     ],
+     "correct": 1,
+     "explanation": "Der Unterstrich _ passt auf jeden Wert und steht deshalb für „alles andere“."
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "title": "Die while-Schleife",
+   "stage": 2,
+   "intro": "Schleifen wiederholen Code. Die while-Schleife läuft, solange eine Bedingung wahr ist.",
+   "explanation": "## Aufbau\n```\nint i = 0;\nwhile (i < 5)\n{\n    Console.WriteLine(i);\n    i++;\n}\n```\n1. Die **Bedingung** `i < 5` wird geprüft.\n2. Ist sie wahr, läuft der **Schleifenkörper** in `{ }`.\n3. Danach geht es zurück zu 1.\n\n`i` ist die **Laufvariable** (der Zähler). Das `i++` am Ende ist wichtig: Ohne es bliebe `i` immer 0 und die Schleife liefe **endlos**.\n\n## do-while\nPrüft die Bedingung erst **am Ende** – der Körper läuft also mindestens einmal:\n```\ndo\n{\n    Console.Write(\"Passwort: \");\n    eingabe = Console.ReadLine();\n} while (eingabe != \"geheim\");\n```\n\n## break\n`break;` beendet die Schleife sofort.",
+   "example": "int countdown = 5;\nwhile (countdown > 0)\n{\n    Console.WriteLine(countdown);\n    countdown--;\n}\nConsole.WriteLine(\"Start!\");\n\n// Summe 1 + 2 + ... + 10\nint summe = 0;\nint zahl = 1;\nwhile (zahl <= 10)\n{\n    summe += zahl;\n    zahl++;\n}\nConsole.WriteLine(\"Summe: \" + summe);\n",
+   "exampleInput": [],
+   "note": "Läuft dein Programm endlos? Diese App stoppt es nach ein paar Sekunden automatisch – oder klick auf „Stopp“.",
+   "exercises": [
+    {
+     "title": "Zählen bis 10",
+     "task": "Gib die Zahlen von 1 bis 10 aus, jede in einer eigenen Zeile. Löse es mit der Schleife aus dieser Lektion.\n\n```\n1\n2\n3\n…\n10\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int i = 1;\nwhile (i <= 10)\n{\n    Console.WriteLine(i);\n    i++;\n}\n",
+     "hint": "Eine Variable zählt mit. Die Schleife läuft, solange sie klein genug ist.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Lass die Schleife aus dieser Lektion die Arbeit machen."
+      }
+     ],
+     "id": "l11a1"
+    },
+    {
+     "title": "Verdoppeln bis 1000",
+     "task": "Starte bei 1 und verdopple die Zahl immer wieder. Gib jede Zahl aus, solange sie kleiner als 1000 ist. Löse es mit der Schleife aus dieser Lektion.\n\n```\n1\n2\n4\n8\n…\n512\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = 1;\nwhile (zahl < 1000)\n{\n    Console.WriteLine(zahl);\n    zahl *= 2;\n}\n",
+     "hint": "Nach jeder Ausgabe wird die Zahl verdoppelt. Die Schleife endet von selbst, sobald sie zu groß wird.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "1\n2\n4\n8\n16\n32\n64\n128\n256\n512"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Lass die Schleife aus dieser Lektion das Verdoppeln wiederholen."
+      }
+     ],
+     "id": "l11a2"
+    },
+    {
+     "title": "Passwort-Abfrage",
+     "task": "Das Programm fragt so lange nach einem Passwort, bis `geheim` eingegeben wird. Jede falsche Eingabe wird mit `Falsch!` quittiert, am Ende kommt `Willkommen!`. Löse es mit der Schleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nabc, 123, geheim  →  Falsch! / Falsch! / Willkommen!\ngeheim  →  Willkommen!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string eingabe = Console.ReadLine();\nwhile (eingabe != \"geheim\")\n{\n    Console.WriteLine(\"Falsch!\");\n    eingabe = Console.ReadLine();\n}\nConsole.WriteLine(\"Willkommen!\");\n",
+     "hint": "Die erste Eingabe musst du vor der Schleife lesen, die weiteren in der Schleife.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "abc",
+        "123",
+        "geheim"
+       ],
+       "expected": "Falsch!\nFalsch!\nWillkommen!"
+      },
+      {
+       "input": [
+        "geheim"
+       ],
+       "expected": "Willkommen!"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Frag mit der Schleife aus dieser Lektion immer wieder nach."
+      }
+     ],
+     "id": "l11a3"
+    },
+    {
+     "title": "Summe bis 0",
+     "task": "Das Programm liest so lange Zahlen ein, bis `0` kommt, und gibt dann die Summe aller Zahlen aus. Die `0` selbst zählt nicht mit. Löse es mit der Schleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n5, 10, 3, 0  →  Summe: 18\n0  →  Summe: 0\n4, -6, 0  →  Summe: -2\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int summe = 0;\nint zahl = int.Parse(Console.ReadLine());\nwhile (zahl != 0)\n{\n    summe += zahl;\n    zahl = int.Parse(Console.ReadLine());\n}\nConsole.WriteLine(\"Summe: \" + summe);\n",
+     "hint": "Eine Variable sammelt die Summe. Die Schleife endet, wenn die Eingabe 0 ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5",
+        "10",
+        "3",
+        "0"
+       ],
+       "expected": "Summe: 18"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Summe: 0"
+      },
+      {
+       "input": [
+        "4",
+        "-6",
+        "0"
+       ],
+       "expected": "Summe: -2"
+      }
+     ],
+     "requirements": [],
+     "id": "l11a4"
+    },
+    {
+     "title": "Gerade Zahlen",
+     "task": "Gib alle geraden Zahlen von 2 bis 20 aus, jede in einer eigenen Zeile. Löse es mit der Schleife aus dieser Lektion.\n\n```\n2\n4\n6\n…\n20\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = 2;\nwhile (zahl <= 20)\n{\n    Console.WriteLine(zahl);\n    zahl = zahl + 2;\n}\n",
+     "hint": "Der Zähler springt nach jeder Runde um denselben Betrag.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Löse die Aufgabe mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l11a5"
+    },
+    {
+     "title": "Quersumme",
+     "task": "Das Programm liest eine positive ganze Zahl ein und gibt ihre Quersumme aus, also die Summe ihrer Ziffern. Löse es mit der Schleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n1234  →  Quersumme: 10\n9  →  Quersumme: 9\n505  →  Quersumme: 10\n999  →  Quersumme: 27\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = int.Parse(Console.ReadLine());\nint summe = 0;\nwhile (zahl > 0)\n{\n    summe = summe + zahl % 10;\n    zahl = zahl / 10;\n}\nConsole.WriteLine($\"Quersumme: {summe}\");\n",
+     "hint": "Mit dem Rest einer Division durch 10 bekommst du die letzte Ziffer. Wenn du durch 10 teilst, fällt sie weg.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1234"
+       ],
+       "expected": "Quersumme: 10"
+      },
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "Quersumme: 9"
+      },
+      {
+       "input": [
+        "505"
+       ],
+       "expected": "Quersumme: 10"
+      },
+      {
+       "input": [
+        "999"
+       ],
+       "expected": "Quersumme: 27"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Löse die Aufgabe mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l11a6"
+    },
+    {
+     "title": "Wörter bis q",
+     "task": "Das Programm fragt immer wieder nach einem Wort. Zu jedem Wort sagt es `Du hast … gewählt.`, bis `q` eingegeben wird. Dann sagt es `Ende.`. Das `q` selbst wird nicht als Wahl gemeldet. Es wird mindestens einmal nach einem Wort gefragt. Nutze die Schleife, die erst am Ende jeder Runde prüft. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nPizza, Nudeln, q  →  Du hast Pizza gewählt. / Du hast Nudeln gewählt. / Ende.\nq  →  Ende.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string wort;\ndo\n{\n    wort = Console.ReadLine();\n    if (wort != \"q\")\n    {\n        Console.WriteLine($\"Du hast {wort} gewählt.\");\n    }\n} while (wort != \"q\");\nConsole.WriteLine(\"Ende.\");\n",
+     "hint": "Diese Schleife läuft immer mindestens einmal. Erst danach wird entschieden, ob es weitergeht.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Pizza",
+        "Nudeln",
+        "q"
+       ],
+       "expected": "Du hast Pizza gewählt.\nDu hast Nudeln gewählt.\nEnde."
+      },
+      {
+       "input": [
+        "q"
+       ],
+       "expected": "Ende."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bdo\\s*\\{",
+       "message": "Nutze die Schleifenform, die erst am Ende jeder Runde prüft."
+      }
+     ],
+     "id": "l11a7"
+    },
+    {
+     "title": "Erste Zweierpotenz",
+     "task": "Das Programm liest eine Zahl ein und gibt die kleinste Zweierpotenz aus (1, 2, 4, 8, …), die größer als diese Zahl ist. Löse es mit der Schleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n100  →  Die erste Zweierpotenz über 100 ist 128.\n1  →  Die erste Zweierpotenz über 1 ist 2.\n1000  →  Die erste Zweierpotenz über 1000 ist 1024.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int grenze = int.Parse(Console.ReadLine());\nint zahl = 1;\nwhile (zahl <= grenze)\n{\n    zahl = zahl * 2;\n}\nConsole.WriteLine($\"Die erste Zweierpotenz über {grenze} ist {zahl}.\");\n",
+     "hint": "Starte bei 1 und verdopple, solange du die Grenze noch nicht überschritten hast.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "Die erste Zweierpotenz über 100 ist 128."
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Die erste Zweierpotenz über 1 ist 2."
+      },
+      {
+       "input": [
+        "1000"
+       ],
+       "expected": "Die erste Zweierpotenz über 1000 ist 1024."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Löse die Aufgabe mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l11a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was passiert, wenn in einer while-Schleife das i++ fehlt (und i < 5 die Bedingung ist)?",
+     "options": [
+      "Die Schleife läuft einmal",
+      "Sie läuft gar nicht",
+      "Endlosschleife",
+      "Compilerfehler"
+     ],
+     "correct": 2,
+     "explanation": "Ohne i++ bleibt i immer gleich, die Bedingung i < 5 bleibt wahr – die Schleife hört nie auf."
+    },
+    {
+     "question": "Wie oft läuft eine do-while-Schleife mindestens?",
+     "options": [
+      "0-mal",
+      "1-mal",
+      "2-mal",
+      "Unendlich"
+     ],
+     "correct": 1,
+     "explanation": "do-while prüft die Bedingung erst am Ende, deshalb läuft der Block immer mindestens einmal."
+    },
+    {
+     "question": "Was macht break; in einer Schleife?",
+     "options": [
+      "Pausiert",
+      "Beendet die Schleife sofort",
+      "Startet sie neu",
+      "Nichts"
+     ],
+     "correct": 1,
+     "explanation": "break; verlässt die Schleife sofort, und das Programm macht nach der Schleife weiter."
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "title": "Die for-Schleife",
+   "stage": 2,
+   "intro": "Wenn du vorher weißt, wie oft etwas wiederholt werden soll, ist die for-Schleife ideal.",
+   "explanation": "## Aufbau\n```\nfor (int i = 0; i < 5; i++)\n{\n    Console.WriteLine(i);\n}\n```\nIn den Klammern stehen **drei Teile**, getrennt durch `;`:\n1. `int i = 0` – **Start**: Laufvariable anlegen und initialisieren.\n2. `i < 5` – **Bedingung**: Solange sie wahr ist, läuft die Schleife.\n3. `i++` – **Schritt**: passiert nach jedem Durchlauf.\n\nDas ist genau dasselbe wie die while-Schleife – nur kompakter.\n\n## Andere Schritte\n- Rückwärts: `for (int i = 10; i >= 1; i--)`\n- In Zweierschritten: `for (int i = 0; i <= 10; i += 2)`\n\n## Verschachtelte Schleifen\nEine Schleife in einer Schleife – z. B. für Tabellen. Die innere Laufvariable heißt dann meist `j`.",
+   "example": "for (int i = 1; i <= 5; i++)\n{\n    Console.WriteLine($\"Durchlauf {i}\");\n}\n\n// Rückwärts in Zweierschritten\nfor (int i = 10; i > 0; i -= 2)\n{\n    Console.Write(i + \" \");\n}\nConsole.WriteLine();\n\n// Kleines Dreieck\nfor (int zeile = 1; zeile <= 3; zeile++)\n{\n    for (int j = 0; j < zeile; j++)\n    {\n        Console.Write(\"*\");\n    }\n    Console.WriteLine();\n}\n",
+   "exampleInput": [],
+   "note": "Die Laufvariable aus dem for-Kopf gibt es nur innerhalb der Schleife. Danach ist i „weg“.",
+   "exercises": [
+    {
+     "title": "Fünferreihe",
+     "task": "Gib die Fünferreihe von `1 x 5` bis `10 x 5` aus. Die Ergebnisse soll das Programm berechnen. Löse es mit der Zählschleife aus dieser Lektion.\n\n```\n1 x 5 = 5\n2 x 5 = 10\n…\n10 x 5 = 50\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "for (int i = 1; i <= 10; i++)\n{\n    Console.WriteLine($\"{i} x 5 = {i * 5}\");\n}\n",
+     "hint": "Der Zähler läuft von 1 bis 10 und wird in jeder Zeile benutzt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "1 x 5 = 5\n2 x 5 = 10\n3 x 5 = 15\n4 x 5 = 20\n5 x 5 = 25\n6 x 5 = 30\n7 x 5 = 35\n8 x 5 = 40\n9 x 5 = 45\n10 x 5 = 50"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion mit Zähler, Bedingung und Schritt."
+      }
+     ],
+     "id": "l12a1"
+    },
+    {
+     "title": "Countdown",
+     "task": "Das Programm liest eine Zahl ein und zählt von ihr bis 1 herunter. Am Ende kommt `Abflug!`. Löse es mit der Zählschleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3  →  3 / 2 / 1 / Abflug!\n1  →  1 / Abflug!\n5  →  5 / 4 / 3 / 2 / 1 / Abflug!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int n = int.Parse(Console.ReadLine());\nfor (int i = n; i >= 1; i--)\n{\n    Console.WriteLine(i);\n}\nConsole.WriteLine(\"Abflug!\");\n",
+     "hint": "Die Schleife darf auch rückwärts zählen. Die Abflug-Zeile kommt erst nach der Schleife.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "3\n2\n1\nAbflug!"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "1\nAbflug!"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "5\n4\n3\n2\n1\nAbflug!"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion mit Zähler, Bedingung und Schritt."
+      }
+     ],
+     "id": "l12a2"
+    },
+    {
+     "title": "Summe der geraden Zahlen",
+     "task": "Berechne die Summe aller geraden Zahlen von 2 bis 100 und gib sie aus. Löse es mit der Zählschleife aus dieser Lektion.\n\n```\nSumme: 2550\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int summe = 0;\nfor (int i = 2; i <= 100; i += 2)\n{\n    summe += i;\n}\nConsole.WriteLine(\"Summe: \" + summe);\n",
+     "hint": "Der Zähler kann in größeren Schritten laufen. Eine Variable sammelt die Summe.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Summe: 2550"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion mit Zähler, Bedingung und Schritt."
+      }
+     ],
+     "id": "l12a3"
+    },
+    {
+     "title": "Sterne-Treppe",
+     "task": "Das Programm liest eine Zahl ein und gibt eine Sterne-Treppe mit so vielen Zeilen aus. Zeile 1 hat einen Stern, Zeile 2 zwei und so weiter. Löse es mit der Zählschleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n4  →  * / ** / *** / ****\n2  →  * / **\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int n = int.Parse(Console.ReadLine());\nfor (int zeile = 1; zeile <= n; zeile++)\n{\n    for (int j = 0; j < zeile; j++)\n    {\n        Console.Write(\"*\");\n    }\n    Console.WriteLine();\n}\n",
+     "hint": "Du brauchst eine Schleife für die Zeilen und eine zweite, die in jeder Zeile die Sterne ausgibt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "*\n**\n***\n****"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "*\n**"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion mit Zähler, Bedingung und Schritt."
+      }
+     ],
+     "id": "l12a4"
+    },
+    {
+     "title": "Einmaleins",
+     "task": "Das Programm liest eine Zahl ein und gibt ihr kleines Einmaleins von 1 bis 10 aus. Löse es mit der Zählschleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3  →  3 x 1 = 3 / 3 x 2 = 6 / … / 3 x 10 = 30\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = int.Parse(Console.ReadLine());\nfor (int i = 1; i <= 10; i++)\n{\n    Console.WriteLine($\"{zahl} x {i} = {zahl * i}\");\n}\n",
+     "hint": "Genau wie die Fünferreihe, nur mit der eingegebenen Zahl.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Löse die Aufgabe mit der Zählschleife aus dieser Lektion."
+      }
+     ],
+     "id": "l12a5"
+    },
+    {
+     "title": "Jede dritte Zahl",
+     "task": "Gib die Zahlen 3, 6, 9 bis 30 in einer einzigen Zeile aus, durch Leerzeichen getrennt. Löse es mit der Zählschleife aus dieser Lektion.\n\n```\n3 6 9 12 15 18 21 24 27 30\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "for (int i = 3; i <= 30; i = i + 3)\n{\n    Console.Write(i + \" \");\n}\nConsole.WriteLine();\n",
+     "hint": "Jede Zahl wird ohne Zeilenwechsel ausgegeben. Erst nach der Schleife endet die Zeile.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "3 6 9 12 15 18 21 24 27 30"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Löse die Aufgabe mit der Zählschleife aus dieser Lektion."
+      }
+     ],
+     "id": "l12a6"
+    },
+    {
+     "title": "Rechteck aus Zeichen",
+     "task": "Das Programm liest erst die Breite, dann die Höhe ein und gibt ein Rechteck aus lauter `#` aus. Löse es mit der Zählschleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n5 und 3  →  ##### / ##### / #####\n2 und 4  →  ## / ## / ## / ##\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int breite = int.Parse(Console.ReadLine());\nint hoehe = int.Parse(Console.ReadLine());\nfor (int zeile = 0; zeile < hoehe; zeile++)\n{\n    for (int spalte = 0; spalte < breite; spalte++)\n    {\n        Console.Write(\"#\");\n    }\n    Console.WriteLine();\n}\n",
+     "hint": "Eine Schleife für die Zeilen, darin eine für die Zeichen einer Zeile.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5",
+        "3"
+       ],
+       "expected": "#####\n#####\n#####"
+      },
+      {
+       "input": [
+        "2",
+        "4"
+       ],
+       "expected": "##\n##\n##\n##"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\([\\s\\S]*\\bfor\\s*\\(",
+       "message": "Nutze zwei ineinander verschachtelte Schleifen – eine für die Zeilen, eine für die Zeichen."
+      }
+     ],
+     "id": "l12a7"
+    },
+    {
+     "title": "Zinsen",
+     "task": "Du legst 1000 Euro mit 10 % Zinsen pro Jahr an. Das Programm liest die Anzahl der Jahre ein und gibt für jedes Jahr den Kontostand aus (auf ganze Euro abgerundet, die Zinsen werden jedes Jahr dazugerechnet). Löse es mit der Zählschleife aus dieser Lektion. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3  →  Jahr 1: 1100 Euro / Jahr 2: 1210 Euro / Jahr 3: 1331 Euro\n5  →  … Jahr 4: 1464 Euro / Jahr 5: 1610 Euro\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int jahre = int.Parse(Console.ReadLine());\nint kapital = 1000;\nfor (int jahr = 1; jahr <= jahre; jahr++)\n{\n    kapital = kapital * 110 / 100;\n    Console.WriteLine($\"Jahr {jahr}: {kapital} Euro\");\n}\n",
+     "hint": "Mit ganzen Zahlen gerechnet: erst mal 110, dann durch 100. So bleiben es ganze Euro.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Jahr 1: 1100 Euro\nJahr 2: 1210 Euro\nJahr 3: 1331 Euro"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Jahr 1: 1100 Euro\nJahr 2: 1210 Euro\nJahr 3: 1331 Euro\nJahr 4: 1464 Euro\nJahr 5: 1610 Euro"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(",
+       "message": "Löse die Aufgabe mit der Zählschleife aus dieser Lektion."
+      }
+     ],
+     "id": "l12a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Wie oft läuft for (int i = 0; i < 3; i++)?",
+     "options": [
+      "2-mal",
+      "3-mal",
+      "4-mal",
+      "Endlos"
+     ],
+     "correct": 1,
+     "explanation": "i = 0, 1, 2 – also dreimal."
+    },
+    {
+     "question": "Welcher Teil des for-Kopfs wird nach jedem Durchlauf ausgeführt?",
+     "options": [
+      "Der Start",
+      "Die Bedingung",
+      "Der Schritt (z. B. i++)",
+      "Keiner"
+     ],
+     "correct": 2,
+     "explanation": "Der dritte Teil im for-Kopf, der Schritt wie i++, wird nach jedem Durchlauf ausgeführt – danach wird die Bedingung neu geprüft."
+    },
+    {
+     "question": "Was gibt for (int i = 10; i > 0; i -= 5) Console.Write(i + \" \"); aus?",
+     "options": [
+      "10 5",
+      "10 5 0",
+      "5 0",
+      "10"
+     ],
+     "correct": 0,
+     "explanation": "i ist erst 10, dann 5; danach ist i 0, und 0 > 0 ist falsch – also erscheinen nur 10 und 5."
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "title": "Arrays",
+   "stage": 2,
+   "intro": "Ein Array speichert viele Werte gleichen Typs unter einem Namen – wie eine Reihe nummerierter Fächer.",
+   "explanation": "## Array anlegen\n```\nint[] zahlen = new int[5];          // 5 Fächer, alle 0\nstring[] namen = { \"Ana\", \"Ben\" };  // gleich mit Werten\n```\n- `int[]` heißt „Array von int“.\n- `new int[5]` legt **5** Fächer an.\n\n## Index\nJedes Fach hat eine Nummer, den **Index**. Er beginnt bei **0**!\n```\nzahlen[0] = 42;      // erstes Fach\nzahlen[4] = 7;       // letztes Fach (bei Länge 5)\nConsole.WriteLine(namen[1]);  // Ben\n```\nGreifst du auf `zahlen[5]` zu, stürzt das Programm ab (**IndexOutOfRangeException**).\n\n## Länge\n`zahlen.Length` ist die Anzahl der Fächer. (`zahlen.Count()` geht auch – das benutzt LINQ.)\n\n## Array mit Schleife durchlaufen\n```\nfor (int i = 0; i < zahlen.Length; i++)\n{\n    Console.WriteLine(zahlen[i]);\n}\n```\nDeshalb `<` und nicht `<=`: Der letzte Index ist `Length - 1`.",
+   "example": "int[] noten = { 2, 1, 3, 2, 4 };\n\nConsole.WriteLine(\"Erste Note: \" + noten[0]);\nConsole.WriteLine(\"Anzahl: \" + noten.Length);\n\nint summe = 0;\nfor (int i = 0; i < noten.Length; i++)\n{\n    Console.WriteLine($\"Note {i + 1}: {noten[i]}\");\n    summe += noten[i];\n}\nConsole.WriteLine(\"Summe: \" + summe);\n\nint[] anzahl3 = new int[100];\nint j = 0;\nwhile (j < anzahl3.Length)\n{\n    anzahl3[j] = j;\n    j++;\n}\nConsole.WriteLine(\"Letztes Fach: \" + anzahl3[99]);\n",
+   "exampleInput": [],
+   "note": "Die Länge eines Arrays ist fest. Brauchst du eine Liste, die wachsen kann, nimm List<T> (kommt gleich).",
+   "exercises": [
+    {
+     "title": "Wochentage",
+     "task": "Lege ein Array mit den Tagen `Mo`, `Di`, `Mi`, `Do` und `Fr` an. Gib den ersten Tag, den letzten Tag und die Anzahl der Tage aus. Letzten Tag und Anzahl soll das Programm selbst ermitteln, nichts davon darf von Hand eingetippt werden.\n\n```\nMo\nFr\n5\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] tage = { \"Mo\", \"Di\", \"Mi\", \"Do\", \"Fr\" };\nConsole.WriteLine(tage[0]);\nConsole.WriteLine(tage[tage.Length - 1]);\nConsole.WriteLine(tage.Length);\n",
+     "hint": "Das Array kennt seine eigene Länge. Der letzte Platz hat eine Nummer, die sich daraus ergibt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Mo\nFr\n5"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*Length",
+       "message": "Tipp die Länge nicht von Hand ein – das Array kann dir seine Länge selbst verraten, auch für das letzte Element."
+      }
+     ],
+     "id": "l13a1"
+    },
+    {
+     "title": "Quadratzahlen",
+     "task": "Lege ein Array `quadrate` für 10 ganze Zahlen an. Fülle es so, dass an jedem Platz das Quadrat seiner Platznummer steht (Platz 0 hat 0, Platz 3 hat 9 usw.). Gib danach alle Werte in einer Zeile aus, durch Leerzeichen getrennt. Die Werte soll das Programm berechnen.\n\n```\n0 1 4 9 16 25 36 49 64 81\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] quadrate = new int[10];\nfor (int i = 0; i < quadrate.Length; i++)\n{\n    quadrate[i] = i * i;\n}\nfor (int i = 0; i < quadrate.Length; i++)\n{\n    Console.Write(quadrate[i] + \" \");\n}\nConsole.WriteLine();\n",
+     "hint": "Die Platznummer läuft von 0 bis 9. Zum Füllen und zum Ausgeben brauchst du je eine Schleife.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "0 1 4 9 16 25 36 49 64 81"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "quadrate\\s*\\[\\s*\\w+\\s*\\]\\s*=",
+       "message": "Die Fächer von quadrate werden noch nicht in der Schleife befüllt."
+      },
+      {
+       "pattern": "for\\s*\\(",
+       "message": "Fülle das Array mit einer Zählschleife, wie du sie aus der vorigen Lektion kennst."
+      }
+     ],
+     "id": "l13a2"
+    },
+    {
+     "title": "Größter Wert",
+     "task": "Im Startcode ist ein Array mit Zahlen vorgegeben. Finde den größten Wert und gib ihn aus. Du darfst ihn nicht selbst nachschauen und eintippen, das Programm soll ihn finden:\n\n```\nMaximum: 89\n```",
+     "starter": "int[] werte = { 12, 45, 7, 89, 23, 56 };\n",
+     "solution": "int[] werte = { 12, 45, 7, 89, 23, 56 };\nint max = werte[0];\nfor (int i = 1; i < werte.Length; i++)\n{\n    if (werte[i] > max)\n        max = werte[i];\n}\nConsole.WriteLine(\"Maximum: \" + max);\n",
+     "hint": "Merk dir den bisher größten Wert und vergleiche ihn mit jedem weiteren.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Maximum: 89"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(|\\bforeach\\s*\\(|\\bwhile\\s*\\(",
+       "message": "Geh die Werte selbst der Reihe nach durch."
+      }
+     ],
+     "id": "l13a3"
+    },
+    {
+     "title": "Eingaben speichern",
+     "task": "Das Programm liest drei ganze Zahlen ein und gibt sie in umgekehrter Reihenfolge wieder aus, jede in einer eigenen Zeile. Speichere die Eingaben dafür in einem Array. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n1, 2, 3  →  3 / 2 / 1\n7, -4, 9  →  9 / -4 / 7\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] zahlen = new int[3];\nfor (int i = 0; i < 3; i++)\n{\n    zahlen[i] = int.Parse(Console.ReadLine());\n}\nfor (int i = zahlen.Length - 1; i >= 0; i--)\n{\n    Console.WriteLine(zahlen[i]);\n}\n",
+     "hint": "Du brauchst alle drei Werte, bevor du den ersten ausgeben kannst. Zähl rückwärts durch das Array.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "1",
+        "2",
+        "3"
+       ],
+       "expected": "3\n2\n1"
+      },
+      {
+       "input": [
+        "7",
+        "-4",
+        "9"
+       ],
+       "expected": "9\n-4\n7"
+      }
+     ],
+     "requirements": [],
+     "id": "l13a4"
+    },
+    {
+     "title": "Farben im Array",
+     "task": "Lege ein Array `farben` mit `Rot`, `Grün` und `Blau` an. Gib die erste Farbe, die letzte Farbe und die Anzahl aus. Die Anzahl und den Platz der letzten Farbe soll das Programm ermitteln.\n\n```\nErste Farbe: Rot\nLetzte Farbe: Blau\nAnzahl: 3\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] farben = { \"Rot\", \"Grün\", \"Blau\" };\nConsole.WriteLine($\"Erste Farbe: {farben[0]}\");\nConsole.WriteLine($\"Letzte Farbe: {farben[farben.Length - 1]}\");\nConsole.WriteLine($\"Anzahl: {farben.Length}\");\n",
+     "hint": "Der letzte Platz hängt von der Länge des Arrays ab.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Erste Farbe: Rot\nLetzte Farbe: Blau\nAnzahl: 3"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "string\\s*\\[\\s*\\]\\s*farben",
+       "message": "Lege farben als Array von Texten an."
+      },
+      {
+       "pattern": "farben\\s*\\.\\s*Length",
+       "message": "Lass das Programm die Anzahl selbst herausfinden."
+      }
+     ],
+     "id": "l13a5"
+    },
+    {
+     "title": "Warme Tage",
+     "task": "Lege die Temperaturen 18, 23, 19, 25 und 21 in einem Array ab. Gib alle Temperaturen aus, die höher als 20 Grad sind, und danach, wie viele es waren:\n\n```\n23\n25\n21\n3 Tage über 20 Grad\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] temperaturen = { 18, 23, 19, 25, 21 };\nint anzahl = 0;\nfor (int i = 0; i < temperaturen.Length; i++)\n{\n    if (temperaturen[i] > 20)\n    {\n        Console.WriteLine(temperaturen[i]);\n        anzahl++;\n    }\n}\nConsole.WriteLine($\"{anzahl} Tage über 20 Grad\");\n",
+     "hint": "Geh alle Plätze durch. Ein Zähler merkt sich, wie viele passen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "23\n25\n21\n3 Tage über 20 Grad"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "int\\s*\\[\\s*\\]",
+       "message": "Lege die Temperaturen in einem Array an."
+      },
+      {
+       "pattern": "\\bfor\\s*\\(|\\bwhile\\s*\\(",
+       "message": "Geh das Array mit einer Schleife durch."
+      }
+     ],
+     "id": "l13a6"
+    },
+    {
+     "title": "Fünf Zahlen speichern",
+     "task": "Das Programm liest fünf ganze Zahlen ein, speichert sie in einem Array und gibt Summe und Durchschnitt aus (Durchschnitt mit einer Nachkommastelle). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n1, 2, 3, 4, 6  →  Summe: 16 / Durchschnitt: 3,2\n2, 4, 4, 5, 10  →  Summe: 25 / Durchschnitt: 5,0\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] zahlen = new int[5];\nfor (int i = 0; i < 5; i++)\n{\n    zahlen[i] = int.Parse(Console.ReadLine());\n}\nint summe = 0;\nfor (int i = 0; i < zahlen.Length; i++)\n{\n    summe = summe + zahlen[i];\n}\nConsole.WriteLine($\"Summe: {summe}\");\nConsole.WriteLine($\"Durchschnitt: {(double)summe / zahlen.Length:F1}\");\n",
+     "hint": "Erst alles einlesen und speichern, dann in einer zweiten Runde summieren. Beim Durchschnitt darf nicht ganzzahlig geteilt werden.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+       ],
+       "expected": "Summe: 16\nDurchschnitt: 3,2"
+      },
+      {
+       "input": [
+        "2",
+        "4",
+        "4",
+        "5",
+        "10"
+       ],
+       "expected": "Summe: 25\nDurchschnitt: 5,0"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\w+\\s*\\[\\s*\\w+\\s*\\]\\s*=",
+       "message": "Speichere die Eingaben in den Plätzen des Arrays."
+      }
+     ],
+     "id": "l13a7"
+    },
+    {
+     "title": "Array umdrehen",
+     "task": "Im Startcode ist kein Array vorgegeben. Lege selbst ein Array mit den Zahlen 1 bis 5 an. Erzeuge daraus ein **zweites** Array mit denselben Zahlen in umgekehrter Reihenfolge und gib dieses in einer Zeile aus, durch Leerzeichen getrennt:\n\n```\n5 4 3 2 1\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] zahlen = { 1, 2, 3, 4, 5 };\nint[] umgedreht = new int[zahlen.Length];\nfor (int i = 0; i < zahlen.Length; i++)\n{\n    umgedreht[i] = zahlen[zahlen.Length - 1 - i];\n}\nfor (int i = 0; i < umgedreht.Length; i++)\n{\n    Console.Write(umgedreht[i] + \" \");\n}\nConsole.WriteLine();\n",
+     "hint": "Das zweite Array hat dieselbe Länge. Der erste Platz des neuen Arrays bekommt den letzten des alten.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "5 4 3 2 1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "new\\s+int\\s*\\[",
+       "message": "Lege ein zweites Array für die umgedrehten Zahlen an."
+      },
+      {
+       "pattern": "\\w+\\s*\\[\\s*\\w+\\s*\\]\\s*=",
+       "message": "Fülle das zweite Array Platz für Platz."
+      }
+     ],
+     "id": "l13a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Welchen Index hat das erste Element eines Arrays?",
+     "options": [
+      "1",
+      "0",
+      "-1",
+      "Das kommt drauf an"
+     ],
+     "correct": 1,
+     "explanation": "In C# beginnt die Zählung bei 0, das erste Element ist also zahlen[0]."
+    },
+    {
+     "question": "Ein Array hat Length 5. Was ist der letzte gültige Index?",
+     "options": [
+      "5",
+      "4",
+      "6",
+      "0"
+     ],
+     "correct": 1,
+     "explanation": "Bei 5 Fächern gehen die Indizes von 0 bis 4 – der letzte ist immer Length - 1."
+    },
+    {
+     "question": "Was passiert bei zahlen[10], wenn das Array nur 5 Fächer hat?",
+     "options": [
+      "Ergebnis 0",
+      "IndexOutOfRangeException",
+      "Das Array wächst",
+      "Nichts"
+     ],
+     "correct": 1,
+     "explanation": "Ein Array hat eine feste Größe; ein Zugriff außerhalb löst beim Ausführen eine IndexOutOfRangeException aus."
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "title": "foreach",
+   "stage": 2,
+   "intro": "foreach geht jedes Element einer Sammlung durch – ganz ohne Index und Zähler.",
+   "explanation": "## Aufbau\n```\nstring[] namen = { \"Ana\", \"Ben\", \"Cem\" };\nforeach (string name in namen)\n{\n    Console.WriteLine(name);\n}\n```\nLies es so: „**Für jeden** `name` **in** `namen` …“. Bei jedem Durchlauf steht in `name` das nächste Element.\n\n## for oder foreach?\n- `foreach` – wenn du einfach **alle** Elemente durchgehen willst. Kürzer und ohne Fehlerquelle beim Index.\n- `for` – wenn du den **Index** brauchst oder Elemente **ändern** willst.\n\nIn der foreach-Schleife darfst du die Laufvariable nicht ändern (`name = \"x\";` geht nicht).\n\n## var\nStatt den Typ hinzuschreiben, kannst du `var` benutzen – C# erkennt den Typ selbst:\n`foreach (var name in namen)`",
+   "example": "int[] punkte = { 10, 25, 7, 40 };\nint summe = 0;\n\nforeach (int p in punkte)\n{\n    Console.WriteLine(\"Punkte: \" + p);\n    summe += p;\n}\nConsole.WriteLine(\"Gesamt: \" + summe);\n\nforeach (char buchstabe in \"Hallo\")\n{\n    Console.Write(buchstabe + \"-\");\n}\nConsole.WriteLine();\n",
+   "exampleInput": [],
+   "note": "foreach funktioniert mit Arrays, Listen und sogar Strings (Zeichen für Zeichen).",
+   "exercises": [
+    {
+     "title": "Einkaufsliste",
+     "task": "Im Startcode ist eine Einkaufsliste vorgegeben. Gib jeden Artikel in einer eigenen Zeile mit einem Strich davor aus. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht.\n\n```\n- Milch\n- Brot\n- Eier\n- Äpfel\n```",
+     "starter": "string[] einkauf = { \"Milch\", \"Brot\", \"Eier\", \"Äpfel\" };\n",
+     "solution": "string[] einkauf = { \"Milch\", \"Brot\", \"Eier\", \"Äpfel\" };\nforeach (string artikel in einkauf)\n{\n    Console.WriteLine(\"- \" + artikel);\n}\n",
+     "hint": "Du brauchst keine Platznummern, die Schleife liefert dir jeden Artikel direkt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "- Milch\n- Brot\n- Eier\n- Äpfel"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion, die ganz ohne Index auskommt."
+      }
+     ],
+     "id": "l14a1"
+    },
+    {
+     "title": "Durchschnitt",
+     "task": "Im Startcode sind fünf Temperaturen vorgegeben. Berechne ihren Durchschnitt und gib ihn mit einer Nachkommastelle aus. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht.\n\n```\nDurchschnitt: 18,4 Grad\n```",
+     "starter": "double[] temperaturen = { 15.5, 18.0, 21.5, 17.0, 20.0 };\n",
+     "solution": "double[] temperaturen = { 15.5, 18.0, 21.5, 17.0, 20.0 };\ndouble summe = 0;\nforeach (double t in temperaturen)\n{\n    summe += t;\n}\nConsole.WriteLine($\"Durchschnitt: {summe / temperaturen.Length:F1} Grad\");\n",
+     "hint": "Erst alle Werte aufsummieren, dann durch ihre Anzahl teilen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Durchschnitt: 18,4 Grad"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion, die ganz ohne Index auskommt."
+      }
+     ],
+     "id": "l14a2"
+    },
+    {
+     "title": "Vokale zählen",
+     "task": "Das Programm liest ein Wort ein und zählt, wie viele Vokale (a, e, i, o, u) es enthält. Das Wort ist klein geschrieben. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nprogrammieren  →  Vokale: 5\nxyz  →  Vokale: 0\nhallo  →  Vokale: 2\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string wort = Console.ReadLine();\nint vokale = 0;\nforeach (char c in wort)\n{\n    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')\n        vokale++;\n}\nConsole.WriteLine(\"Vokale: \" + vokale);\n",
+     "hint": "Ein Text besteht aus einzelnen Zeichen. Die Schleife kann sie nacheinander durchgehen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "programmieren"
+       ],
+       "expected": "Vokale: 5"
+      },
+      {
+       "input": [
+        "xyz"
+       ],
+       "expected": "Vokale: 0"
+      },
+      {
+       "input": [
+        "hallo"
+       ],
+       "expected": "Vokale: 2"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Nutze die Schleifenart aus dieser Lektion, die ganz ohne Index auskommt."
+      }
+     ],
+     "id": "l14a3"
+    },
+    {
+     "title": "Alle begrüßen",
+     "task": "Begrüße die Personen `Ana`, `Ben` und `Cem` jeweils in einer eigenen Zeile. Lege die Namen in einem Array ab. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht.\n\n```\nHallo Ana!\nHallo Ben!\nHallo Cem!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string[] namen = { \"Ana\", \"Ben\", \"Cem\" };\nforeach (string name in namen)\n{\n    Console.WriteLine($\"Hallo {name}!\");\n}\n",
+     "hint": "Ein Array, eine Schleife, ein Befehl in der Schleife.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Hallo Ana!\nHallo Ben!\nHallo Cem!"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Durchlaufe die Werte mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l14a4"
+    },
+    {
+     "title": "Kleinste Zahl",
+     "task": "Finde in der Zahlenreihe 12, 5, 8, 3, 9 die kleinste Zahl. Das Programm soll sie finden, nicht du. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht.\n\n```\nKleinste Zahl: 3\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] zahlen = { 12, 5, 8, 3, 9 };\nint kleinste = zahlen[0];\nforeach (int zahl in zahlen)\n{\n    if (zahl < kleinste)\n    {\n        kleinste = zahl;\n    }\n}\nConsole.WriteLine($\"Kleinste Zahl: {kleinste}\");\n",
+     "hint": "Merk dir die bisher kleinste Zahl und vergleiche sie mit jeder weiteren.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Kleinste Zahl: 3"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Durchlaufe die Werte mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l14a5"
+    },
+    {
+     "title": "Positiv und negativ",
+     "task": "Zähle in der Zahlenreihe 3, -1, 4, -5, 9, 0, wie viele Zahlen positiv und wie viele negativ sind. Die Null zählt weder noch. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht.\n\n```\nPositiv: 3\nNegativ: 2\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int[] zahlen = { 3, -1, 4, -5, 9, 0 };\nint positiv = 0;\nint negativ = 0;\nforeach (int zahl in zahlen)\n{\n    if (zahl > 0)\n    {\n        positiv++;\n    }\n    else if (zahl < 0)\n    {\n        negativ++;\n    }\n}\nConsole.WriteLine($\"Positiv: {positiv}\");\nConsole.WriteLine($\"Negativ: {negativ}\");\n",
+     "hint": "Zwei Zähler, und in jeder Runde kommt höchstens einer dazu.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Positiv: 3\nNegativ: 2"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Durchlaufe die Werte mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l14a6"
+    },
+    {
+     "title": "Buchstaben zählen",
+     "task": "Das Programm liest einen Satz ein und zählt, wie oft der Buchstabe `e` darin vorkommt. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nLesen ist schön  →  Anzahl e: 2\nHallo  →  Anzahl e: 0\neeee  →  Anzahl e: 4\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string satz = Console.ReadLine();\nint anzahl = 0;\nforeach (char zeichen in satz)\n{\n    if (zeichen == 'e')\n    {\n        anzahl++;\n    }\n}\nConsole.WriteLine($\"Anzahl e: {anzahl}\");\n",
+     "hint": "Ein Text besteht aus einzelnen Zeichen. Die Schleife prüft jedes davon.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Lesen ist schön"
+       ],
+       "expected": "Anzahl e: 2"
+      },
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Anzahl e: 0"
+      },
+      {
+       "input": [
+        "eeee"
+       ],
+       "expected": "Anzahl e: 4"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Durchlaufe die Werte mit der Schleife aus dieser Lektion."
+      }
+     ],
+     "id": "l14a7"
+    },
+    {
+     "title": "Preisliste mit Summe",
+     "task": "Lege vier Preise 1,99, 4,50, 0,99 und 12 in einem Array von Kommazahlen an. Gib jeden Preis in einer eigenen Zeile aus (zwei Nachkommastellen) und danach die Summe. Löse es mit der Schleife aus dieser Lektion, die jedes Element einzeln durchgeht.\n\n```\n1,99 Euro\n4,50 Euro\n0,99 Euro\n12,00 Euro\nSumme: 19,48 Euro\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "double[] preise = { 1.99, 4.5, 0.99, 12 };\ndouble summe = 0;\nforeach (double preis in preise)\n{\n    Console.WriteLine($\"{preis:F2} Euro\");\n    summe = summe + preis;\n}\nConsole.WriteLine($\"Summe: {summe:F2} Euro\");\n",
+     "hint": "Gib in der Schleife jeden Preis aus und sammle gleichzeitig die Summe.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "1,99 Euro\n4,50 Euro\n0,99 Euro\n12,00 Euro\nSumme: 19,48 Euro"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bforeach\\s*\\(",
+       "message": "Durchlaufe die Werte mit der Schleife aus dieser Lektion."
+      },
+      {
+       "pattern": "double\\s*\\[\\s*\\]",
+       "message": "Lege die Preise in einem Array von Kommazahlen an."
+      }
+     ],
+     "id": "l14a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was steht bei foreach (int x in zahlen) in x?",
+     "options": [
+      "Der Index",
+      "Das aktuelle Element",
+      "Die Länge",
+      "Immer 0"
+     ],
+     "correct": 1,
+     "explanation": "foreach legt bei jedem Durchlauf das nächste Element in x – den Index bekommst du damit nicht."
+    },
+    {
+     "question": "Wann ist eine for-Schleife besser als foreach?",
+     "options": [
+      "Wenn man den Index braucht",
+      "Nie",
+      "Bei Strings",
+      "Bei kurzen Arrays"
+     ],
+     "correct": 0,
+     "explanation": "for hat eine Zählvariable; die brauchst du, wenn du den Index wissen oder Elemente gezielt ansprechen willst."
+    },
+    {
+     "question": "Kann man mit foreach durch einen string laufen?",
+     "options": [
+      "Nein",
+      "Ja, Zeichen für Zeichen",
+      "Nur mit var",
+      "Nur rückwärts"
+     ],
+     "correct": 1,
+     "explanation": "Ein string besteht aus einzelnen Zeichen (char), und foreach geht sie der Reihe nach durch."
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "title": "Listen (List<T>)",
+   "stage": 2,
+   "intro": "Eine Liste ist wie ein Array, das wachsen und schrumpfen kann. In der Praxis benutzt man sie sehr oft.",
+   "explanation": "## Liste anlegen\n```\nList<string> namen = new List<string>();\nList<int> zahlen = new List<int> { 3, 1, 4 };\n```\nIn den spitzen Klammern `< >` steht der Typ der Elemente.\n\n## Wichtige Befehle\n- `namen.Add(\"Ana\");` – hinten anhängen\n- `namen.Remove(\"Ana\");` – ein Element entfernen\n- `namen.RemoveAt(0);` – das Element an Index 0 entfernen\n- `namen.Count` – Anzahl der Elemente (bei Arrays heißt das `Length`)\n- `namen[0]` – Zugriff per Index, wie beim Array\n- `namen.Contains(\"Ben\")` – ist das Element drin? (`true`/`false`)\n- `namen.Sort();` – sortieren\n- `namen.Clear();` – alles löschen\n\n## Durchlaufen\nMit `foreach` oder mit `for (int i = 0; i < namen.Count; i++)`.",
+   "example": "List<string> aufgaben = new List<string>();\naufgaben.Add(\"Einkaufen\");\naufgaben.Add(\"Lernen\");\naufgaben.Add(\"Sport\");\n\nConsole.WriteLine(\"Anzahl: \" + aufgaben.Count);\n\naufgaben.Remove(\"Sport\");\naufgaben.Insert(0, \"Aufstehen\");\n\nforeach (string a in aufgaben)\n{\n    Console.WriteLine(\"- \" + a);\n}\n\nConsole.WriteLine(\"Lernen dabei? \" + aufgaben.Contains(\"Lernen\"));\n",
+   "exampleInput": [],
+   "note": "Arrays: .Length – Listen: .Count. Das verwechselt anfangs fast jeder!",
+   "exercises": [
+    {
+     "title": "Lieblingsfilme",
+     "task": "Lege eine Liste deiner Lieblingsfilme an und nimm nacheinander `Matrix`, `Shrek` und `Up` auf. Gib zuerst aus, wie viele Filme es sind (das soll die Liste selbst sagen), und danach jeden Film in einer eigenen Zeile:\n\n```\n3 Filme:\nMatrix\nShrek\nUp\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> filme = new List<string>();\nfilme.Add(\"Matrix\");\nfilme.Add(\"Shrek\");\nfilme.Add(\"Up\");\nConsole.WriteLine(filme.Count + \" Filme:\");\nforeach (string f in filme)\n    Console.WriteLine(f);\n",
+     "hint": "Eine Liste wächst, wenn du etwas hinzufügst. Ihre Größe kennt sie selbst.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "3 Filme:\nMatrix\nShrek\nUp"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*Add\\s*\\(",
+       "message": "Die Filme sollen nacheinander zur leeren Liste hinzugefügt werden."
+      },
+      {
+       "pattern": "\\.\\s*Count\\b",
+       "message": "Die Anzahl soll aus der Liste kommen, nicht fest eingetippt sein."
+      }
+     ],
+     "id": "l15a1"
+    },
+    {
+     "title": "Zahlen sammeln",
+     "task": "Das Programm liest so lange ganze Zahlen ein, bis `0` kommt (die `0` selbst zählt nicht), und speichert sie in einer Liste. Danach gibt es Anzahl und Summe aus und die Zahlen aufsteigend sortiert in einer Zeile. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n5, 2, 8, 0  →  Anzahl: 3 / Summe: 15 / Sortiert: 2 5 8\n4, 0  →  Anzahl: 1 / Summe: 4 / Sortiert: 4\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<int> zahlen = new List<int>();\nint z = int.Parse(Console.ReadLine());\nwhile (z != 0)\n{\n    zahlen.Add(z);\n    z = int.Parse(Console.ReadLine());\n}\nint summe = 0;\nforeach (int x in zahlen) summe += x;\nzahlen.Sort();\nConsole.WriteLine(\"Anzahl: \" + zahlen.Count);\nConsole.WriteLine(\"Summe: \" + summe);\nConsole.Write(\"Sortiert:\");\nforeach (int x in zahlen) Console.Write(\" \" + x);\nConsole.WriteLine();\n",
+     "hint": "Die Liste kann sich selbst sortieren.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5",
+        "2",
+        "8",
+        "0"
+       ],
+       "expected": "Anzahl: 3\nSumme: 15\nSortiert: 2 5 8"
+      },
+      {
+       "input": [
+        "4",
+        "0"
+       ],
+       "expected": "Anzahl: 1\nSumme: 4\nSortiert: 4"
+      }
+     ],
+     "requirements": [],
+     "id": "l15a2"
+    },
+    {
+     "title": "Gästeliste",
+     "task": "Im Startcode ist eine Gästeliste mit `Ana`, `Ben` und `Cem` vorgegeben. Das Programm liest einen Namen ein. Steht er auf der Liste, wird der Gast ausgeladen (von der Liste gestrichen). Sonst meldet das Programm, dass er nicht auf der Liste steht. Zum Schluss steht, wie viele Gäste noch kommen. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nBen  →  Ben wurde ausgeladen. / Noch 2 Gäste\nZoe  →  Zoe steht nicht auf der Liste. / Noch 3 Gäste\n```",
+     "starter": "List<string> gaeste = new List<string> { \"Ana\", \"Ben\", \"Cem\" };\n",
+     "solution": "List<string> gaeste = new List<string> { \"Ana\", \"Ben\", \"Cem\" };\nstring name = Console.ReadLine();\nif (gaeste.Contains(name))\n{\n    gaeste.Remove(name);\n    Console.WriteLine($\"{name} wurde ausgeladen.\");\n}\nelse\n{\n    Console.WriteLine($\"{name} steht nicht auf der Liste.\");\n}\nConsole.WriteLine($\"Noch {gaeste.Count} Gäste\");\n",
+     "hint": "Erst fragen, ob der Name vorkommt. Dann entscheiden.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Ben"
+       ],
+       "expected": "Ben wurde ausgeladen.\nNoch 2 Gäste"
+      },
+      {
+       "input": [
+        "Zoe"
+       ],
+       "expected": "Zoe steht nicht auf der Liste.\nNoch 3 Gäste"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*Contains\\s*\\(",
+       "message": "Prüf mit der passenden Listen-Methode, ob der Name auf der Liste steht."
+      },
+      {
+       "pattern": "\\.\\s*Remove\\s*\\(",
+       "message": "Entferne den Namen mit der passenden Listen-Methode."
+      }
+     ],
+     "id": "l15a3"
+    },
+    {
+     "title": "Wunschliste",
+     "task": "Lege eine Wunschliste an und nimm nacheinander `Fahrrad`, `Buch` und `Spiel` auf. Dann überlegst du es dir anders und streichst das Buch wieder. Gib die verbliebene Anzahl und die Wünsche aus. Die Liste soll `wuensche` heißen:\n\n```\nWünsche: 2\n- Fahrrad\n- Spiel\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> wuensche = new List<string>();\nwuensche.Add(\"Fahrrad\");\nwuensche.Add(\"Buch\");\nwuensche.Add(\"Spiel\");\nwuensche.Remove(\"Buch\");\nConsole.WriteLine($\"Wünsche: {wuensche.Count}\");\nforeach (string wunsch in wuensche)\n{\n    Console.WriteLine($\"- {wunsch}\");\n}\n",
+     "hint": "Streichen geht über den Inhalt, du brauchst keine Platznummer.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Wünsche: 2\n- Fahrrad\n- Spiel"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "wuensche\\s*\\.\\s*Add\\s*\\(",
+       "message": "Nimm die Wünsche nacheinander in die Liste auf."
+      },
+      {
+       "pattern": "wuensche\\s*\\.\\s*Remove\\s*\\(",
+       "message": "Streiche das Buch wieder aus der Liste."
+      },
+      {
+       "pattern": "wuensche\\s*\\.\\s*Count",
+       "message": "Die Anzahl soll aus der Liste kommen."
+      }
+     ],
+     "id": "l15a4"
+    },
+    {
+     "title": "Namen sortieren",
+     "task": "Das Programm liest vier Namen ein und gibt sie alphabetisch sortiert aus, jeden in einer eigenen Zeile. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nTom, Ana, Mia, Ben  →  Ana / Ben / Mia / Tom\nLea, Emil, Dora, Cem  →  Cem / Dora / Emil / Lea\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> namen = new List<string>();\nfor (int i = 0; i < 4; i++)\n{\n    namen.Add(Console.ReadLine());\n}\nnamen.Sort();\nforeach (string name in namen)\n{\n    Console.WriteLine(name);\n}\n",
+     "hint": "Du musst nicht selbst sortieren. Die Liste kann das.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Tom",
+        "Ana",
+        "Mia",
+        "Ben"
+       ],
+       "expected": "Ana\nBen\nMia\nTom"
+      },
+      {
+       "input": [
+        "Lea",
+        "Emil",
+        "Dora",
+        "Cem"
+       ],
+       "expected": "Cem\nDora\nEmil\nLea"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*Sort\\s*\\(",
+       "message": "Lass die Liste selbst sortieren."
+      }
+     ],
+     "id": "l15a5"
+    },
+    {
+     "title": "Erste und letzte Zahl",
+     "task": "Das Programm liest so lange ganze Zahlen ein, bis `0` kommt (zählt nicht mit), und sammelt sie in einer Liste. Danach gibt es die erste und die letzte Zahl sowie die Anzahl aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n4, 7, 9, 0  →  Erste Zahl: 4 / Letzte Zahl: 9 / Anzahl: 3\n12, 5, 0  →  Erste Zahl: 12 / Letzte Zahl: 5 / Anzahl: 2\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<int> zahlen = new List<int>();\nint zahl = int.Parse(Console.ReadLine());\nwhile (zahl != 0)\n{\n    zahlen.Add(zahl);\n    zahl = int.Parse(Console.ReadLine());\n}\nConsole.WriteLine($\"Erste Zahl: {zahlen[0]}\");\nConsole.WriteLine($\"Letzte Zahl: {zahlen[zahlen.Count - 1]}\");\nConsole.WriteLine($\"Anzahl: {zahlen.Count}\");\n",
+     "hint": "Der Platz der letzten Zahl hängt von der Anzahl ab.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4",
+        "7",
+        "9",
+        "0"
+       ],
+       "expected": "Erste Zahl: 4\nLetzte Zahl: 9\nAnzahl: 3"
+      },
+      {
+       "input": [
+        "12",
+        "5",
+        "0"
+       ],
+       "expected": "Erste Zahl: 12\nLetzte Zahl: 5\nAnzahl: 2"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "List\\s*<\\s*int\\s*>",
+       "message": "Sammle die Zahlen in einer Liste."
+      },
+      {
+       "pattern": "\\.\\s*Count",
+       "message": "Lass die Liste die Anzahl liefern."
+      }
+     ],
+     "id": "l15a6"
+    },
+    {
+     "title": "Ohne Doppelte",
+     "task": "Das Programm liest fünf Wörter ein, merkt sich aber jedes Wort nur einmal. Danach gibt es aus, wie viele verschiedene Wörter es gab, und listet sie in der Reihenfolge des ersten Auftretens auf. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nHund, Katze, Hund, Maus, Katze  →  Verschiedene Wörter: 3 / Hund / Katze / Maus\nA, B, C, D, E  →  Verschiedene Wörter: 5 / A / B / C / D / E\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> woerter = new List<string>();\nfor (int i = 0; i < 5; i++)\n{\n    string wort = Console.ReadLine();\n    if (!woerter.Contains(wort))\n    {\n        woerter.Add(wort);\n    }\n}\nConsole.WriteLine($\"Verschiedene Wörter: {woerter.Count}\");\nforeach (string wort in woerter)\n{\n    Console.WriteLine(wort);\n}\n",
+     "hint": "Bevor du ein Wort aufnimmst, schau nach, ob es schon da ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Hund",
+        "Katze",
+        "Hund",
+        "Maus",
+        "Katze"
+       ],
+       "expected": "Verschiedene Wörter: 3\nHund\nKatze\nMaus"
+      },
+      {
+       "input": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+       ],
+       "expected": "Verschiedene Wörter: 5\nA\nB\nC\nD\nE"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*Contains\\s*\\(",
+       "message": "Prüfe vor dem Aufnehmen, ob das Wort schon in der Liste steht."
+      }
+     ],
+     "id": "l15a7"
+    },
+    {
+     "title": "Aufgabe erledigt",
+     "task": "Im Startcode ist eine To-do-Liste mit `Einkaufen`, `Hausaufgaben` und `Zimmer aufräumen` vorgegeben (nummeriert ab 1). Das Programm liest die Nummer einer erledigten Aufgabe ein, meldet sie und streicht sie von der Liste. Danach gibt es die übrigen Aufgaben nummeriert ab 1 aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n2  →  Erledigt: Hausaufgaben / 1. Einkaufen / 2. Zimmer aufräumen\n1  →  Erledigt: Einkaufen / 1. Hausaufgaben / 2. Zimmer aufräumen\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<string> aufgaben = new List<string> { \"Einkaufen\", \"Hausaufgaben\", \"Zimmer aufräumen\" };\nint nummer = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Erledigt: {aufgaben[nummer - 1]}\");\naufgaben.RemoveAt(nummer - 1);\nfor (int i = 0; i < aufgaben.Count; i++)\n{\n    Console.WriteLine($\"{i + 1}. {aufgaben[i]}\");\n}\n",
+     "hint": "Die Nummer für den Benutzer beginnt bei 1, die Plätze der Liste bei 0. Streich die Aufgabe über ihren Platz.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "Erledigt: Hausaufgaben\n1. Einkaufen\n2. Zimmer aufräumen"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Erledigt: Einkaufen\n1. Hausaufgaben\n2. Zimmer aufräumen"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*RemoveAt\\s*\\(",
+       "message": "Entferne die Aufgabe über ihre Position in der Liste."
+      }
+     ],
+     "id": "l15a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Wie fügst du einer Liste ein Element hinzu?",
+     "options": [
+      "liste.Push(x)",
+      "liste.Add(x)",
+      "liste[liste.Count] = x",
+      "liste + x"
+     ],
+     "correct": 1,
+     "explanation": "Add hängt ein neues Element hinten an die Liste an."
+    },
+    {
+     "question": "Wie bekommst du die Anzahl der Elemente einer List?",
+     "options": [
+      ".Length",
+      ".Count",
+      ".Size",
+      ".Anzahl"
+     ],
+     "correct": 1,
+     "explanation": "Listen haben .Count, Arrays dagegen .Length."
+    },
+    {
+     "question": "Was ist der Hauptvorteil einer Liste gegenüber einem Array?",
+     "options": [
+      "Sie ist schneller",
+      "Sie kann wachsen und schrumpfen",
+      "Sie beginnt bei Index 1",
+      "Sie kann nur Text speichern"
+     ],
+     "correct": 1,
+     "explanation": "Ein Array hat eine feste Größe, eine Liste wächst mit Add und schrumpft mit Remove."
+    }
+   ]
+  },
+  {
+   "id": "l16",
+   "title": "Methoden",
+   "stage": 3,
+   "intro": "Mit Methoden gibst du einem Stück Code einen Namen. Dann kannst du es immer wieder aufrufen, statt es zu kopieren.",
+   "explanation": "## Eine Methode schreiben\n```\nstatic void SagHallo()\n{\n    Console.WriteLine(\"Hallo!\");\n}\n```\n- `static void` – „gibt nichts zurück“ (`void` = leer). `static` erklären wir bei den Klassen.\n- `SagHallo` – der Name. Methodennamen schreibt man groß (PascalCase).\n- `()` – hier stehen später die **Parameter**.\n\n## Aufrufen\n`SagHallo();` – der Code in der Methode wird ausgeführt.\n\n## Parameter\nMit Parametern gibst du der Methode Werte mit:\n```\nstatic void Begruesse(string name, int alter)\n{\n    Console.WriteLine($\"Hallo {name}, du bist {alter}.\");\n}\n\nBegruesse(\"Ana\", 30);   // \"Ana\" und 30 sind die Argumente\n```\n\n## Wo steht die Methode?\nBei Top-Level-Code schreibst du Methoden **unter** deinen Hauptcode. Im klassischen Aufbau stehen sie in `class Program` neben `Main`.",
+   "example": "Trennlinie();\nBegruesse(\"Ana\");\nBegruesse(\"Ben\");\nTrennlinie();\nZeichne('#', 10);\n\nstatic void Trennlinie()\n{\n    Console.WriteLine(\"--------------\");\n}\n\nstatic void Begruesse(string name)\n{\n    Console.WriteLine($\"Hallo {name}, schön dass du da bist!\");\n}\n\nstatic void Zeichne(char zeichen, int anzahl)\n{\n    for (int i = 0; i < anzahl; i++)\n        Console.Write(zeichen);\n    Console.WriteLine();\n}\n",
+   "exampleInput": [],
+   "note": "Eine Methode macht nichts, solange du sie nicht aufrufst! Vergiss nicht die Klammern beim Aufruf: SagHallo();",
+   "exercises": [
+    {
+     "title": "Erste Methode",
+     "task": "Schreib eine eigene Methode `Willkommen`, die `Willkommen im Kurs!` ausgibt (sie braucht keine Werte und liefert keine zurück). Rufe sie im Hauptprogramm zweimal auf:\n\n```\nWillkommen im Kurs!\nWillkommen im Kurs!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Willkommen();\nWillkommen();\n\nstatic void Willkommen()\n{\n    Console.WriteLine(\"Willkommen im Kurs!\");\n}\n",
+     "hint": "Der Text steht nur einmal im Code, in der Methode. Ruf sie danach zweimal auf.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Willkommen im Kurs!\nWillkommen im Kurs!"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "void\\s+Willkommen\\s*\\(\\s*\\)",
+       "message": "Schreib eine Methode namens `Willkommen`, die keine Werte annimmt."
+      }
+     ],
+     "id": "l16a1"
+    },
+    {
+     "title": "Methode mit Parameter",
+     "task": "Im Startcode wird eine Methode `Quadrat` schon dreimal aufgerufen. Schreib sie: Sie bekommt eine ganze Zahl und gibt die Zeile aus.\n\n```\n3 zum Quadrat ist 9\n5 zum Quadrat ist 25\n12 zum Quadrat ist 144\n```",
+     "starter": "Quadrat(3);\nQuadrat(5);\nQuadrat(12);\n\n",
+     "solution": "Quadrat(3);\nQuadrat(5);\nQuadrat(12);\n\nstatic void Quadrat(int zahl)\n{\n    Console.WriteLine($\"{zahl} zum Quadrat ist {zahl * zahl}\");\n}\n",
+     "hint": "Die Methode bekommt die Zahl und berechnet das Ergebnis selbst.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "3 zum Quadrat ist 9\n5 zum Quadrat ist 25\n12 zum Quadrat ist 144"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Quadrat\\s*\\(\\s*int",
+       "message": "Schreib eine Methode namens `Quadrat`, die eine ganze Zahl annimmt."
+      }
+     ],
+     "id": "l16a2"
+    },
+    {
+     "title": "Rahmen zeichnen",
+     "task": "Im Startcode wird die Methode `Rahmen` mit je einem Text aufgerufen. Schreib sie: Sie zeichnet den Text mit einem Rahmen aus Sternen. Der Rahmen passt sich der Länge des Textes an:\n\n```\n*********\n* Hallo *\n*********\n******\n* C# *\n******\n```",
+     "starter": "Rahmen(\"Hallo\");\nRahmen(\"C#\");\n\n",
+     "solution": "Rahmen(\"Hallo\");\nRahmen(\"C#\");\n\nstatic void Rahmen(string text)\n{\n    string linie = new string('*', text.Length + 4);\n    Console.WriteLine(linie);\n    Console.WriteLine(\"* \" + text + \" *\");\n    Console.WriteLine(linie);\n}\n",
+     "hint": "Die Rahmenlinie ist so lang wie der Text plus 4 Zeichen. Du kannst Text auch mehrfach hintereinander setzen lassen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "*********\n* Hallo *\n*********\n******\n* C# *\n******"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Rahmen\\s*\\(\\s*string",
+       "message": "Schreib eine Methode namens `Rahmen`, die einen Text annimmt."
+      }
+     ],
+     "id": "l16a3"
+    },
+    {
+     "title": "Trennlinie",
+     "task": "Schreib eine Methode `Linie` ohne Werte, die eine Trennlinie aus 10 Strichen ausgibt. Rufe sie zweimal auf, mit der Zeile `Inhalt` dazwischen:\n\n```\n----------\nInhalt\n----------\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Linie();\nConsole.WriteLine(\"Inhalt\");\nLinie();\n\nstatic void Linie()\n{\n    Console.WriteLine(\"----------\");\n}\n",
+     "hint": "Dieselbe Methode darf beliebig oft aufgerufen werden.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "----------\nInhalt\n----------"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Linie\\s*\\(\\s*\\)",
+       "message": "Schreib eine Methode namens `Linie`, die keine Werte annimmt."
+      },
+      {
+       "pattern": "(Linie\\s*\\(\\s*\\)\\s*;[\\s\\S]*){2}",
+       "message": "Ruf `Linie` zweimal auf."
+      }
+     ],
+     "id": "l16a4"
+    },
+    {
+     "title": "Begrüßen mit Namen",
+     "task": "Schreib eine Methode `Begruesse`, die einen Namen (Text, Parameter `name`) bekommt und diesen begrüßt. Rufe sie für `Ana` und `Ben` auf:\n\n```\nHallo, Ana!\nHallo, Ben!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Begruesse(\"Ana\");\nBegruesse(\"Ben\");\n\nstatic void Begruesse(string name)\n{\n    Console.WriteLine($\"Hallo, {name}!\");\n}\n",
+     "hint": "Der Name wird beim Aufruf übergeben und in der Methode benutzt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Hallo, Ana!\nHallo, Ben!"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Begruesse\\s*\\(\\s*string\\s+name\\s*\\)",
+       "message": "Schreib eine Methode `Begruesse`, die einen Text als Parameter `name` annimmt."
+      },
+      {
+       "pattern": "Begruesse\\s*\\(\\s*\\\"Ana\\\"\\s*\\)",
+       "message": "Ruf die Methode für Ana auf."
+      },
+      {
+       "pattern": "Begruesse\\s*\\(\\s*\\\"Ben\\\"\\s*\\)",
+       "message": "Ruf die Methode für Ben auf."
+      }
+     ],
+     "id": "l16a5"
+    },
+    {
+     "title": "Rechteck-Methode",
+     "task": "Schreib eine Methode `Rechteck`, die Breite und Höhe (zwei ganze Zahlen) bekommt und einen Satz mit der Fläche ausgibt. Rufe sie mit 3 und 4 sowie mit 5 und 2 auf:\n\n```\nEin 3 x 4 Rechteck hat die Fläche 12.\nEin 5 x 2 Rechteck hat die Fläche 10.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Rechteck(3, 4);\nRechteck(5, 2);\n\nstatic void Rechteck(int breite, int hoehe)\n{\n    Console.WriteLine($\"Ein {breite} x {hoehe} Rechteck hat die Fläche {breite * hoehe}.\");\n}\n",
+     "hint": "Zwei Parameter, durch Komma getrennt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Ein 3 x 4 Rechteck hat die Fläche 12.\nEin 5 x 2 Rechteck hat die Fläche 10."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Rechteck\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `Rechteck`, die zwei ganze Zahlen annimmt."
+      },
+      {
+       "pattern": "Rechteck\\s*\\(\\s*3\\s*,\\s*4\\s*\\)",
+       "message": "Ruf die Methode mit 3 und 4 auf."
+      },
+      {
+       "pattern": "Rechteck\\s*\\(\\s*5\\s*,\\s*2\\s*\\)",
+       "message": "Ruf die Methode mit 5 und 2 auf."
+      }
+     ],
+     "id": "l16a6"
+    },
+    {
+     "title": "Wiederholer",
+     "task": "Schreib eine Methode `Wiederhole`, die einen Text und eine Anzahl (ganze Zahl) bekommt und den Text so oft in einer Zeile ausgibt, durch Leerzeichen getrennt. Rufe sie mit `Hey` und 3 sowie `Ho` und 2 auf:\n\n```\nHey Hey Hey\nHo Ho\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Wiederhole(\"Hey\", 3);\nWiederhole(\"Ho\", 2);\n\nstatic void Wiederhole(string text, int anzahl)\n{\n    for (int i = 0; i < anzahl; i++)\n    {\n        Console.Write(text + \" \");\n    }\n    Console.WriteLine();\n}\n",
+     "hint": "In der Methode brauchst du eine Schleife, die so oft läuft, wie die Anzahl sagt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Hey Hey Hey\nHo Ho"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Wiederhole\\s*\\(\\s*string\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `Wiederhole` mit einem Text und einer ganzen Zahl als Parameter."
+      },
+      {
+       "pattern": "Wiederhole\\s*\\(\\s*\\\"Hey\\\"\\s*,\\s*3\\s*\\)",
+       "message": "Ruf die Methode mit Hey und 3 auf."
+      },
+      {
+       "pattern": "Wiederhole\\s*\\(\\s*\\\"Ho\\\"\\s*,\\s*2\\s*\\)",
+       "message": "Ruf die Methode mit Ho und 2 auf."
+      }
+     ],
+     "id": "l16a7"
+    },
+    {
+     "title": "Methode ruft Methode",
+     "task": "Schreib zwei Methoden: `Linie` (ohne Werte) gibt eine Trennlinie aus 10 Strichen aus. `Kopfzeile` bekommt einen Titel und ruft `Linie` auf, gibt den Titel aus und ruft `Linie` noch einmal auf. Rufe `Kopfzeile` für `Einkauf` und `Termine` auf:\n\n```\n----------\nEinkauf\n----------\n----------\nTermine\n----------\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Kopfzeile(\"Einkauf\");\nKopfzeile(\"Termine\");\n\nstatic void Kopfzeile(string titel)\n{\n    Linie();\n    Console.WriteLine(titel);\n    Linie();\n}\n\nstatic void Linie()\n{\n    Console.WriteLine(\"----------\");\n}\n",
+     "hint": "Eine Methode darf eine andere aufrufen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "----------\nEinkauf\n----------\n----------\nTermine\n----------"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+void\\s+Linie\\s*\\(\\s*\\)",
+       "message": "Schreib eine Methode namens `Linie`."
+      },
+      {
+       "pattern": "static\\s+void\\s+Kopfzeile\\s*\\(\\s*string\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `Kopfzeile`, die einen Text annimmt."
+      },
+      {
+       "pattern": "Kopfzeile\\s*\\(\\s*\\\"Einkauf\\\"\\s*\\)",
+       "message": "Ruf `Kopfzeile` für Einkauf auf."
+      },
+      {
+       "pattern": "Kopfzeile\\s*\\(\\s*\\\"Termine\\\"\\s*\\)",
+       "message": "Ruf `Kopfzeile` für Termine auf."
+      }
+     ],
+     "id": "l16a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was bedeutet void bei einer Methode?",
+     "options": [
+      "Sie ist leer",
+      "Sie gibt nichts zurück",
+      "Sie ist privat",
+      "Sie ist fehlerhaft"
+     ],
+     "correct": 1,
+     "explanation": "void heißt „leer“ im Sinne von: Die Methode liefert keinen Wert zurück."
+    },
+    {
+     "question": "Wie rufst du die Methode Drucken ohne Parameter auf?",
+     "options": [
+      "Drucken;",
+      "call Drucken;",
+      "Drucken();",
+      "void Drucken();"
+     ],
+     "correct": 2,
+     "explanation": "Beim Aufruf schreibst du den Namen mit runden Klammern und einem Semikolon – auch wenn es keine Parameter gibt."
+    },
+    {
+     "question": "Bei Begruesse(\"Ana\") – was ist \"Ana\"?",
+     "options": [
+      "Ein Parameter in der Definition",
+      "Ein Argument",
+      "Der Rückgabewert",
+      "Ein Kommentar"
+     ],
+     "correct": 1,
+     "explanation": "In der Definition heißt es Parameter, beim Aufruf Argument."
+    }
+   ]
+  },
+  {
+   "id": "l17",
+   "title": "Methoden mit Rückgabewert",
+   "stage": 3,
+   "intro": "Viele Methoden rechnen etwas aus und geben das Ergebnis mit return zurück.",
+   "explanation": "## return\n```\nstatic int Addiere(int a, int b)\n{\n    return a + b;\n}\n\nint summe = Addiere(3, 4);   // summe ist 7\n```\n- Statt `void` steht der **Rückgabetyp** vor dem Namen (`int`, `double`, `string`, `bool` …).\n- `return` gibt den Wert zurück und **beendet** die Methode sofort.\n\n## Ergebnis benutzen\nDen Rückgabewert kannst du speichern, ausgeben oder direkt weiterverwenden:\n```\nConsole.WriteLine(Addiere(10, 5));\nif (IstGerade(8)) { ... }\n```\n\n## Jeder Weg braucht ein return\nBei `if`/`else` muss **jeder** Fall etwas zurückgeben – sonst meldet der Compiler CS0161.\n\n## Kurzschreibweise\nBei einer Zeile geht auch: `static int Doppelt(int x) => x * 2;`",
+   "example": "Console.WriteLine(Addiere(3, 4));\nConsole.WriteLine(Flaeche(2.5, 4));\nConsole.WriteLine(IstGerade(10));\nConsole.WriteLine(Note(87));\n\nstatic int Addiere(int a, int b)\n{\n    return a + b;\n}\n\nstatic double Flaeche(double breite, double hoehe) => breite * hoehe;\n\nstatic bool IstGerade(int zahl)\n{\n    return zahl % 2 == 0;\n}\n\nstatic string Note(int punkte)\n{\n    if (punkte >= 90) return \"sehr gut\";\n    if (punkte >= 75) return \"gut\";\n    return \"weiter üben\";\n}\n",
+   "exampleInput": [],
+   "note": "Eine Methode sollte genau eine Sache gut machen. Lieber zwei kleine als eine riesige Methode.",
+   "exercises": [
+    {
+     "title": "Maximum",
+     "task": "Im Startcode wird eine Methode `Max` mit je zwei ganzen Zahlen aufgerufen und das Ergebnis ausgegeben. Schreib die Methode: Sie liefert die größere der beiden Zahlen zurück (sie gibt selbst nichts aus):\n\n```\n9\n12\n5\n```",
+     "starter": "Console.WriteLine(Max(9, 4));\nConsole.WriteLine(Max(3, 12));\nConsole.WriteLine(Max(5, 5));\n\n",
+     "solution": "Console.WriteLine(Max(9, 4));\nConsole.WriteLine(Max(3, 12));\nConsole.WriteLine(Max(5, 5));\n\nstatic int Max(int a, int b)\n{\n    if (a > b)\n        return a;\n    else\n        return b;\n}\n",
+     "hint": "Die Methode braucht einen Rückgabetyp, und sie gibt ihr Ergebnis an die aufrufende Stelle zurück.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "9\n12\n5"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\breturn\\b",
+       "message": "Die Methode soll die größere Zahl zurückliefern, nicht selbst ausgeben."
+      }
+     ],
+     "id": "l17a1"
+    },
+    {
+     "title": "Brutto-Preis",
+     "task": "Schreib eine Methode `Brutto`, die einen Nettopreis (Kommazahl) bekommt und den Bruttopreis mit 19 % Steuer zurückliefert. Gib damit beide Zeilen aus (zwei Nachkommastellen):\n\n```\n100 Euro netto = 119,00 Euro brutto\n50 Euro netto = 59,50 Euro brutto\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.WriteLine($\"100 Euro netto = {Brutto(100):F2} Euro brutto\");\nConsole.WriteLine($\"50 Euro netto = {Brutto(50):F2} Euro brutto\");\n\nstatic double Brutto(double netto)\n{\n    return netto * 1.19;\n}\n",
+     "hint": "Der Faktor für 19 % Aufschlag ist 1,19.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "100 Euro netto = 119,00 Euro brutto\n50 Euro netto = 59,50 Euro brutto"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "double\\s+Brutto\\s*\\(",
+       "message": "Schreib eine Methode `Brutto`, die eine Kommazahl annimmt und eine Kommazahl zurückliefert."
+      }
+     ],
+     "id": "l17a2"
+    },
+    {
+     "title": "Primzahl-Test",
+     "task": "Schreib eine Methode `IstPrimzahl`, die eine ganze Zahl bekommt und `true` oder `false` zurückliefert. Eine Primzahl ist größer als 1 und nur durch 1 und sich selbst teilbar. Das Hauptprogramm liest eine Zahl ein und meldet das Ergebnis. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n17  →  17 ist eine Primzahl\n12  →  12 ist keine Primzahl\n2  →  2 ist eine Primzahl\n1  →  1 ist keine Primzahl\n97  →  97 ist eine Primzahl\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = int.Parse(Console.ReadLine());\n\nif (IstPrimzahl(zahl))\n    Console.WriteLine($\"{zahl} ist eine Primzahl\");\nelse\n    Console.WriteLine($\"{zahl} ist keine Primzahl\");\n\nstatic bool IstPrimzahl(int n)\n{\n    if (n < 2) return false;\n    for (int i = 2; i < n; i++)\n    {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n",
+     "hint": "Probiere, ob eine kleinere Zahl ohne Rest in n passt. Sobald das einmal klappt, ist es keine Primzahl.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "17"
+       ],
+       "expected": "17 ist eine Primzahl"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "12 ist keine Primzahl"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "2 ist eine Primzahl"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "1 ist keine Primzahl"
+      },
+      {
+       "input": [
+        "97"
+       ],
+       "expected": "97 ist eine Primzahl"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "bool\\s+IstPrimzahl\\s*\\(",
+       "message": "Schreib eine Methode `IstPrimzahl`, die eine ganze Zahl annimmt und einen Wahrheitswert zurückliefert."
+      }
+     ],
+     "id": "l17a3"
+    },
+    {
+     "title": "Fakultät",
+     "task": "Schreib eine Methode `Fakultaet`, die eine ganze Zahl n bekommt und das Produkt aller Zahlen von 1 bis n zurückliefert. Gib die Fakultäten von 1 bis 10 aus:\n\n```\n1! = 1\n2! = 2\n3! = 6\n…\n10! = 3628800\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "for (int i = 1; i <= 10; i++)\n{\n    Console.WriteLine($\"{i}! = {Fakultaet(i)}\");\n}\n\nstatic long Fakultaet(int n)\n{\n    long ergebnis = 1;\n    for (int i = 2; i <= n; i++)\n        ergebnis *= i;\n    return ergebnis;\n}\n",
+     "hint": "Multipliziere in einer Schleife immer weiter. Ein ganzzahliger Typ mit großem Wertebereich schadet nicht.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120\n6! = 720\n7! = 5040\n8! = 40320\n9! = 362880\n10! = 3628800"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Fakultaet\\s*\\(",
+       "message": "Schreib eine Methode `Fakultaet`."
+      }
+     ],
+     "id": "l17a4"
+    },
+    {
+     "title": "Quadrat-Methode",
+     "task": "Schreib eine Methode `Quadrat`, die eine ganze Zahl bekommt und deren Quadrat zurückliefert. Berechne damit die Summe der Quadrate von 3 und 4 und gib sie aus:\n\n```\n3² + 4² = 25\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.WriteLine($\"3² + 4² = {Quadrat(3) + Quadrat(4)}\");\n\nstatic int Quadrat(int x)\n{\n    return x * x;\n}\n",
+     "hint": "Die Methode liefert ein Ergebnis. Du kannst zwei Aufrufe direkt zusammenrechnen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "3² + 4² = 25"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+int\\s+Quadrat\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `Quadrat`, die eine ganze Zahl annimmt und eine zurückliefert."
+      },
+      {
+       "pattern": "\\breturn\\b",
+       "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
+      },
+      {
+       "pattern": "Quadrat\\s*\\(\\s*3\\s*\\)\\s*\\+\\s*Quadrat\\s*\\(\\s*4\\s*\\)",
+       "message": "Berechne die Summe aus zwei Aufrufen von `Quadrat`."
+      }
+     ],
+     "id": "l17a5"
+    },
+    {
+     "title": "Darf Auto fahren?",
+     "task": "Schreib eine Methode `DarfFahren`, die ein Alter (ganze Zahl) bekommt und zurückliefert, ob die Person Auto fahren darf (ab 18). Das Hauptprogramm liest das Alter ein und gibt das Ergebnis aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n17  →  Darf Auto fahren: False\n18  →  Darf Auto fahren: True\n40  →  Darf Auto fahren: True\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int alter = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Darf Auto fahren: {DarfFahren(alter)}\");\n\nstatic bool DarfFahren(int alter)\n{\n    return alter >= 18;\n}\n",
+     "hint": "Ein Vergleich ergibt selbst schon einen Wahrheitswert.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "17"
+       ],
+       "expected": "Darf Auto fahren: False"
+      },
+      {
+       "input": [
+        "18"
+       ],
+       "expected": "Darf Auto fahren: True"
+      },
+      {
+       "input": [
+        "40"
+       ],
+       "expected": "Darf Auto fahren: True"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+bool\\s+DarfFahren\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `DarfFahren`, die eine ganze Zahl annimmt und einen Wahrheitswert zurückliefert."
+      },
+      {
+       "pattern": "\\breturn\\b",
+       "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
+      }
+     ],
+     "id": "l17a6"
+    },
+    {
+     "title": "Celsius in Fahrenheit",
+     "task": "Schreib eine Methode `ZuFahrenheit`, die eine Temperatur in Celsius (Kommazahl) bekommt und die Fahrenheit-Temperatur zurückliefert (Celsius mal 1,8 plus 32). Gib damit drei Zeilen aus, mit einer Nachkommastelle:\n\n```\n0 °C = 32,0 °F\n37 °C = 98,6 °F\n100 °C = 212,0 °F\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.WriteLine($\"0 °C = {ZuFahrenheit(0):F1} °F\");\nConsole.WriteLine($\"37 °C = {ZuFahrenheit(37):F1} °F\");\nConsole.WriteLine($\"100 °C = {ZuFahrenheit(100):F1} °F\");\n\nstatic double ZuFahrenheit(double celsius)\n{\n    return celsius * 1.8 + 32;\n}\n",
+     "hint": "Die Methode wird für alle drei Temperaturen aufgerufen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "0 °C = 32,0 °F\n37 °C = 98,6 °F\n100 °C = 212,0 °F"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+double\\s+ZuFahrenheit\\s*\\(\\s*double\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `ZuFahrenheit`, die eine Kommazahl annimmt und eine zurückliefert."
+      },
+      {
+       "pattern": "\\breturn\\b",
+       "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
+      },
+      {
+       "pattern": "(ZuFahrenheit\\s*\\([\\s\\S]*){3}",
+       "message": "Ruf die Methode für alle drei Temperaturen auf."
+      }
+     ],
+     "id": "l17a7"
+    },
+    {
+     "title": "Bewertung als Text",
+     "task": "Schreib eine Methode `Bewertung`, die Punkte (ganze Zahl) bekommt und einen Text zurückliefert: ab 90 `sehr gut`, ab 50 `bestanden`, sonst `nicht bestanden`. Das Hauptprogramm liest die Punkte ein und gibt das Ergebnis aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n95  →  Bewertung: sehr gut\n50  →  Bewertung: bestanden\n20  →  Bewertung: nicht bestanden\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int punkte = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Bewertung: {Bewertung(punkte)}\");\n\nstatic string Bewertung(int punkte)\n{\n    if (punkte >= 90)\n    {\n        return \"sehr gut\";\n    }\n    if (punkte >= 50)\n    {\n        return \"bestanden\";\n    }\n    return \"nicht bestanden\";\n}\n",
+     "hint": "Die Methode liefert einen Text. Das Hauptprogramm baut ihn in den Satz ein.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "95"
+       ],
+       "expected": "Bewertung: sehr gut"
+      },
+      {
+       "input": [
+        "50"
+       ],
+       "expected": "Bewertung: bestanden"
+      },
+      {
+       "input": [
+        "20"
+       ],
+       "expected": "Bewertung: nicht bestanden"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "static\\s+string\\s+Bewertung\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "message": "Schreib eine Methode `Bewertung`, die eine ganze Zahl annimmt und einen Text zurückliefert."
+      },
+      {
+       "pattern": "\\breturn\\b",
+       "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
+      }
+     ],
+     "id": "l17a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was macht return?",
+     "options": [
+      "Gibt einen Wert zurück und beendet die Methode",
+      "Startet die Methode neu",
+      "Gibt Text aus",
+      "Springt zur nächsten Zeile"
+     ],
+     "correct": 0,
+     "explanation": "return liefert den Wert an die Stelle zurück, an der die Methode aufgerufen wurde, und beendet sie sofort."
+    },
+    {
+     "question": "Welcher Rückgabetyp passt zu einer Methode, die true oder false liefert?",
+     "options": [
+      "void",
+      "int",
+      "bool",
+      "string"
+     ],
+     "correct": 2,
+     "explanation": "true und false sind Wahrheitswerte, und deren Typ heißt bool."
+    },
+    {
+     "question": "Was gibt Console.WriteLine(Doppelt(Doppelt(3))); aus, wenn Doppelt(x) => x * 2 ist?",
+     "options": [
+      "6",
+      "9",
+      "12",
+      "3"
+     ],
+     "correct": 2,
+     "explanation": "Doppelt(3) = 6, Doppelt(6) = 12."
+    }
+   ]
+  },
+  {
+   "id": "l18",
+   "title": "String-Methoden",
+   "stage": 3,
+   "intro": "Strings bringen viele praktische Werkzeuge mit: Länge, Groß-/Kleinschreibung, Suchen, Ersetzen, Zerlegen …",
+   "explanation": "## Die wichtigsten\n- `text.Length` – Anzahl der Zeichen (ohne Klammern – es ist eine **Eigenschaft**)\n- `text.ToUpper()` / `text.ToLower()` – alles groß / klein\n- `text.Trim()` – Leerzeichen am Anfang und Ende entfernen\n- `text.Contains(\"ab\")` – kommt „ab“ vor? (`true`/`false`)\n- `text.StartsWith(\"Ha\")` / `text.EndsWith(\"!\")`\n- `text.IndexOf(\"l\")` – an welcher Stelle steht „l“ zum ersten Mal? (`-1` = gar nicht)\n- `text.Replace(\"alt\", \"neu\")` – ersetzen\n- `text.Substring(start, länge)` – ein Stück herausschneiden\n- `text.Split(' ')` – zerlegen, Ergebnis ist ein **Array**\n- `text[0]` – das erste Zeichen (ein `char`)\n\n## Wichtig: Strings ändern sich nicht\n`text.ToUpper();` allein bewirkt nichts! Die Methode gibt einen **neuen** String zurück:\n```\ntext = text.ToUpper();\n```\n\n## Zusammenfügen\n`string.Join(\", \", liste)` verbindet alle Elemente mit `, ` dazwischen.",
+   "example": "string satz = \"  C# macht richtig Spaß  \";\nsatz = satz.Trim();\n\nConsole.WriteLine(satz);\nConsole.WriteLine(\"Länge: \" + satz.Length);\nConsole.WriteLine(satz.ToUpper());\nConsole.WriteLine(satz.Replace(\"Spaß\", \"Freude\"));\nConsole.WriteLine(\"Enthält 'macht': \" + satz.Contains(\"macht\"));\nConsole.WriteLine(\"Erstes Zeichen: \" + satz[0]);\nConsole.WriteLine(\"Die ersten 7: \" + satz.Substring(0, 7));\n\nstring[] woerter = satz.Split(' ');\nConsole.WriteLine(\"Wörter: \" + woerter.Length);\nConsole.WriteLine(string.Join(\" | \", woerter));\n",
+   "exampleInput": [],
+   "note": "Substring(start, länge): Der Start ist ein Index (beginnt bei 0). Schneidest du über das Ende hinaus, gibt es eine ArgumentOutOfRangeException.",
+   "exercises": [
+    {
+     "title": "Namen formatieren",
+     "task": "Das Programm liest einen Namen ein, der unordentlich geschrieben sein kann (Leerzeichen am Rand, falsche Groß- und Kleinschreibung), und gibt ihn ordentlich aus: erster Buchstabe groß, Rest klein, ohne Leerzeichen am Rand. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n  mAx    →  Max\nANNA  →  Anna\nlu  →  Lu\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string name = Console.ReadLine();\nname = name.Trim();\nstring schoen = name.Substring(0, 1).ToUpper() + name.Substring(1).ToLower();\nConsole.WriteLine(schoen);\n",
+     "hint": "Teile den Namen in den ersten Buchstaben und den Rest auf und bearbeite beide Teile getrennt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [
+        "  mAx  "
+       ],
+       "expected": "Max"
+      },
+      {
+       "input": [
+        "ANNA"
+       ],
+       "expected": "Anna"
+      },
+      {
+       "input": [
+        "lu"
+       ],
+       "expected": "Lu"
+      }
+     ],
+     "requirements": [],
+     "id": "l18a1"
+    },
+    {
+     "title": "Palindrom",
+     "task": "Das Programm liest ein Wort ein und sagt, ob es ein Palindrom ist, also vorwärts und rückwärts gleich gelesen wird. Groß- und Kleinschreibung spielt keine Rolle. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nAnna  →  Palindrom\nReliefpfeiler  →  Palindrom\nHallo  →  kein Palindrom\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string wort = Console.ReadLine().ToLower();\nstring rueckwaerts = \"\";\nfor (int i = wort.Length - 1; i >= 0; i--)\n{\n    rueckwaerts += wort[i];\n}\nif (wort == rueckwaerts)\n    Console.WriteLine(\"Palindrom\");\nelse\n    Console.WriteLine(\"kein Palindrom\");\n",
+     "hint": "Drehe das Wort um und vergleiche es mit dem Original. Vorher beides gleich schreiben.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Anna"
+       ],
+       "expected": "Palindrom"
+      },
+      {
+       "input": [
+        "Reliefpfeiler"
+       ],
+       "expected": "Palindrom"
+      },
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "kein Palindrom"
+      }
+     ],
+     "requirements": [],
+     "id": "l18a2"
+    },
+    {
+     "title": "Wörter zählen",
+     "task": "Das Programm liest einen Satz ein und gibt aus, wie viele Wörter er hat und welches das längste ist. Die Wörter sind durch Leerzeichen getrennt. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nIch lerne gerade programmieren  →  Wörter: 4 / Längstes Wort: programmieren\nApfel Banane Kiwi  →  Wörter: 3 / Längstes Wort: Banane\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string satz = Console.ReadLine();\nstring[] woerter = satz.Split(' ');\nstring laengstes = \"\";\nforeach (string w in woerter)\n{\n    if (w.Length > laengstes.Length)\n        laengstes = w;\n}\nConsole.WriteLine(\"Wörter: \" + woerter.Length);\nConsole.WriteLine(\"Längstes Wort: \" + laengstes);\n",
+     "hint": "Zerlege den Satz zuerst in seine Wörter. Dann geh sie durch.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Ich lerne gerade programmieren"
+       ],
+       "expected": "Wörter: 4\nLängstes Wort: programmieren"
+      },
+      {
+       "input": [
+        "Apfel Banane Kiwi"
+       ],
+       "expected": "Wörter: 3\nLängstes Wort: Banane"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\.\\s*Split\\s*\\(",
+       "message": "Zerlege den Satz mit einer String-Methode aus dieser Lektion in einzelne Wörter."
+      }
+     ],
+     "id": "l18a3"
+    },
+    {
+     "title": "Laut rufen",
+     "task": "Das Programm liest ein Wort ein und gibt es in Großbuchstaben aus, gefolgt von seiner Länge. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nHallo  →  HALLO hat 5 Buchstaben.\npizza  →  PIZZA hat 5 Buchstaben.\nc#  →  C# hat 2 Buchstaben.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string wort = Console.ReadLine();\nConsole.WriteLine($\"{wort.ToUpper()} hat {wort.Length} Buchstaben.\");\n",
+     "hint": "Ein Text kennt seine Länge und kann sich in Großbuchstaben verwandeln.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "HALLO hat 5 Buchstaben."
+      },
+      {
+       "input": [
+        "pizza"
+       ],
+       "expected": "PIZZA hat 5 Buchstaben."
+      },
+      {
+       "input": [
+        "c#"
+       ],
+       "expected": "C# hat 2 Buchstaben."
+      }
+     ],
+     "requirements": [],
+     "id": "l18a4"
+    },
+    {
+     "title": "Beginnt mit A?",
+     "task": "Das Programm liest einen Namen ein und sagt, ob er mit dem Buchstaben A beginnt. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nAna  →  Ana beginnt mit A.\nBen  →  Ben beginnt nicht mit A.\nAnton  →  Anton beginnt mit A.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string name = Console.ReadLine();\nif (name.StartsWith(\"A\"))\n{\n    Console.WriteLine($\"{name} beginnt mit A.\");\n}\nelse\n{\n    Console.WriteLine($\"{name} beginnt nicht mit A.\");\n}\n",
+     "hint": "Ein Text kann selbst sagen, womit er beginnt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Ana"
+       ],
+       "expected": "Ana beginnt mit A."
+      },
+      {
+       "input": [
+        "Ben"
+       ],
+       "expected": "Ben beginnt nicht mit A."
+      },
+      {
+       "input": [
+        "Anton"
+       ],
+       "expected": "Anton beginnt mit A."
+      }
+     ],
+     "requirements": [],
+     "id": "l18a5"
+    },
+    {
+     "title": "Gute Laune",
+     "task": "Das Programm liest einen Satz ein und ersetzt darin jedes Vorkommen des Wortes `schlecht` durch `gut`. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nDas Wetter ist schlecht.  →  Das Wetter ist gut.\nMir geht es schlecht, schlecht, gut!  →  Mir geht es gut, gut, gut!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string satz = Console.ReadLine();\nConsole.WriteLine(satz.Replace(\"schlecht\", \"gut\"));\n",
+     "hint": "Dafür gibt es eine fertige Methode, die Textstücke austauscht.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Das Wetter ist schlecht."
+       ],
+       "expected": "Das Wetter ist gut."
+      },
+      {
+       "input": [
+        "Mir geht es schlecht, schlecht, gut!"
+       ],
+       "expected": "Mir geht es gut, gut, gut!"
+      }
+     ],
+     "requirements": [],
+     "id": "l18a6"
+    },
+    {
+     "title": "Initialen",
+     "task": "Das Programm liest Vor- und Nachnamen (durch ein Leerzeichen getrennt) ein und gibt die Initialen mit Punkten aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nMax Mustermann  →  Initialen: M.M.\nLena Sommer  →  Initialen: L.S.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string name = Console.ReadLine();\nstring[] teile = name.Split(' ');\nConsole.WriteLine($\"Initialen: {teile[0][0]}.{teile[1][0]}.\");\n",
+     "hint": "Zerlege den Namen in zwei Teile. Vom ersten Zeichen jedes Teils willst du den Buchstaben.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Max Mustermann"
+       ],
+       "expected": "Initialen: M.M."
+      },
+      {
+       "input": [
+        "Lena Sommer"
+       ],
+       "expected": "Initialen: L.S."
+      }
+     ],
+     "requirements": [],
+     "id": "l18a7"
+    },
+    {
+     "title": "Rückwärts",
+     "task": "Das Programm liest ein Wort ein und gibt es rückwärts aus. Gehe dafür die Zeichen selbst durch. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nAugust  →  Rückwärts: tsuguA\notto  →  Rückwärts: otto\nKabel  →  Rückwärts: lebaK\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string wort = Console.ReadLine();\nstring rueckwaerts = \"\";\nfor (int i = wort.Length - 1; i >= 0; i--)\n{\n    rueckwaerts = rueckwaerts + wort[i];\n}\nConsole.WriteLine($\"Rückwärts: {rueckwaerts}\");\n",
+     "hint": "Fang hinten an und bau das neue Wort Zeichen für Zeichen zusammen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "August"
+       ],
+       "expected": "Rückwärts: tsuguA"
+      },
+      {
+       "input": [
+        "otto"
+       ],
+       "expected": "Rückwärts: otto"
+      },
+      {
+       "input": [
+        "Kabel"
+       ],
+       "expected": "Rückwärts: lebaK"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\s*\\(|\\bwhile\\s*\\(|\\bforeach\\s*\\(",
+       "message": "Geh die Zeichen des Worts in einer Schleife selbst durch."
+      }
+     ],
+     "id": "l18a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was gibt \"Hallo\".Length zurück?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "\"Hallo\""
+     ],
+     "correct": 1,
+     "explanation": "Length zählt die Zeichen: H-a-l-l-o sind 5."
+    },
+    {
+     "question": "text = \"abc\"; text.ToUpper(); Console.WriteLine(text); – was wird ausgegeben?",
+     "options": [
+      "ABC",
+      "abc",
+      "Abc",
+      "Fehler"
+     ],
+     "correct": 1,
+     "explanation": "Strings ändern sich nicht: Das Ergebnis von ToUpper() wurde nicht gespeichert."
+    },
+    {
+     "question": "Was liefert \"Hallo Welt\".Split(' ')?",
+     "options": [
+      "Einen string",
+      "Ein Array mit 2 Elementen",
+      "Die Zahl 2",
+      "true"
+     ],
+     "correct": 1,
+     "explanation": "Split zerlegt den Text am Leerzeichen und liefert ein string-Array: \"Hallo\" und \"Welt\"."
+    }
+   ]
+  },
+  {
+   "id": "l19",
+   "title": "Sichere Eingabe mit TryParse",
+   "stage": 3,
+   "intro": "int.Parse stürzt bei falschen Eingaben ab. Mit int.TryParse prüfst du vorher, ob die Eingabe eine Zahl ist.",
+   "explanation": "## Das Problem\n```\nint zahl = int.Parse(\"abc\");   // FormatException – Absturz!\n```\n\n## Die Lösung: TryParse\n```\nstring eingabe = Console.ReadLine();\nif (int.TryParse(eingabe, out int zahl))\n{\n    Console.WriteLine(\"Danke, \" + zahl);\n}\nelse\n{\n    Console.WriteLine(\"Das war keine Zahl!\");\n}\n```\n- `TryParse` versucht die Umwandlung und gibt **true** (geklappt) oder **false** (nicht geklappt) zurück.\n- Das Ergebnis landet in der Variable hinter `out`. Klappt es nicht, ist sie `0`.\n\n## Wiederholen bis es passt\n```\nint alter;\nConsole.Write(\"Alter: \");\nwhile (!int.TryParse(Console.ReadLine(), out alter))\n{\n    Console.Write(\"Bitte eine Zahl eingeben: \");\n}\n```\nDas gibt es auch für Kommazahlen: `double.TryParse(...)`.",
+   "example": "string[] eingaben = { \"42\", \"abc\", \"-7\", \"3,5\" };\n\nforeach (string e in eingaben)\n{\n    if (int.TryParse(e, out int zahl))\n        Console.WriteLine($\"'{e}' ist die Zahl {zahl}\");\n    else\n        Console.WriteLine($\"'{e}' ist keine ganze Zahl\");\n}\n\nif (double.TryParse(\"3,5\", out double d))\n    Console.WriteLine(\"Als double: \" + d);\n",
+   "exampleInput": [],
+   "note": "out bedeutet: Die Methode schreibt einen Wert in diese Variable hinein. Du kannst sie direkt im Aufruf deklarieren: out int zahl.",
+   "exercises": [
+    {
+     "title": "Zahl oder nicht?",
+     "task": "Das Programm liest eine Eingabe. Ist es eine ganze Zahl, gibt es ihr Doppeltes aus, sonst `Ungültige Eingabe`. Die Eingabe soll das Programm nie zum Absturz bringen, auch wenn jemand Unsinn eintippt. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n7  →  Das Doppelte ist 14\nsieben  →  Ungültige Eingabe\n(nur Enter)  →  Ungültige Eingabe\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string eingabe = Console.ReadLine();\nif (int.TryParse(eingabe, out int zahl))\n    Console.WriteLine(\"Das Doppelte ist \" + (zahl * 2));\nelse\n    Console.WriteLine(\"Ungültige Eingabe\");\n",
+     "hint": "Es gibt eine Methode, die versucht umzuwandeln und dir sagt, ob es geklappt hat.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Das Doppelte ist 14"
+      },
+      {
+       "input": [
+        "sieben"
+       ],
+       "expected": "Ungültige Eingabe"
+      },
+      {
+       "input": [
+        ""
+       ],
+       "expected": "Ungültige Eingabe"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "int\\s*\\.\\s*TryParse",
+       "message": "Wandle die Eingabe mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt."
+      }
+     ],
+     "id": "l19a1"
+    },
+    {
+     "title": "Nachfragen bis es passt",
+     "task": "Das Programm fragt nach dem Alter. Solange die Eingabe keine ganze Zahl ist, meldet es `Bitte eine Zahl eingeben!` und fragt erneut. Am Ende nennt es das Alter. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\ndreißig, 30  →  Bitte eine Zahl eingeben! / Du bist 30 Jahre alt.\n5  →  Du bist 5 Jahre alt.\nx, y, 8  →  Bitte eine Zahl eingeben! (zweimal) / Du bist 8 Jahre alt.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int alter;\nwhile (!int.TryParse(Console.ReadLine(), out alter))\n{\n    Console.WriteLine(\"Bitte eine Zahl eingeben!\");\n}\nConsole.WriteLine($\"Du bist {alter} Jahre alt.\");\n",
+     "hint": "Die Schleife läuft, solange die Umwandlung nicht klappt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "dreißig",
+        "30"
+       ],
+       "expected": "Bitte eine Zahl eingeben!\nDu bist 30 Jahre alt."
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Du bist 5 Jahre alt."
+      },
+      {
+       "input": [
+        "x",
+        "y",
+        "8"
+       ],
+       "expected": "Bitte eine Zahl eingeben!\nBitte eine Zahl eingeben!\nDu bist 8 Jahre alt."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "TryParse",
+       "message": "Wandle die Eingabe mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt."
+      }
+     ],
+     "id": "l19a2"
+    },
+    {
+     "title": "Gültige Zahlen summieren",
+     "task": "Das Programm liest genau fünf Eingaben. Die gültigen ganzen Zahlen werden addiert, die ungültigen nur gezählt. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n4, x, 10, zwei, 6  →  Summe: 20 / Ungültig: 2\n1, 2, 3, 4, 5  →  Summe: 15 / Ungültig: 0\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int summe = 0;\nint ungueltig = 0;\nfor (int i = 0; i < 5; i++)\n{\n    if (int.TryParse(Console.ReadLine(), out int z))\n        summe += z;\n    else\n        ungueltig++;\n}\nConsole.WriteLine(\"Summe: \" + summe);\nConsole.WriteLine(\"Ungültig: \" + ungueltig);\n",
+     "hint": "Bei jeder Eingabe entscheidest du: klappt die Umwandlung oder nicht?",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4",
+        "x",
+        "10",
+        "zwei",
+        "6"
+       ],
+       "expected": "Summe: 20\nUngültig: 2"
+      },
+      {
+       "input": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "expected": "Summe: 15\nUngültig: 0"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "TryParse",
+       "message": "Wandle die Eingaben mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt."
+      }
+     ],
+     "id": "l19a3"
+    },
+    {
+     "title": "Sicheres Alter",
+     "task": "Das Programm liest ein Alter ein und sagt, wie alt die Person in 10 Jahren ist. Ist die Eingabe keine ganze Zahl, sagt es `Das war keine Zahl.`. Die Eingabe soll das Programm nie zum Absturz bringen, auch wenn jemand Unsinn eintippt. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n15  →  In 10 Jahren bist du 25.\nfünfzehn  →  Das war keine Zahl.\n0  →  In 10 Jahren bist du 10.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "if (int.TryParse(Console.ReadLine(), out int alter))\n{\n    Console.WriteLine($\"In 10 Jahren bist du {alter + 10}.\");\n}\nelse\n{\n    Console.WriteLine(\"Das war keine Zahl.\");\n}\n",
+     "hint": "Prüfe, ob die Umwandlung klappt, bevor du rechnest.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "15"
+       ],
+       "expected": "In 10 Jahren bist du 25."
+      },
+      {
+       "input": [
+        "fünfzehn"
+       ],
+       "expected": "Das war keine Zahl."
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "In 10 Jahren bist du 10."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "TryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+      }
+     ],
+     "id": "l19a4"
+    },
+    {
+     "title": "Kommazahl prüfen",
+     "task": "Das Programm liest eine Kommazahl ein und gibt ihr Doppeltes aus. Ist die Eingabe keine Kommazahl, sagt es `Keine gültige Kommazahl.`. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n2,5  →  Das Doppelte ist 5\n0,25  →  Das Doppelte ist 0,5\nabc  →  Keine gültige Kommazahl.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "if (double.TryParse(Console.ReadLine(), out double zahl))\n{\n    Console.WriteLine($\"Das Doppelte ist {zahl * 2}\");\n}\nelse\n{\n    Console.WriteLine(\"Keine gültige Kommazahl.\");\n}\n",
+     "hint": "Es gibt die sichere Umwandlung auch für Kommazahlen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2,5"
+       ],
+       "expected": "Das Doppelte ist 5"
+      },
+      {
+       "input": [
+        "0,25"
+       ],
+       "expected": "Das Doppelte ist 0,5"
+      },
+      {
+       "input": [
+        "abc"
+       ],
+       "expected": "Keine gültige Kommazahl."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "double\\s*\\.\\s*TryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Kommazahl ist."
+      }
+     ],
+     "id": "l19a5"
+    },
+    {
+     "title": "Sicherer Mini-Rechner",
+     "task": "Das Programm liest zwei Eingaben und addiert sie, wenn beide ganze Zahlen sind. Ist mindestens eine ungültig, meldet es `Ungültige Eingabe`. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n5, 7  →  Summe: 12\n5, x  →  Ungültige Eingabe\nx, 7  →  Ungültige Eingabe\n-4, 3  →  Summe: -1\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "bool ok1 = int.TryParse(Console.ReadLine(), out int a);\nbool ok2 = int.TryParse(Console.ReadLine(), out int b);\nif (ok1 && ok2)\n{\n    Console.WriteLine($\"Summe: {a + b}\");\n}\nelse\n{\n    Console.WriteLine(\"Ungültige Eingabe\");\n}\n",
+     "hint": "Beide Eingaben müssen gelesen werden und beide müssen stimmen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5",
+        "7"
+       ],
+       "expected": "Summe: 12"
+      },
+      {
+       "input": [
+        "5",
+        "x"
+       ],
+       "expected": "Ungültige Eingabe"
+      },
+      {
+       "input": [
+        "x",
+        "7"
+       ],
+       "expected": "Ungültige Eingabe"
+      },
+      {
+       "input": [
+        "-4",
+        "3"
+       ],
+       "expected": "Summe: -1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "TryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+      }
+     ],
+     "id": "l19a6"
+    },
+    {
+     "title": "Zahl von 1 bis 10",
+     "task": "Das Programm verlangt eine Zahl von 1 bis 10 und fragt so lange nach, bis sie stimmt. Ist die Eingabe keine Zahl, meldet es `Keine Zahl!`. Liegt sie außerhalb von 1 bis 10, meldet es `Bitte eine Zahl von 1 bis 10!`. Am Ende bedankt es sich mit `Danke, du hast … gewählt.`. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\nabc, 15, 7  →  Keine Zahl! / Bitte eine Zahl von 1 bis 10! / Danke, du hast 7 gewählt.\n10  →  Danke, du hast 10 gewählt.\n0, 1  →  Bitte eine Zahl von 1 bis 10! / Danke, du hast 1 gewählt.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int zahl = 0;\nbool fertig = false;\nwhile (!fertig)\n{\n    if (!int.TryParse(Console.ReadLine(), out zahl))\n    {\n        Console.WriteLine(\"Keine Zahl!\");\n    }\n    else if (zahl < 1 || zahl > 10)\n    {\n        Console.WriteLine(\"Bitte eine Zahl von 1 bis 10!\");\n    }\n    else\n    {\n        fertig = true;\n    }\n}\nConsole.WriteLine($\"Danke, du hast {zahl} gewählt.\");\n",
+     "hint": "Zwei Dinge sind zu prüfen: erst, ob es eine Zahl ist, dann, ob sie im Bereich liegt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "abc",
+        "15",
+        "7"
+       ],
+       "expected": "Keine Zahl!\nBitte eine Zahl von 1 bis 10!\nDanke, du hast 7 gewählt."
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Danke, du hast 10 gewählt."
+      },
+      {
+       "input": [
+        "0",
+        "1"
+       ],
+       "expected": "Bitte eine Zahl von 1 bis 10!\nDanke, du hast 1 gewählt."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "TryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+      },
+      {
+       "pattern": "\\bwhile\\s*\\(|\\bdo\\s*\\{|\\bfor\\s*\\(",
+       "message": "Frage in einer Schleife so lange, bis die Eingabe passt."
+      }
+     ],
+     "id": "l19a7"
+    },
+    {
+     "title": "Durchschnitt gültiger Eingaben",
+     "task": "Das Programm liest so lange Eingaben, bis `fertig` kommt. Gültige ganze Zahlen werden für den Durchschnitt gesammelt. Zu jeder ungültigen Eingabe meldet es `Ungültig: …` mit dem eingegebenen Text. Am Ende gibt es den Durchschnitt aus (zwei Nachkommastellen). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3, abc, 6, fertig  →  Ungültig: abc / Durchschnitt: 4,50\n10, fertig  →  Durchschnitt: 10,00\n1, x, 2,5, 3, fertig  →  Ungültig: x / Ungültig: 2,5 / Durchschnitt: 2,00\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int summe = 0;\nint anzahl = 0;\nstring eingabe = Console.ReadLine();\nwhile (eingabe != \"fertig\")\n{\n    if (int.TryParse(eingabe, out int zahl))\n    {\n        summe = summe + zahl;\n        anzahl++;\n    }\n    else\n    {\n        Console.WriteLine($\"Ungültig: {eingabe}\");\n    }\n    eingabe = Console.ReadLine();\n}\nConsole.WriteLine($\"Durchschnitt: {(double)summe / anzahl:F2}\");\n",
+     "hint": "Eine Kommazahl wie 2,5 ist für den Zahlentyp ganze Zahl ungültig. Summe und Anzahl brauchst du beide.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "abc",
+        "6",
+        "fertig"
+       ],
+       "expected": "Ungültig: abc\nDurchschnitt: 4,50"
+      },
+      {
+       "input": [
+        "10",
+        "fertig"
+       ],
+       "expected": "Durchschnitt: 10,00"
+      },
+      {
+       "input": [
+        "1",
+        "x",
+        "2,5",
+        "3",
+        "fertig"
+       ],
+       "expected": "Ungültig: x\nUngültig: 2,5\nDurchschnitt: 2,00"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "TryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+      }
+     ],
+     "id": "l19a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was gibt int.TryParse zurück?",
+     "options": [
+      "Die Zahl",
+      "true oder false",
+      "Einen string",
+      "Nichts"
+     ],
+     "correct": 1,
+     "explanation": "TryParse meldet mit true oder false, ob die Umwandlung geklappt hat; die Zahl selbst kommt über out."
+    },
+    {
+     "question": "Welchen Wert hat zahl nach int.TryParse(\"abc\", out int zahl)?",
+     "options": [
+      "null",
+      "-1",
+      "0",
+      "\"abc\""
+     ],
+     "correct": 2,
+     "explanation": "Klappt die Umwandlung nicht, setzt TryParse die out-Variable auf 0 und gibt false zurück."
+    },
+    {
+     "question": "Warum ist TryParse besser als Parse bei Benutzereingaben?",
+     "options": [
+      "Es ist kürzer",
+      "Das Programm stürzt bei falschen Eingaben nicht ab",
+      "Es rundet",
+      "Es kann Text speichern"
+     ],
+     "correct": 1,
+     "explanation": "Parse stürzt bei einer falschen Eingabe mit einem Fehler ab, TryParse gibt einfach false zurück."
+    }
+   ]
+  },
+  {
+   "id": "l20",
+   "title": "Die Math-Klasse",
+   "stage": 3,
+   "intro": "Für Wurzeln, Potenzen, Runden und mehr gibt es die fertige Klasse Math.",
+   "explanation": "## Häufig gebraucht\n- `Math.Sqrt(16)` – Wurzel → `4`\n- `Math.Pow(2, 10)` – Potenz 2¹⁰ → `1024`\n- `Math.Abs(-5)` – Betrag → `5`\n- `Math.Max(3, 8)` / `Math.Min(3, 8)` – größere / kleinere Zahl\n- `Math.Round(3.14159, 2)` – auf 2 Stellen runden → `3,14`\n- `Math.Floor(3.9)` – abrunden → `3`, `Math.Ceiling(3.1)` – aufrunden → `4`\n- `Math.PI` – die Zahl π\n\n## double und int\nDie meisten Math-Methoden liefern `double`. Brauchst du einen `int`, wandelst du um:\n```\nint x = (int)Math.Floor(3.7);   // 3\n```\nDas `(int)` davor heißt **Cast** (Typumwandlung). Dabei werden Nachkommastellen abgeschnitten.",
+   "example": "Console.WriteLine(Math.Sqrt(81));\nConsole.WriteLine(Math.Pow(2, 8));\nConsole.WriteLine(Math.Abs(-12));\nConsole.WriteLine(Math.Max(7, 3));\nConsole.WriteLine(Math.Round(2.71828, 2));\nConsole.WriteLine(Math.Ceiling(4.01));\n\ndouble radius = 3;\ndouble flaeche = Math.PI * Math.Pow(radius, 2);\nConsole.WriteLine($\"Kreisfläche: {flaeche:F2}\");\n\nint ganz = (int)7.9;\nConsole.WriteLine(ganz);\n",
+   "exampleInput": [],
+   "note": "Math.Round rundet bei .5 standardmäßig zur nächsten geraden Zahl (2,5 → 2). Für kaufmännisches Runden: Math.Round(x, MidpointRounding.AwayFromZero).",
+   "exercises": [
+    {
+     "title": "Satz des Pythagoras",
+     "task": "Schreib eine Methode `Hypotenuse`, die die beiden Katheten eines rechtwinkligen Dreiecks (Kommazahlen) bekommt und die längste Seite zurückliefert (Satz des Pythagoras). Gib die Ergebnisse für 3 und 4 sowie für 5 und 12 aus:\n\n```\n5\n13\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.WriteLine(Hypotenuse(3, 4));\nConsole.WriteLine(Hypotenuse(5, 12));\n\nstatic double Hypotenuse(double a, double b)\n{\n    return Math.Sqrt(a * a + b * b);\n}\n",
+     "hint": "Die Wurzel aus der Summe der Quadrate. Die Mathe-Klasse hilft dir dabei.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "5\n13"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*Sqrt",
+       "message": "Für die Wurzel gibt es eine fertige Methode in der Math-Klasse."
+      }
+     ],
+     "id": "l20a1"
+    },
+    {
+     "title": "Kreis",
+     "task": "Das Programm liest den Radius eines Kreises ein (Kommazahl) und gibt Umfang und Fläche mit zwei Nachkommastellen aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n2  →  Umfang: 12,57 / Fläche: 12,57\n5  →  Umfang: 31,42 / Fläche: 78,54\n1,5  →  Umfang: 9,42 / Fläche: 7,07\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "double r = double.Parse(Console.ReadLine());\nConsole.WriteLine($\"Umfang: {2 * Math.PI * r:F2}\");\nConsole.WriteLine($\"Fläche: {Math.PI * Math.Pow(r, 2):F2}\");\n",
+     "hint": "Du brauchst die Kreiszahl, und die Mathe-Klasse kennt sie schon genau.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "Umfang: 12,57\nFläche: 12,57"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Umfang: 31,42\nFläche: 78,54"
+      },
+      {
+       "input": [
+        "1,5"
+       ],
+       "expected": "Umfang: 9,42\nFläche: 7,07"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*PI",
+       "message": "Tipp π nicht als Zahl ein – die Math-Klasse kennt die Kreiszahl schon."
+      }
+     ],
+     "id": "l20a2"
+    },
+    {
+     "title": "Pizza-Rechner",
+     "task": "Jede Person isst drei Stücke Pizza, eine Pizza hat 8 Stücke. Das Programm liest die Anzahl der Personen ein und gibt aus, wie viele Pizzen bestellt werden müssen (es darf nichts fehlen, es wird also aufgerundet). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n10  →  Anzahl Pizzen: 4\n8  →  Anzahl Pizzen: 3\n1  →  Anzahl Pizzen: 1\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int personen = int.Parse(Console.ReadLine());\nint stuecke = personen * 3;\nint pizzen = (int)Math.Ceiling(stuecke / 8.0);\nConsole.WriteLine($\"Anzahl Pizzen: {pizzen}\");\n",
+     "hint": "Wenn die Division nicht aufgeht, brauchst du eine volle Pizza mehr. Dafür gibt es eine Methode.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Anzahl Pizzen: 4"
+      },
+      {
+       "input": [
+        "8"
+       ],
+       "expected": "Anzahl Pizzen: 3"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Anzahl Pizzen: 1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*Ceiling",
+       "message": "Zum Aufrunden gibt es eine fertige Methode in der Math-Klasse."
+      }
+     ],
+     "id": "l20a3"
+    },
+    {
+     "title": "Abstand zweier Zahlen",
+     "task": "Das Programm liest zwei ganze Zahlen ein und gibt ihren Abstand auf dem Zahlenstrahl aus. Die Reihenfolge der Eingabe spielt keine Rolle. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3 und 10  →  Abstand: 7\n10 und 3  →  Abstand: 7\n-2 und 2  →  Abstand: 4\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Abstand: {Math.Abs(a - b)}\");\n",
+     "hint": "Der Abstand ist nie negativ. Es gibt eine Methode, die das Vorzeichen entfernt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "10"
+       ],
+       "expected": "Abstand: 7"
+      },
+      {
+       "input": [
+        "10",
+        "3"
+       ],
+       "expected": "Abstand: 7"
+      },
+      {
+       "input": [
+        "-2",
+        "2"
+       ],
+       "expected": "Abstand: 4"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*Abs\\b",
+       "message": "Für den Betrag einer Zahl hat die Mathe-Klasse eine fertige Methode – schau in die Lektion."
+      }
+     ],
+     "id": "l20a4"
+    },
+    {
+     "title": "Größte von drei",
+     "task": "Das Programm liest drei ganze Zahlen ein und gibt die größte aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n4, 9, 2  →  Die größte Zahl ist 9.\n12, 3, 5  →  Die größte Zahl ist 12.\n1, 2, 7  →  Die größte Zahl ist 7.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int a = int.Parse(Console.ReadLine());\nint b = int.Parse(Console.ReadLine());\nint c = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"Die größte Zahl ist {Math.Max(Math.Max(a, b), c)}.\");\n",
+     "hint": "Die Mathe-Klasse vergleicht zwei Zahlen für dich. Wie kommst du von zwei auf drei?",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4",
+        "9",
+        "2"
+       ],
+       "expected": "Die größte Zahl ist 9."
+      },
+      {
+       "input": [
+        "12",
+        "3",
+        "5"
+       ],
+       "expected": "Die größte Zahl ist 12."
+      },
+      {
+       "input": [
+        "1",
+        "2",
+        "7"
+       ],
+       "expected": "Die größte Zahl ist 7."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*Max\\b",
+       "message": "Für die größere von zwei Zahlen hat die Mathe-Klasse eine fertige Methode – schau in die Lektion."
+      }
+     ],
+     "id": "l20a5"
+    },
+    {
+     "title": "Runden in drei Richtungen",
+     "task": "Das Programm liest eine Kommazahl ein und gibt sie auf drei Arten aus: auf eine Nachkommastelle gerundet, immer abgerundet und immer aufgerundet. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n3,14159  →  Gerundet: 3,1 / Abgerundet: 3 / Aufgerundet: 4\n7,86  →  Gerundet: 7,9 / Abgerundet: 7 / Aufgerundet: 8\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "double zahl = double.Parse(Console.ReadLine());\nConsole.WriteLine($\"Gerundet: {Math.Round(zahl, 1)}\");\nConsole.WriteLine($\"Abgerundet: {Math.Floor(zahl)}\");\nConsole.WriteLine($\"Aufgerundet: {Math.Ceiling(zahl)}\");\n",
+     "hint": "Die Mathe-Klasse hat für jede Art des Rundens eine eigene Methode.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3,14159"
+       ],
+       "expected": "Gerundet: 3,1\nAbgerundet: 3\nAufgerundet: 4"
+      },
+      {
+       "input": [
+        "7,86"
+       ],
+       "expected": "Gerundet: 7,9\nAbgerundet: 7\nAufgerundet: 8"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*Round\\b",
+       "message": "Für das Runden hat die Mathe-Klasse eine fertige Methode – schau in die Lektion."
+      },
+      {
+       "pattern": "Math\\s*\\.\\s*Floor\\b",
+       "message": "Für das Abrunden hat die Mathe-Klasse eine fertige Methode – schau in die Lektion."
+      },
+      {
+       "pattern": "Math\\s*\\.\\s*Ceiling\\b",
+       "message": "Für das Aufrunden hat die Mathe-Klasse eine fertige Methode – schau in die Lektion."
+      }
+     ],
+     "id": "l20a6"
+    },
+    {
+     "title": "Potenzen",
+     "task": "Das Programm liest eine Basis und einen Exponenten (ganze Zahlen) ein und gibt die Potenz aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n2 und 10  →  2 hoch 10 = 1024\n3 und 4  →  3 hoch 4 = 81\n5 und 0  →  5 hoch 0 = 1\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int basis = int.Parse(Console.ReadLine());\nint exponent = int.Parse(Console.ReadLine());\nConsole.WriteLine($\"{basis} hoch {exponent} = {Math.Pow(basis, exponent)}\");\n",
+     "hint": "Ausprobieren in einer Schleife ist unnötig. Die Mathe-Klasse hat eine Methode fürs Potenzieren.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2",
+        "10"
+       ],
+       "expected": "2 hoch 10 = 1024"
+      },
+      {
+       "input": [
+        "3",
+        "4"
+       ],
+       "expected": "3 hoch 4 = 81"
+      },
+      {
+       "input": [
+        "5",
+        "0"
+       ],
+       "expected": "5 hoch 0 = 1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*Pow\\b",
+       "message": "Für Potenzen hat die Mathe-Klasse eine fertige Methode – schau in die Lektion."
+      }
+     ],
+     "id": "l20a7"
+    },
+    {
+     "title": "Kreisrechner",
+     "task": "Das Programm liest den Radius eines Kreises ein (Kommazahl) und gibt zuerst die Fläche, dann den Umfang aus, jeweils mit zwei Nachkommastellen. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\n```\n5  →  Fläche: 78,54 / Umfang: 31,42\n1  →  Fläche: 3,14 / Umfang: 6,28\n2,5  →  Fläche: 19,63 / Umfang: 15,71\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "double radius = double.Parse(Console.ReadLine());\ndouble flaeche = Math.PI * Math.Pow(radius, 2);\ndouble umfang = 2 * Math.PI * radius;\nConsole.WriteLine($\"Fläche: {flaeche:F2}\");\nConsole.WriteLine($\"Umfang: {umfang:F2}\");\n",
+     "hint": "Beide Formeln brauchen die Kreiszahl. Du musst sie nicht selbst eintippen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Fläche: 78,54\nUmfang: 31,42"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Fläche: 3,14\nUmfang: 6,28"
+      },
+      {
+       "input": [
+        "2,5"
+       ],
+       "expected": "Fläche: 19,63\nUmfang: 15,71"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "Math\\s*\\.\\s*PI\\b",
+       "message": "Nimm für Pi den genauen Wert aus der Mathe-Klasse."
+      }
+     ],
+     "id": "l20a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was ergibt Math.Pow(3, 2)?",
+     "options": [
+      "6",
+      "9",
+      "5",
+      "1,5"
+     ],
+     "correct": 1,
+     "explanation": "Math.Pow(3, 2) bedeutet 3 hoch 2, also 3 · 3 = 9."
+    },
+    {
+     "question": "Was ergibt (int)4.99?",
+     "options": [
+      "5",
+      "4",
+      "4,99",
+      "Fehler"
+     ],
+     "correct": 1,
+     "explanation": "Ein Cast nach int schneidet die Nachkommastellen ab."
+    },
+    {
+     "question": "Welche Methode rundet immer auf?",
+     "options": [
+      "Math.Floor",
+      "Math.Round",
+      "Math.Ceiling",
+      "Math.Abs"
+     ],
+     "correct": 2,
+     "explanation": "Math.Ceiling rundet immer zur nächsten ganzen Zahl nach oben, Math.Floor immer nach unten."
+    }
+   ]
+  },
+  {
+   "id": "l21",
+   "title": "Deine erste Klasse",
+   "stage": 4,
+   "intro": "Eine Klasse ist ein Bauplan. Aus dem Bauplan erzeugst du mit new beliebig viele Objekte.",
+   "explanation": "## Bauplan: die Klasse\n```\nclass Hund\n{\n    public string Name;\n    public int Alter;\n\n    public void Bellen()\n    {\n        Console.WriteLine(Name + \" sagt: Wuff!\");\n    }\n}\n```\n- **Felder** (`Name`, `Alter`) speichern die Daten eines Objekts.\n- **Methoden** (`Bellen`) beschreiben, was ein Objekt kann.\n- `public` heißt: Man darf von außen darauf zugreifen.\n\n## Objekte erzeugen\n```\nHund bello = new Hund();\nbello.Name = \"Bello\";\nbello.Alter = 3;\nbello.Bellen();\n```\nMit `new` entsteht ein neues **Objekt** (auch **Instanz** genannt). Mit dem **Punkt** greifst du auf Felder und Methoden zu.\n\n## Wo steht die Klasse?\nBei Top-Level-Code kommen Klassen **ans Ende** der Datei, nach deinem Hauptcode. (Später legt man jede Klasse in eine eigene Datei.)\n\n## Was ist static?\nMethoden ohne `static` gehören zu einem **Objekt** (jeder Hund bellt mit seinem Namen). `static` gehört zur Klasse selbst – deshalb war `Main` immer `static`.",
+   "example": "Hund bello = new Hund();\nbello.Name = \"Bello\";\nbello.Alter = 3;\n\nHund luna = new Hund();\nluna.Name = \"Luna\";\nluna.Alter = 7;\n\nbello.Bellen();\nluna.Bellen();\nConsole.WriteLine($\"{luna.Name} ist {luna.Alter - bello.Alter} Jahre älter.\");\n\nclass Hund\n{\n    public string Name;\n    public int Alter;\n\n    public void Bellen()\n    {\n        Console.WriteLine(Name + \" sagt: Wuff!\");\n    }\n}\n",
+   "exampleInput": [],
+   "note": "Klassennamen schreibt man groß (Hund), Objektvariablen meist klein (bello).",
+   "exercises": [
+    {
+     "title": "Auto-Klasse",
+     "task": "Im Startcode werden zwei `Auto`-Objekte benutzt, aber die Klasse ist noch leer. Ergänze sie: Ein Auto hat eine Marke (Text) und eine Leistung in PS (ganze Zahl) und kann sich mit einer Methode `Info` vorstellen. Beide Felder heißen `Marke` und `PS`.\n\n```\nVW mit 150 PS\nTesla mit 400 PS\n```",
+     "starter": "Auto a1 = new Auto();\na1.Marke = \"VW\";\na1.PS = 150;\nAuto a2 = new Auto();\na2.Marke = \"Tesla\";\na2.PS = 400;\na1.Info();\na2.Info();\n\nclass Auto\n{\n    // Felder und Methode hier\n}\n",
+     "solution": "Auto a1 = new Auto();\na1.Marke = \"VW\";\na1.PS = 150;\nAuto a2 = new Auto();\na2.Marke = \"Tesla\";\na2.PS = 400;\na1.Info();\na2.Info();\n\nclass Auto\n{\n    public string Marke;\n    public int PS;\n\n    public void Info()\n    {\n        Console.WriteLine($\"{Marke} mit {PS} PS\");\n    }\n}\n",
+     "hint": "Alles, was die Hauptdatei benutzt, muss in der Klasse vorhanden und von außen erreichbar sein.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "VW mit 150 PS\nTesla mit 400 PS"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+string\\s+Marke",
+       "message": "Es fehlt das Feld `Marke` (Text)."
+      },
+      {
+       "pattern": "public\\s+int\\s+PS",
+       "message": "Es fehlt das Feld `PS` (ganze Zahl)."
+      },
+      {
+       "pattern": "void\\s+Info\\s*\\(",
+       "message": "Es fehlt die Methode `Info`."
+      }
+     ],
+     "id": "l21a1"
+    },
+    {
+     "title": "Rechteck-Objekt",
+     "task": "Schreib eine Klasse `Rechteck` mit den Feldern `Breite` und `Hoehe` (Kommazahlen) und einer Methode `Flaeche`, die die Fläche zurückliefert. Erzeuge ein Rechteck mit Breite 4 und Höhe 2,5 und gib die Fläche aus:\n\n```\nFläche: 10\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Rechteck r = new Rechteck();\nr.Breite = 4;\nr.Hoehe = 2.5;\nConsole.WriteLine(\"Fläche: \" + r.Flaeche());\n\nclass Rechteck\n{\n    public double Breite;\n    public double Hoehe;\n\n    public double Flaeche()\n    {\n        return Breite * Hoehe;\n    }\n}\n",
+     "hint": "Erst die Klasse bauen, dann ein Objekt davon erzeugen und die Felder füllen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Fläche: 10"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "new\\s+Rechteck\\s*\\(",
+       "message": "Erzeuge im Hauptprogramm ein Rechteck-Objekt."
+      }
+     ],
+     "id": "l21a2"
+    },
+    {
+     "title": "Zähler-Objekt",
+     "task": "Im Startcode wird ein `Zaehler`-Objekt benutzt, aber die Klasse fehlt. Schreib sie: Sie hat ein Feld `Wert` (ganze Zahl), eine Methode `Erhoehen`, die den Wert um 1 erhöht, und eine Methode `Zuruecksetzen`, die ihn wieder auf 0 setzt.\n\n```\n3\n1\n```",
+     "starter": "Zaehler z = new Zaehler();\nz.Erhoehen(); z.Erhoehen(); z.Erhoehen();\nConsole.WriteLine(z.Wert);\nz.Zuruecksetzen();\nz.Erhoehen();\nConsole.WriteLine(z.Wert);\n",
+     "solution": "Zaehler z = new Zaehler();\nz.Erhoehen(); z.Erhoehen(); z.Erhoehen();\nConsole.WriteLine(z.Wert);\nz.Zuruecksetzen();\nz.Erhoehen();\nConsole.WriteLine(z.Wert);\n\nclass Zaehler\n{\n    public int Wert;\n\n    public void Erhoehen()\n    {\n        Wert++;\n    }\n\n    public void Zuruecksetzen()\n    {\n        Wert = 0;\n    }\n}\n",
+     "hint": "Der Wert gehört dem Objekt, nicht der Methode.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "3\n1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "void\\s+Erhoehen\\s*\\(",
+       "message": "Es fehlt die Methode `Erhoehen`."
+      },
+      {
+       "pattern": "void\\s+Zuruecksetzen\\s*\\(",
+       "message": "Es fehlt die Methode `Zuruecksetzen`."
+      }
+     ],
+     "id": "l21a3"
+    },
+    {
+     "title": "Bellende Hunde",
+     "task": "Schreib eine Klasse `Hund` mit einem Feld `Name` (Text) und einer Methode `Bellen`, die `<Name> sagt: Wuff!` ausgibt. Erzeuge zwei Hunde, `Bello` und `Rex`, und lass beide bellen:\n\n```\nBello sagt: Wuff!\nRex sagt: Wuff!\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Hund h1 = new Hund();\nh1.Name = \"Bello\";\nHund h2 = new Hund();\nh2.Name = \"Rex\";\nh1.Bellen();\nh2.Bellen();\n\nclass Hund\n{\n    public string Name;\n\n    public void Bellen()\n    {\n        Console.WriteLine($\"{Name} sagt: Wuff!\");\n    }\n}\n",
+     "hint": "Jedes Objekt hat seinen eigenen Namen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Bello sagt: Wuff!\nRex sagt: Wuff!"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "class\\s+Hund",
+       "message": "Es fehlt die Klasse `Hund`."
+      },
+      {
+       "pattern": "public\\s+string\\s+Name",
+       "message": "Die Klasse braucht ein Feld `Name`."
+      },
+      {
+       "pattern": "void\\s+Bellen\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Bellen`."
+      },
+      {
+       "pattern": "(new\\s+Hund\\s*\\([\\s\\S]*){2}",
+       "message": "Erzeuge zwei Hund-Objekte."
+      }
+     ],
+     "id": "l21a4"
+    },
+    {
+     "title": "Bücherregal",
+     "task": "Schreib eine Klasse `Buch` mit den Feldern `Titel` (Text) und `Seiten` (ganze Zahl) und einer Methode `Info`. Erzeuge `Der Hobbit` (310 Seiten) und `Momo` (304 Seiten) und lass beide Info ausgeben:\n\n```\nDer Hobbit hat 310 Seiten.\nMomo hat 304 Seiten.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Buch b1 = new Buch();\nb1.Titel = \"Der Hobbit\";\nb1.Seiten = 310;\nBuch b2 = new Buch();\nb2.Titel = \"Momo\";\nb2.Seiten = 304;\nb1.Info();\nb2.Info();\n\nclass Buch\n{\n    public string Titel;\n    public int Seiten;\n\n    public void Info()\n    {\n        Console.WriteLine($\"{Titel} hat {Seiten} Seiten.\");\n    }\n}\n",
+     "hint": "Eine Klasse, zwei Objekte mit unterschiedlichen Werten.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Der Hobbit hat 310 Seiten.\nMomo hat 304 Seiten."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "class\\s+Buch",
+       "message": "Es fehlt die Klasse `Buch`."
+      },
+      {
+       "pattern": "public\\s+string\\s+Titel",
+       "message": "Die Klasse braucht ein Feld `Titel`."
+      },
+      {
+       "pattern": "public\\s+int\\s+Seiten",
+       "message": "Die Klasse braucht ein Feld `Seiten`."
+      },
+      {
+       "pattern": "void\\s+Info\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Info`."
+      }
+     ],
+     "id": "l21a5"
+    },
+    {
+     "title": "Lichtschalter",
+     "task": "Schreib eine Klasse `Lampe` mit einem Feld `An` (Wahrheitswert) und zwei Methoden: `Schalten` kehrt den Zustand um (an wird aus, aus wird an), `Zustand` gibt ihn aus. Die Lampe ist anfangs aus. Rufe `Zustand` auf, schalte, rufe `Zustand` auf, schalte, rufe `Zustand` auf:\n\n```\nDie Lampe ist aus.\nDie Lampe ist an.\nDie Lampe ist aus.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Lampe lampe = new Lampe();\nlampe.Zustand();\nlampe.Schalten();\nlampe.Zustand();\nlampe.Schalten();\nlampe.Zustand();\n\nclass Lampe\n{\n    public bool An;\n\n    public void Schalten()\n    {\n        An = !An;\n    }\n\n    public void Zustand()\n    {\n        if (An)\n        {\n            Console.WriteLine(\"Die Lampe ist an.\");\n        }\n        else\n        {\n            Console.WriteLine(\"Die Lampe ist aus.\");\n        }\n    }\n}\n",
+     "hint": "Ein Wahrheitswert kann sich umkehren.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Die Lampe ist aus.\nDie Lampe ist an.\nDie Lampe ist aus."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "class\\s+Lampe",
+       "message": "Es fehlt die Klasse `Lampe`."
+      },
+      {
+       "pattern": "public\\s+bool\\s+An",
+       "message": "Die Klasse braucht ein Feld `An`."
+      },
+      {
+       "pattern": "void\\s+Schalten\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Schalten`."
+      },
+      {
+       "pattern": "void\\s+Zustand\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Zustand`."
+      }
+     ],
+     "id": "l21a6"
+    },
+    {
+     "title": "Kreise vergleichen",
+     "task": "Schreib eine Klasse `Kreis` mit dem Feld `Radius` (Kommazahl) und einer Methode `Flaeche`, die die Fläche zurückliefert. Erzeuge zwei Kreise mit Radius 1 und 2 und gib ihre Flächen mit zwei Nachkommastellen aus:\n\n```\nFläche: 3,14\nFläche: 12,57\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Kreis k1 = new Kreis();\nk1.Radius = 1;\nKreis k2 = new Kreis();\nk2.Radius = 2;\nConsole.WriteLine($\"Fläche: {k1.Flaeche():F2}\");\nConsole.WriteLine($\"Fläche: {k2.Flaeche():F2}\");\n\nclass Kreis\n{\n    public double Radius;\n\n    public double Flaeche()\n    {\n        return Math.PI * Radius * Radius;\n    }\n}\n",
+     "hint": "Die Methode rechnet mit dem Radius des Objekts, zu dem sie gehört.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Fläche: 3,14\nFläche: 12,57"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "class\\s+Kreis",
+       "message": "Es fehlt die Klasse `Kreis`."
+      },
+      {
+       "pattern": "public\\s+double\\s+Radius",
+       "message": "Die Klasse braucht ein Feld `Radius` (Kommazahl)."
+      },
+      {
+       "pattern": "double\\s+Flaeche\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Flaeche`, die eine Kommazahl zurückliefert."
+      }
+     ],
+     "id": "l21a7"
+    },
+    {
+     "title": "Warenkorb",
+     "task": "Schreib eine Klasse `Warenkorb` mit den Feldern `Anzahl` und `Summe` und einer Methode `Hinzufuegen`, die einen Preis (Kommazahl) bekommt: Sie erhöht die Anzahl um 1 und die Summe um den Preis. Lege Artikel für 2,99, 4,50 und 10 Euro hinein und gib Anzahl und Summe aus (zwei Nachkommastellen). Die Werte müssen aus dem Warenkorb kommen:\n\n```\n3 Artikel, Summe: 17,49 Euro\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Warenkorb korb = new Warenkorb();\nkorb.Hinzufuegen(2.99);\nkorb.Hinzufuegen(4.50);\nkorb.Hinzufuegen(10);\nConsole.WriteLine($\"{korb.Anzahl} Artikel, Summe: {korb.Summe:F2} Euro\");\n\nclass Warenkorb\n{\n    public int Anzahl;\n    public double Summe;\n\n    public void Hinzufuegen(double preis)\n    {\n        Anzahl = Anzahl + 1;\n        Summe = Summe + preis;\n    }\n}\n",
+     "hint": "Das Objekt merkt sich selbst, wie viele Artikel schon drin sind.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "3 Artikel, Summe: 17,49 Euro"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "class\\s+Warenkorb",
+       "message": "Es fehlt die Klasse `Warenkorb`."
+      },
+      {
+       "pattern": "void\\s+Hinzufuegen\\s*\\(\\s*double",
+       "message": "Die Klasse braucht eine Methode `Hinzufuegen` mit einem Preis."
+      },
+      {
+       "pattern": "(Hinzufuegen\\s*\\([\\s\\S]*){4}",
+       "message": "Lege alle drei Artikel über die Methode in den Warenkorb."
+      },
+      {
+       "pattern": "\\.\\s*Summe",
+       "message": "Die Summe soll aus dem Warenkorb kommen."
+      }
+     ],
+     "id": "l21a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Was ist eine Klasse?",
+     "options": [
+      "Ein Objekt",
+      "Ein Bauplan für Objekte",
+      "Eine Variable",
+      "Eine Schleife"
+     ],
+     "correct": 1,
+     "explanation": "Die Klasse beschreibt, welche Felder und Methoden ein Objekt hat – wie ein Bauplan für viele Häuser."
+    },
+    {
+     "question": "Womit erzeugst du ein Objekt?",
+     "options": [
+      "create",
+      "new",
+      "class",
+      "make"
+     ],
+     "correct": 1,
+     "explanation": "Mit new und dem Klassennamen, z. B. new Auto(), entsteht ein neues Objekt."
+    },
+    {
+     "question": "Wie rufst du die Methode Starten des Objekts auto auf?",
+     "options": [
+      "Starten(auto);",
+      "auto.Starten();",
+      "auto->Starten();",
+      "Auto.Starten;"
+     ],
+     "correct": 1,
+     "explanation": "Du schreibst den Objektnamen, einen Punkt und den Methodennamen mit Klammern."
+    }
+   ]
+  },
+  {
+   "id": "l22",
+   "title": "Konstruktoren",
+   "stage": 4,
+   "intro": "Ein Konstruktor sorgt dafür, dass ein Objekt gleich beim Erzeugen mit new sinnvolle Werte bekommt.",
+   "explanation": "## Der Konstruktor\n```\nclass Person\n{\n    public string Name;\n    public int Alter;\n\n    public Person(string name, int alter)\n    {\n        Name = name;\n        Alter = alter;\n    }\n}\n```\n- Er heißt **genauso wie die Klasse** und hat **keinen** Rückgabetyp (auch kein `void`).\n- Er läuft automatisch bei `new`.\n\n## Benutzen\n```\nPerson p = new Person(\"Ana\", 30);\n```\nJetzt geht kein Objekt mehr „ohne Namen“ – du musst die Werte gleich mitgeben.\n\n## this\nHeißen Parameter und Feld gleich, unterscheidest du sie mit `this`:\n```\npublic Person(string Name) { this.Name = Name; }\n```\n`this` bedeutet „dieses Objekt hier“.\n\n## Mehrere Konstruktoren\nEine Klasse darf mehrere Konstruktoren mit unterschiedlichen Parametern haben (**Überladung**).",
+   "example": "Buch b1 = new Buch(\"Der Hobbit\", \"Tolkien\", 310);\nBuch b2 = new Buch(\"Unbekanntes Buch\");\n\nb1.Beschreibung();\nb2.Beschreibung();\n\nclass Buch\n{\n    public string Titel;\n    public string Autor;\n    public int Seiten;\n\n    public Buch(string titel, string autor, int seiten)\n    {\n        Titel = titel;\n        Autor = autor;\n        Seiten = seiten;\n    }\n\n    public Buch(string titel)\n    {\n        Titel = titel;\n        Autor = \"unbekannt\";\n        Seiten = 0;\n    }\n\n    public void Beschreibung()\n    {\n        Console.WriteLine($\"„{Titel}“ von {Autor}, {Seiten} Seiten\");\n    }\n}\n",
+   "exampleInput": [],
+   "note": "Schreibst du einen eigenen Konstruktor mit Parametern, gibt es den leeren new Klasse() nicht mehr automatisch.",
+   "exercises": [
+    {
+     "title": "Schüler mit Konstruktor",
+     "task": "Im Startcode werden zwei `Schueler`-Objekte gleich mit Name und Klasse erzeugt. Ergänze die Klasse um das, was dafür nötig ist, damit die Werte beim Erzeugen gesetzt werden:\n\n```\nMia geht in die 7b\nTim geht in die 9a\n```",
+     "starter": "Schueler s1 = new Schueler(\"Mia\", \"7b\");\nSchueler s2 = new Schueler(\"Tim\", \"9a\");\ns1.Vorstellen();\ns2.Vorstellen();\n\nclass Schueler\n{\n    public string Name;\n    public string Klasse;\n\n    // Konstruktor hier\n\n    public void Vorstellen()\n    {\n        Console.WriteLine($\"{Name} geht in die {Klasse}\");\n    }\n}\n",
+     "solution": "Schueler s1 = new Schueler(\"Mia\", \"7b\");\nSchueler s2 = new Schueler(\"Tim\", \"9a\");\ns1.Vorstellen();\ns2.Vorstellen();\n\nclass Schueler\n{\n    public string Name;\n    public string Klasse;\n\n    public Schueler(string name, string klasse)\n    {\n        Name = name;\n        Klasse = klasse;\n    }\n\n    public void Vorstellen()\n    {\n        Console.WriteLine($\"{Name} geht in die {Klasse}\");\n    }\n}\n",
+     "hint": "Beim Erzeugen eines Objekts läuft eine besondere Methode ab, die so heißt wie die Klasse.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Mia geht in die 7b\nTim geht in die 9a"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+Schueler\\s*\\(",
+       "message": "Die Klasse braucht einen Konstruktor, der Name und Klasse annimmt."
+      }
+     ],
+     "id": "l22a1"
+    },
+    {
+     "title": "Bankkonto",
+     "task": "Im Startcode wird ein `Konto` benutzt, die Klasse ist aber leer. Schreib sie: Beim Erzeugen bekommt das Konto einen Inhaber (Text) und einen Startbetrag (Kommazahl). `Einzahlen` erhöht den Kontostand. `Abheben` verringert ihn, aber nur, wenn genug Geld da ist, sonst gibt es `Nicht genug Geld!` aus. Die Felder heißen `Inhaber` und `Kontostand`.\n\n```\nNicht genug Geld!\nLea: 120,00 Euro\n```",
+     "starter": "Konto k = new Konto(\"Lea\", 100);\nk.Einzahlen(50);\nk.Abheben(30);\nk.Abheben(500);\nConsole.WriteLine($\"{k.Inhaber}: {k.Kontostand:F2} Euro\");\n\nclass Konto\n{\n}\n",
+     "solution": "Konto k = new Konto(\"Lea\", 100);\nk.Einzahlen(50);\nk.Abheben(30);\nk.Abheben(500);\nConsole.WriteLine($\"{k.Inhaber}: {k.Kontostand:F2} Euro\");\n\nclass Konto\n{\n    public string Inhaber;\n    public double Kontostand;\n\n    public Konto(string inhaber, double startbetrag)\n    {\n        Inhaber = inhaber;\n        Kontostand = startbetrag;\n    }\n\n    public void Einzahlen(double betrag)\n    {\n        Kontostand += betrag;\n    }\n\n    public void Abheben(double betrag)\n    {\n        if (betrag > Kontostand)\n        {\n            Console.WriteLine(\"Nicht genug Geld!\");\n            return;\n        }\n        Kontostand -= betrag;\n    }\n}\n",
+     "hint": "Vor dem Abheben prüfst du, ob der Betrag überhaupt gedeckt ist.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Nicht genug Geld!\nLea: 120,00 Euro"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+Konto\\s*\\(",
+       "message": "Die Klasse braucht einen Konstruktor mit Inhaber und Startbetrag."
+      },
+      {
+       "pattern": "void\\s+Einzahlen\\s*\\(",
+       "message": "Es fehlt die Methode `Einzahlen`."
+      },
+      {
+       "pattern": "void\\s+Abheben\\s*\\(",
+       "message": "Es fehlt die Methode `Abheben`."
+      }
+     ],
+     "id": "l22a2"
+    },
+    {
+     "title": "Punkt mit gleichen Namen",
+     "task": "Im Startcode werden zwei `Punkt`-Objekte erzeugt. Schreib die Klasse: Sie hat die Felder `X` und `Y` (ganze Zahlen), einen Konstruktor, dessen Parameter genauso heißen wie die Felder, und eine Methode `AlsText`, die den Punkt als Text zurückliefert:\n\n```\n(3|4)\n(-1|7)\n```",
+     "starter": "Console.WriteLine(new Punkt(3, 4).AlsText());\nConsole.WriteLine(new Punkt(-1, 7).AlsText());\n\n",
+     "solution": "Console.WriteLine(new Punkt(3, 4).AlsText());\nConsole.WriteLine(new Punkt(-1, 7).AlsText());\n\nclass Punkt\n{\n    public int X;\n    public int Y;\n\n    public Punkt(int X, int Y)\n    {\n        this.X = X;\n        this.Y = Y;\n    }\n\n    public string AlsText()\n    {\n        return $\"({X}|{Y})\";\n    }\n}\n",
+     "hint": "Wenn Parameter und Feld gleich heißen, musst du dem Computer sagen, welches du meinst.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "(3|4)\n(-1|7)"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bthis\\s*\\.",
+       "message": "Feld und Parameter heißen gleich. Die Lektion zeigt, wie du das Feld des Objekts trotzdem ansprichst."
+      }
+     ],
+     "id": "l22a3"
+    },
+    {
+     "title": "Haustiere",
+     "task": "Schreib eine Klasse `Tier` mit den Feldern `Name` und `Art` (Text), einem Konstruktor, der beide bekommt, und einer Methode `Vorstellen`. Erzeuge `Mimi` (Katze) und `Rex` (Schildkröte) direkt mit ihren Werten:\n\n```\nMimi ist eine Katze.\nRex ist eine Schildkröte.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Tier t1 = new Tier(\"Mimi\", \"Katze\");\nTier t2 = new Tier(\"Rex\", \"Schildkröte\");\nt1.Vorstellen();\nt2.Vorstellen();\n\nclass Tier\n{\n    public string Name;\n    public string Art;\n\n    public Tier(string name, string art)\n    {\n        Name = name;\n        Art = art;\n    }\n\n    public void Vorstellen()\n    {\n        Console.WriteLine($\"{Name} ist eine {Art}.\");\n    }\n}\n",
+     "hint": "Die Werte werden schon beim Erzeugen übergeben. Du musst sie nicht danach einzeln setzen.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Mimi ist eine Katze.\nRex ist eine Schildkröte."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+Tier\\s*\\(\\s*string\\s+\\w+\\s*,\\s*string\\s+\\w+\\s*\\)",
+       "message": "Die Klasse braucht einen Konstruktor mit Name und Art."
+      },
+      {
+       "pattern": "void\\s+Vorstellen\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Vorstellen`."
+      },
+      {
+       "pattern": "new\\s+Tier\\s*\\(\\s*\\\"Mimi\\\"",
+       "message": "Erzeuge Mimi direkt mit ihren Werten."
+      }
+     ],
+     "id": "l22a4"
+    },
+    {
+     "title": "Rechteck mit Konstruktor",
+     "task": "Schreib eine Klasse `Rechteck`, die beim Erzeugen Breite und Höhe (Kommazahlen) bekommt, und eine Methode `Flaeche`, die die Fläche zurückliefert. Erzeuge ein 3 x 4 und ein 2,5 x 3 Rechteck:\n\n```\nFläche: 12\nFläche: 7,5\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Rechteck r1 = new Rechteck(3, 4);\nRechteck r2 = new Rechteck(2.5, 3);\nConsole.WriteLine($\"Fläche: {r1.Flaeche()}\");\nConsole.WriteLine($\"Fläche: {r2.Flaeche()}\");\n\nclass Rechteck\n{\n    public double Breite;\n    public double Hoehe;\n\n    public Rechteck(double breite, double hoehe)\n    {\n        Breite = breite;\n        Hoehe = hoehe;\n    }\n\n    public double Flaeche()\n    {\n        return Breite * Hoehe;\n    }\n}\n",
+     "hint": "Die Werte gehören in den Konstruktor, nicht in einzelne Befehle danach.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Fläche: 12\nFläche: 7,5"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+Rechteck\\s*\\(\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)",
+       "message": "Die Klasse braucht einen Konstruktor mit Breite und Höhe."
+      },
+      {
+       "pattern": "double\\s+Flaeche\\s*\\(\\s*\\)",
+       "message": "Die Klasse braucht eine Methode `Flaeche`, die eine Kommazahl zurückliefert."
+      }
+     ],
+     "id": "l22a5"
+    },
+    {
+     "title": "Uhrzeit mit zwei Konstruktoren",
+     "task": "Schreib eine Klasse `Uhrzeit` mit den Feldern `Stunde` und `Minute` (ganze Zahlen) und einer Methode `Anzeigen`. Man kann sie auf zwei Arten erzeugen: mit Stunde und Minute oder nur mit der Stunde (dann ist die Minute 0). Erzeuge 8:30 und 14 Uhr:\n\n```\n8 Uhr 30\n14 Uhr 0\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Uhrzeit u1 = new Uhrzeit(8, 30);\nUhrzeit u2 = new Uhrzeit(14);\nu1.Anzeigen();\nu2.Anzeigen();\n\nclass Uhrzeit\n{\n    public int Stunde;\n    public int Minute;\n\n    public Uhrzeit(int stunde, int minute)\n    {\n        Stunde = stunde;\n        Minute = minute;\n    }\n\n    public Uhrzeit(int stunde)\n    {\n        Stunde = stunde;\n        Minute = 0;\n    }\n\n    public void Anzeigen()\n    {\n        Console.WriteLine($\"{Stunde} Uhr {Minute}\");\n    }\n}\n",
+     "hint": "Eine Klasse darf mehrere Konstruktoren mit unterschiedlichen Parametern haben.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "8 Uhr 30\n14 Uhr 0"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+Uhrzeit\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+       "message": "Es fehlt der Konstruktor mit Stunde und Minute."
+      },
+      {
+       "pattern": "public\\s+Uhrzeit\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "message": "Es fehlt der Konstruktor nur mit der Stunde."
+      },
+      {
+       "pattern": "new\\s+Uhrzeit\\s*\\(\\s*14\\s*\\)",
+       "message": "Erzeuge 14 Uhr mit dem Konstruktor, der nur die Stunde bekommt."
+      }
+     ],
+     "id": "l22a6"
+    },
+    {
+     "title": "Konto mit Startbonus",
+     "task": "Schreib eine Klasse `Konto` für ein Taschengeldkonto. Beim Erzeugen bekommt es nur den Inhaber (Text) und startet automatisch mit 10 Euro (ganze Zahl). `Einzahlen` erhöht den Betrag, `Anzeigen` gibt ihn aus. Erzeuge ein Konto für `Ali`, zeige es an, zahle 25 Euro ein und zeige es noch einmal an:\n\n```\nAli hat 10 Euro.\nAli hat 35 Euro.\n```",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Konto k = new Konto(\"Ali\");\nk.Anzeigen();\nk.Einzahlen(25);\nk.Anzeigen();\n\nclass Konto\n{\n    public string Inhaber;\n    public int Kontostand;\n\n    public Konto(string inhaber)\n    {\n        Inhaber = inhaber;\n        Kontostand = 10;\n    }\n\n    public void Einzahlen(int betrag)\n    {\n        Kontostand = Kontostand + betrag;\n    }\n\n    public void Anzeigen()\n    {\n        Console.WriteLine($\"{Inhaber} hat {Kontostand} Euro.\");\n    }\n}\n",
+     "hint": "Der Startbetrag kommt nicht von außen, der Konstruktor legt ihn selbst fest.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Ali hat 10 Euro.\nAli hat 35 Euro."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "public\\s+Konto\\s*\\(\\s*string\\s+\\w+\\s*\\)",
+       "message": "Die Klasse braucht einen Konstruktor, der nur den Inhaber bekommt."
       },
       {
        "pattern": "void\\s+Einzahlen\\s*\\(\\s*int",
