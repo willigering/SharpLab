@@ -43,9 +43,9 @@ def korrekturen(lektionen):
     assert a["hint"].endswith("brauchst du beide.")
     a["hint"] = a["hint"][:-1] + ", und ohne eine einzige gültige Zahl darf nicht geteilt werden."
     # Beispiele, die früher als Pfeilschreibweise im Text standen und die Ausgabeform zeigen.
-    for lid, aid in (("l20", "l20a3"), ("l26", "l26a2"), ("l26", "l26a3")):
+    for lid, aid in (("l20", "l20a2"), ("l20", "l20a3"), ("l26", "l26a2"), ("l26", "l26a3")):
         p = next(a for a in lektionen[lid]["exercises"] if a["id"] == aid)
-        marke = "Anzahl Pizzen: 4" if aid == "l20a3" else "Versuche: "
+        marke = {"l20a2": "Umfang: 31,42", "l20a3": "Anzahl Pizzen: 4"}.get(aid, "Versuche: ")
         t = next(t for t in p["tests"] if marke in t["expected"])
         eingaben = ", ".join(f"`{x}`" for x in t["input"])
         p["task"] += f"\n\nBeispiel mit den Eingaben {eingaben}:\n\n```ausgabe\n{t['expected']}\n```"

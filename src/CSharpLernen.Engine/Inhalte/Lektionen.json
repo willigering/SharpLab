@@ -5740,7 +5740,7 @@
     },
     {
      "title": "Kreis",
-     "task": "Das Programm liest den Radius eines Kreises ein (Kommazahl) und gibt Umfang und Fläche mit zwei Nachkommastellen aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.",
+     "task": "Das Programm liest den Radius eines Kreises ein (Kommazahl) und gibt Umfang und Fläche mit zwei Nachkommastellen aus. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nBeispiel mit den Eingaben `5`:\n\n```ausgabe\nUmfang: 31,42\nFläche: 78,54\n```",
      "starter": "// Schreib hier deinen Code\n",
      "solution": "double r = double.Parse(Console.ReadLine());\nConsole.WriteLine($\"Umfang: {2 * Math.PI * r:F2}\");\nConsole.WriteLine($\"Fläche: {Math.PI * Math.Pow(r, 2):F2}\");\n",
      "hint": "Du brauchst die Kreiszahl, und die Mathe-Klasse kennt sie schon genau.",

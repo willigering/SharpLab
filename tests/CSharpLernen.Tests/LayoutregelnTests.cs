@@ -33,7 +33,7 @@ public class LayoutregelnTests
     [Fact]
     public void Ausdruecklich_geoeffneter_Bereich_bleibt_auch_wenn_es_eng_ist()
     {
-        var s = Sicht(1024, zuletzt: Layoutregeln.Liste);
+        var s = Sicht(1000, zuletzt: Layoutregeln.Liste);
         Assert.Contains(Layoutregeln.Liste, s);
         Assert.DoesNotContain(Layoutregeln.Nav, s);
     }
