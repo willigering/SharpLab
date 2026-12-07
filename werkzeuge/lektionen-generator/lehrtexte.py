@@ -42,9 +42,13 @@ def korrekturen(lektionen):
     a["tests"] = a["tests"] + [{"input": ["abc", "fertig"], "expected": "Ungültig: abc\nKeine gültige Zahl eingegeben."}]
     assert a["hint"].endswith("brauchst du beide.")
     a["hint"] = a["hint"][:-1] + ", und ohne eine einzige gültige Zahl darf nicht geteilt werden."
-    p = next(a for a in lektionen["l20"]["exercises"] if a["id"] == "l20a3")
-    t = next(t for t in p["tests"] if t["expected"] == "Anzahl Pizzen: 4")
-    p["task"] += f"\n\nBeispiel mit der Eingabe `{t['input'][0]}`:\n\n```ausgabe\n{t['expected']}\n```"
+    # Beispiele, die früher als Pfeilschreibweise im Text standen und die Ausgabeform zeigen.
+    for lid, aid in (("l20", "l20a3"), ("l26", "l26a2"), ("l26", "l26a3")):
+        p = next(a for a in lektionen[lid]["exercises"] if a["id"] == aid)
+        marke = "Anzahl Pizzen: 4" if aid == "l20a3" else "Versuche: "
+        t = next(t for t in p["tests"] if marke in t["expected"])
+        eingaben = ", ".join(f"`{x}`" for x in t["input"])
+        p["task"] += f"\n\nBeispiel mit den Eingaben {eingaben}:\n\n```ausgabe\n{t['expected']}\n```"
     q = next(q for q in lektionen["l10"]["quiz"] if q["question"] == "Womit endet jeder case-Block?")
     q["question"] = "Womit beendest du normalerweise einen case-Zweig, der Befehle enthält?"
     q["explanation"] = ("Meist mit break. Auch ein anderer Sprung wie return beendet den Zweig. Nur ein case ohne eigene Befehle "

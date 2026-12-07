@@ -5775,7 +5775,7 @@
     },
     {
      "title": "Pizza-Rechner",
-     "task": "Jede Person isst drei Stücke Pizza, eine Pizza hat 8 Stücke. Das Programm liest die Anzahl der Personen ein und gibt aus, wie viele Pizzen bestellt werden müssen (es darf nichts fehlen, es wird also aufgerundet). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nBeispiel mit der Eingabe `10`:\n\n```ausgabe\nAnzahl Pizzen: 4\n```",
+     "task": "Jede Person isst drei Stücke Pizza, eine Pizza hat 8 Stücke. Das Programm liest die Anzahl der Personen ein und gibt aus, wie viele Pizzen bestellt werden müssen (es darf nichts fehlen, es wird also aufgerundet). Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nBeispiel mit den Eingaben `10`:\n\n```ausgabe\nAnzahl Pizzen: 4\n```",
      "starter": "// Schreib hier deinen Code\n",
      "solution": "int personen = int.Parse(Console.ReadLine());\nint stuecke = personen * 3;\nint pizzen = (int)Math.Ceiling(stuecke / 8.0);\nConsole.WriteLine($\"Anzahl Pizzen: {pizzen}\");\n",
      "hint": "Wenn die Division nicht aufgeht, brauchst du eine volle Pizza mehr. Dafür gibt es eine Methode.",
@@ -7479,7 +7479,7 @@
     },
     {
      "title": "Raten bis zum Treffer",
-     "task": "Die geheime Zahl ist wieder `37`. Das Programm liest so lange Tipps ein, bis sie stimmt. Nach jedem falschen Tipp sagt es `Zu klein!` oder `Zu groß!`. Am Ende nennt es die Anzahl der Versuche. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.",
+     "task": "Die geheime Zahl ist wieder `37`. Das Programm liest so lange Tipps ein, bis sie stimmt. Nach jedem falschen Tipp sagt es `Zu klein!` oder `Zu groß!`. Am Ende nennt es die Anzahl der Versuche. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nBeispiel mit den Eingaben `50`, `25`, `37`:\n\n```ausgabe\nZu groß!\nZu klein!\nRichtig! Versuche: 3\n```",
      "starter": "// Schreib hier deinen Code\n",
      "solution": "int geheim = 37;\nint versuche = 0;\nint tipp = 0;\nwhile (tipp != geheim)\n{\n    tipp = int.Parse(Console.ReadLine());\n    versuche++;\n    if (tipp < geheim)\n        Console.WriteLine(\"Zu klein!\");\n    else if (tipp > geheim)\n        Console.WriteLine(\"Zu groß!\");\n}\nConsole.WriteLine($\"Richtig! Versuche: {versuche}\");\n",
      "hint": "Ein Zähler zählt mit, die Schleife läuft bis zum Treffer.",
@@ -7505,7 +7505,7 @@
     },
     {
      "title": "Mit Schutz und Limit",
-     "task": "Wie vorher, aber robuster: Ist der Tipp keine Zahl, gibt das Programm `Das ist keine Zahl!` aus. Das zählt nicht als Versuch. Nach 5 Versuchen ohne Treffer endet das Spiel mit `Verloren! Die Zahl war 37.`. Beim Treffer: `Richtig! Versuche: …`. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.",
+     "task": "Wie vorher, aber robuster: Ist der Tipp keine Zahl, gibt das Programm `Das ist keine Zahl!` aus. Das zählt nicht als Versuch. Nach 5 Versuchen ohne Treffer endet das Spiel mit `Verloren! Die Zahl war 37.`. Beim Treffer: `Richtig! Versuche: …`. Eine Frage vor der Eingabe (z. B. „Zahl:“) ist erlaubt.\n\nBeispiel mit den Eingaben `50`, `abc`, `37`:\n\n```ausgabe\nZu groß!\nDas ist keine Zahl!\nRichtig! Versuche: 2\n```",
      "starter": "// Schreib hier deinen Code\n",
      "solution": "int geheim = 37;\nint versuche = 0;\nconst int maxVersuche = 5;\nbool gewonnen = false;\n\nwhile (versuche < maxVersuche && !gewonnen)\n{\n    if (!int.TryParse(Console.ReadLine(), out int tipp))\n    {\n        Console.WriteLine(\"Das ist keine Zahl!\");\n        continue;\n    }\n    versuche++;\n    if (tipp < geheim) Console.WriteLine(\"Zu klein!\");\n    else if (tipp > geheim) Console.WriteLine(\"Zu groß!\");\n    else gewonnen = true;\n}\n\nif (gewonnen)\n    Console.WriteLine($\"Richtig! Versuche: {versuche}\");\nelse\n    Console.WriteLine($\"Verloren! Die Zahl war {geheim}.\");\n",
      "hint": "Die Schleife muss zwei Dinge beachten: einen Treffer und das Versuchslimit.",
