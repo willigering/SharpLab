@@ -66,6 +66,7 @@ public class ReviewAbnahmeTests
         ["l24a3"] = "vorgegebene Klasse und Liste, die befüllt wird",
         ["l27a3"] = "vorgegebene Klasse und Liste",
         ["l27a2"] = "Fortsetzung von l27a1",
+        ["l28a6"] = "Reparatur-Übung: das fehlerhafte Programm ist das Material",
     };
 
     /// <summary>Zeilen ohne Kommentare und ohne Leerraum; reine Klammerzeilen zählen nicht.</summary>
@@ -109,15 +110,15 @@ public class ReviewAbnahmeTests
             var a = A(id);
             Assert.NotEqual(StandardStartcode, a.Startcode.Trim());
         }
-        Assert.True(StartcodeMaterial.Count <= 25, "Die Ausnahmeliste soll kurz bleiben");
+        Assert.True(StartcodeMaterial.Count <= 26, "Die Ausnahmeliste soll kurz bleiben");
     }
 
     [Fact]
     public void Json_ist_valide_und_laedt()
     {
         using var _ = System.Text.Json.JsonDocument.Parse(Json);
-        Assert.Equal(27, Kurs.Lektionen.Count);
-        Assert.Equal(216, Alle.Count());
+        Assert.Equal(28, Kurs.Lektionen.Count);
+        Assert.Equal(224, Alle.Count());
         Assert.All(Kurs.Lektionen, l => Assert.Equal(8, l.Aufgaben.Count));
     }
 

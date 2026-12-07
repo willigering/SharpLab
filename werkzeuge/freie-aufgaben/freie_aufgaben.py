@@ -11,7 +11,7 @@ Regeln (wie bei den Lektionen, geprüft von den Tests):
 - Ausgaben mit Bezeichnung („Summe: 23“ statt „23“), damit der nachsichtige Vergleich nicht über
   Zeilenenden stolpert. Kommazahlen erscheinen deutsch formatiert (15,0), weil die App mit de-DE prüft.
 """
-import json, os, textwrap
+import json, os, sys, textwrap
 
 def c(s):
     """Code-Block: Einrückung entfernen, mit genau einem Zeilenumbruch enden."""
@@ -1396,6 +1396,13 @@ katalog = {
 }
 
 if __name__ == "__main__":
+    # Dieselben Regeln wie im Lernpfad: keine Pfeilschreibweise (die App zeigt die echten Testdaten),
+    # übrige Blöcke sind Programmausgabe.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lektionen-generator"))
+    from lehrtexte import als_ausgabe, ohne_pfeile
+    for stufe in katalog["levels"]:
+        for aufgabe in stufe["exercises"]:
+            aufgabe["task"] = als_ausgabe(ohne_pfeile(aufgabe["task"]))
     ziel = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "CSharpLernen.Engine", "Inhalte", "FreieAufgaben.json")
     with open(os.path.normpath(ziel), "w", encoding="utf-8", newline="\n") as f:
         json.dump(katalog, f, ensure_ascii=False, indent=1)

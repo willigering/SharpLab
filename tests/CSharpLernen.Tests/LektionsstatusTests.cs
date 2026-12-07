@@ -52,7 +52,7 @@ public class LektionsstatusTests
     [Fact]
     public void Alter_Fortschritt_bleibt_gueltig()
     {
-        foreach (var l in Kurs.Lektionen)
+        foreach (var l in Kurs.Lektionen.Where(x => Lektionsstatus.AlteAnzahl.ContainsKey(x.Id)))
         {
             int alt = Lektionsstatus.AlteAnzahl[l.Id];
             Assert.InRange(alt, 3, 4);

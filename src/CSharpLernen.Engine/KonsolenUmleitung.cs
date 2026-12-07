@@ -35,6 +35,8 @@ internal sealed class AusgabeSchreiber : TextWriter
 
     public bool LimitErreicht { get; private set; }
     public override Encoding Encoding => Encoding.UTF8;
+    /// <summary>Console.SetOut merkt sich diese Angabe: Kommazahlen erscheinen auch auf nicht-deutschem Windows mit Komma, passend zur Eingabe.</summary>
+    public override IFormatProvider FormatProvider => CodeAusfuehrer.Deutsch;
 
     public override void Write(char value) => Write(value.ToString());
     public override void Write(char[] buffer, int index, int count) => Write(new string(buffer, index, count));
