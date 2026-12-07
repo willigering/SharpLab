@@ -179,7 +179,7 @@ X("l06a5", "Das Programm liest einen Namen und eine Stadt ein (in dieser Reihenf
   "Zwei Eingaben, zwei Variablen. Beide sind Text, du musst nichts umwandeln.")
 X("l06a6", "Das Programm liest ein Alter in Jahren ein und schätzt, wie viele Tage das sind (ein Jahr hat 365 Tage). " + FRAGE + "\n\n" + B(("12", "Du bist ungefähr 4380 Tage alt."), ("30", "Du bist ungefähr 10950 Tage alt.")),
   "Erst umwandeln, dann rechnen.")
-X("l06a7", "Das Programm liest Breite und Höhe eines Rechtecks ein (ganze Zahlen, in dieser Reihenfolge) und gibt Fläche und Umfang aus. " + FRAGE + "\n\n" + B(("6 und 4", "Fläche: 24 / Umfang: 20 (zwei Zeilen)"), ("3 und 3", "Fläche: 9 / Umfang: 12 (zwei Zeilen)")),
+X("l06a7", "Das Programm liest zuerst die Breite und danach die Höhe eines Rechtecks ein (je eine ganze Zahl). Gib anschließend genau zwei Ergebniszeilen aus: In der ersten steht „Fläche: “ mit der berechneten Fläche, in der zweiten „Umfang: “ mit dem berechneten Umfang. " + FRAGE,
   "Zwei Eingaben, zwei Ergebnisse. Du kannst sie direkt im Text berechnen.")
 X("l06a8", "Das Programm liest die getankten Liter und den Preis pro Liter ein (beides Kommazahlen, in dieser Reihenfolge) und gibt die Kosten mit zwei Nachkommastellen aus. " + FRAGE + "\n\n" + B(("40 und 1,85", "Tanken kostet 74,00 Euro."), ("12,5 und 2", "Tanken kostet 25,00 Euro.")),
   "Beide Eingaben sind Kommazahlen.")
