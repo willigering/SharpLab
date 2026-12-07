@@ -52,6 +52,8 @@ public partial class MainWindow : Window
     string seite = "lernpfad";
     CodeNotizenSeite notizSeite;
 
+    Fensteraufteilung aufteilung;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -85,6 +87,16 @@ public partial class MainWindow : Window
             UpdateBeimStartEinrichten();
         };
         PreviewKeyDown += Tasten;
+        aufteilung = new Fensteraufteilung(new Fensteraufteilung.Teile
+        {
+            Fenster = this, Haupt = HauptRaster, Wurzel = Wurzel,
+            Nav = NavSpalte, Liste = LernpfadSpalte, Lektion = LektionSpalte, Seiten = SeitenSpalte, Arbeit = Arbeitsbereich,
+            ArbeitTeiler = ArbeitsbereichTeiler, ArbeitRaster = ArbeitRaster, EditorFlaeche = EditorFlaeche,
+            AusgabeTeiler = AusgabeTeiler, UntenRaster = UntenRaster, AusgabeFlaeche = AusgabeFlaeche,
+            Datei = System.IO.Path.Combine(Speicherort.StandardOrdner, "layout.json"),
+        });
+        foreach (var reiter in new[] { TabAusgabe, TabFehler, TabLog, TabEingabe })
+            reiter.Click += (_, _) => aufteilung.ZeigeAusgabe();
         Closing += (_, e) =>
         {
             if (notizSeite?.EntwurfAbschliessen() == false)
@@ -529,6 +541,7 @@ public partial class MainWindow : Window
         var eingaben = VorabEingaben();
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
+        aufteilung?.ZeigeAusgabe();
         Status("⏳ Kompiliere …", "TextMittel");
         LogZeile($"Kompiliere {CodeAusfuehrer.Dateiname} ({Editor.Document.LineCount} Zeilen) · C# 14 · .NET 10 · implizite usings: System, System.Collections.Generic, System.IO, System.Linq, …");
         if (eingaben.Count > 0) LogZeile($"Vorab-Eingaben: {eingaben.Count} Zeile(n)");
@@ -574,6 +587,7 @@ public partial class MainWindow : Window
         {
             AusgabeFlush();
             TabAusgabe.IsChecked = true;
+            aufteilung?.ZeigeAusgabe();
             EingabeZeile.Visibility = Visibility.Visible;
             Status("⌨ Dein Programm wartet auf eine Eingabe (Console.ReadLine) – tippe sie unten ein und drück Enter.", "Akzent");
             InteraktivBox.Focus();

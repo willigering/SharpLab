@@ -4,7 +4,7 @@
         xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit"
         xmlns:local="clr-namespace:CSharpLernen"
         Title="SharpLab – Der interaktive C#-Trainer"
-        Width="1640" Height="960" MinWidth="1180" MinHeight="680"
+        Width="1640" Height="960" MinWidth="820" MinHeight="460"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource Hintergrund}"
         Foreground="{StaticResource TextHell}"
@@ -12,7 +12,7 @@
         Icon="Ressourcen/app.ico">
     <Grid x:Name="Wurzel">
         <local:MatrixRegen x:Name="Regen" />
-        <Grid Margin="12">
+        <Grid x:Name="HauptRaster" Margin="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="226" />
                 <ColumnDefinition Width="280" />
@@ -22,7 +22,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- ============ 1: Navigation ============ -->
-            <Border Grid.Column="0" Style="{StaticResource KartenRahmen}" Background="{DynamicResource Panel}" Margin="0,0,10,0">
+            <Border x:Name="NavSpalte" Grid.Column="0" Style="{StaticResource KartenRahmen}" Background="{DynamicResource Panel}" Margin="0,0,10,0">
                 <Grid Margin="14,18,14,14" x:Name="NavRaster" SizeChanged="NavRaster_SizeChanged">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -199,7 +199,7 @@
 
             <!-- ============ 4: Editor ============ -->
             <Border x:Name="Arbeitsbereich" Grid.Column="4" Style="{StaticResource KartenRahmen}">
-                <Grid>
+                <Grid x:Name="ArbeitRaster">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" MinHeight="140" />
@@ -233,7 +233,7 @@
                         </StackPanel>
                     </Grid>
 
-                    <Border Grid.Row="1" Margin="12,0,12,0" Background="{StaticResource CodeHintergrund}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
+                    <Border x:Name="EditorFlaeche" Grid.Row="1" Margin="12,0,12,0" Background="{StaticResource CodeHintergrund}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
                         <ae:TextEditor x:Name="Editor" Margin="4,6,2,4"
                                        FontFamily="{StaticResource CodeSchrift}" FontSize="13.5"
                                        ShowLineNumbers="True" WordWrap="False"
@@ -242,10 +242,10 @@
                                        HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
                     </Border>
 
-                    <GridSplitter Grid.Row="2" Height="8" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext" Cursor="SizeNS" />
+                    <GridSplitter x:Name="AusgabeTeiler" Grid.Row="2" Height="8" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext" Cursor="SizeNS" />
 
                     <!-- Ausgabe / Fehler / Compiler-Log / Eingabe -->
-                    <Grid Grid.Row="3">
+                    <Grid x:Name="UntenRaster" Grid.Row="3">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
@@ -282,7 +282,7 @@
                         </ComboBox>
                     </Grid>
 
-                    <Border Grid.Row="1" Margin="12,0,12,12" Background="{StaticResource AusgabeRahmen}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
+                    <Border x:Name="AusgabeFlaeche" Grid.Row="1" Margin="12,0,12,12" Background="{StaticResource AusgabeRahmen}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
