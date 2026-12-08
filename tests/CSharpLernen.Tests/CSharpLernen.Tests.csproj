@@ -17,6 +17,7 @@
   <ItemGroup>
     <!-- Fortschritt.cs hängt nicht von WPF ab: direkt mitkompilieren, um das Laden alter Dateien zu testen. -->
     <Compile Include="..\..\src\CSharpLernen\Fortschritt.cs" Link="App\Fortschritt.cs" />
+    <Compile Include="..\..\src\CSharpLernen\GlobalerLernstand.cs" Link="App\GlobalerLernstand.cs" />
     <Compile Include="..\..\src\CSharpLernen\Speicherort.cs" Link="App\Speicherort.cs" />
   </ItemGroup>
 </Project>

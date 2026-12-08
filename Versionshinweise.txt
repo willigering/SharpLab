@@ -1,3 +1,7 @@
+SharpLab 1.0.29
+
+- Übernimmt den globalen Lernstand-Ordner aus der DEV Suite beim Start. Vorhandene Lernstände werden bei einem leeren Ziel kopiert.
+
 SharpLab 1.0.28
 
 - Neu: Menü, Kursliste, Aufgabe, Editor und Ausgabe lassen sich einzeln aus- und einblenden und in der Größe ziehen. Dazu Fokusansicht (F11), Zurücksetzen (Strg+0) und Strg+1 bis Strg+5. Die Aufteilung bleibt nach dem Neustart erhalten, auch kleine Bildschirme werden berücksichtigt.
