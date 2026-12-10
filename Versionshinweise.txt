@@ -1,3 +1,7 @@
+SharpLab 1.0.33
+
+- Das versteckte Extra reagiert jetzt im ganzen Programmfenster, auch im Editor.
+
 SharpLab 1.0.32
 
 - Das versteckte Extra reagiert jetzt nach einem Klick auf jede Stelle der Konsole.
