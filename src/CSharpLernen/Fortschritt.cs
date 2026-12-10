@@ -1,5 +1,6 @@
 ﻿#nullable disable
 using System.IO;
+using CSharpLernen.Engine;
 using DevSuite.Speicherung;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -53,6 +54,7 @@ public sealed class Fortschritt
     /// <summary>Erledigte freie Aufgaben (Reiter „Freie Aufgaben“). Getrennt von <see cref="GeloesteAufgaben"/>,
     /// damit Lektionsfortschritt und Erfolge unverändert bleiben. Erledigt bleibt erledigt, auch beim Wiederholen.</summary>
     public HashSet<string> ErledigteFreieAufgaben { get; set; } = new();
+    public Dictionary<string, List<Aufgabe>> ImportierteAufgaben { get; set; } = new();
     /// <summary>Zuletzt geöffnete freie Aufgabe – beim nächsten Öffnen des Reiters geht es dort weiter.</summary>
     public string LetzteFreieAufgabe { get; set; }
 
@@ -219,6 +221,9 @@ public sealed class Fortschritt
         GeloesteAufgaben = Ohne(GeloesteAufgaben);
         GeleseneLektionen = Ohne(GeleseneLektionen);
         ErledigteFreieAufgaben = Ohne(ErledigteFreieAufgaben);
+        ImportierteAufgaben = ImportierteAufgaben == null ? new() : ImportierteAufgaben
+            .Where(kv => kv.Value != null)
+            .ToDictionary(kv => kv.Key, kv => kv.Value.Where(a => a != null).ToList());
         if (string.IsNullOrWhiteSpace(LetzteFreieAufgabe)) LetzteFreieAufgabe = null;
         Code = Code == null ? new() : Code.Where(kv => !string.IsNullOrWhiteSpace(kv.Key) && kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value);
         EigeneProjekte = EigeneProjekte == null ? new() : EigeneProjekte
@@ -247,6 +252,8 @@ public sealed class Fortschritt
     static double Zahl(double wert, double min, double max, double standard) =>
         double.IsNaN(wert) || double.IsInfinity(wert) || wert < min || wert > max ? standard : wert;
 
+    internal void SpeichereLernstand() => Speicherort.AtomarSchreiben(Datei, LernstandJson());
+
     /// <summary>Speichert Einstellungen lokal und den Lernstand am gewählten Ort – beides atomar (Temp-Datei + Replace).</summary>
     public void Speichern()
     {
@@ -254,7 +261,7 @@ public sealed class Fortschritt
         catch (Exception ex) { Protokoll(ex, "Einstellungen speichern"); }
         try
         {
-            Speicherort.AtomarSchreiben(Datei, LernstandJson());
+            SpeichereLernstand();
         }
         catch (Exception ex)
         {
