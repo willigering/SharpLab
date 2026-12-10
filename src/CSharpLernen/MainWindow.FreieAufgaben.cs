@@ -1,7 +1,10 @@
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using CSharpLernen.Engine;
+using Microsoft.Win32;
 
 namespace CSharpLernen;
 
@@ -25,7 +28,13 @@ public partial class MainWindow
         get
         {
             if (freieKatalog != null) return freieKatalog;
-            try { freieKatalog = FreieAufgabenLader.Laden(); }
+            try
+            {
+                freieKatalog = FreieAufgabenLader.Laden();
+                foreach (var stufe in freieKatalog.Stufen)
+                    if (fortschritt.ImportierteAufgaben.TryGetValue(stufe.Id, out var aufgaben))
+                        stufe.Aufgaben.AddRange(aufgaben);
+            }
             catch (Exception ex)
             {
                 Fortschritt.Protokoll(ex, "Freie Aufgaben laden");
@@ -64,6 +73,7 @@ public partial class MainWindow
         if (freieAufgabe == null || !freieStufe.Aufgaben.Contains(freieAufgabe))
             freieAufgabe = FreieAufgabenStatus.Start(freieStufe, fortschritt.ErledigteFreieAufgaben);
 
+        SeitenInhalt.Children.Add(Abstand(Ui.Knopf("Aufgaben importieren", async (_, _) => await AufgabenImportieren(), false, "\uE8B5")));
         SeitenInhalt.Children.Add(StufenAuswahl(katalog));
 
         freiRaster = new Grid();
@@ -79,6 +89,72 @@ public partial class MainWindow
         freiRaster.SizeChanged += (_, e) => { if (e.WidthChanged) FreiAnordnen(); };
         SeitenInhalt.Children.Add(freiRaster);
         FreiAnordnen();
+    }
+
+    async Task AufgabenImportieren()
+    {
+        var dialog = new OpenFileDialog { Filter = "JSON-Aufgaben (*.json)|*.json", Title = "Aufgaben importieren" };
+        if (dialog.ShowDialog(this) != true) return;
+
+        try
+        {
+            var katalog = FreieAufgaben;
+            using var datei = File.OpenRead(dialog.FileName);
+            if (datei.Length > FreieAufgabenImport.MaximaleDateigroesse)
+                throw new InvalidDataException("Die Aufgabendatei darf höchstens 1 MB groß sein.");
+            using var leser = new StreamReader(datei);
+            var paket = FreieAufgabenImport.Lesen(leser.ReadToEnd(), katalog.Stufen.Select(s => s.Id));
+            var bekannteIds = katalog.Alle.Select(a => a.Id).ToHashSet(StringComparer.Ordinal);
+            var bisher = fortschritt.ImportierteAufgaben;
+            var neu = bisher.ToDictionary(kv => kv.Key, kv => kv.Value.ToList());
+            Aufgabe erste = null;
+            int anzahl = 0;
+            foreach (var stufe in paket.Stufen)
+            {
+                foreach (var aufgabe in stufe.Aufgaben)
+                {
+                    if (!bekannteIds.Add(aufgabe.Id)) continue;
+                    if (!neu.TryGetValue(stufe.Id, out var liste))
+                        neu[stufe.Id] = liste = new List<Aufgabe>();
+                    liste.Add(aufgabe);
+                    erste ??= aufgabe;
+                    anzahl++;
+                }
+            }
+
+            if (erste == null)
+            {
+                Toast("Bereits importiert", "Die Aufgaben aus dieser Datei sind schon vorhanden.", "\uE7C1", "Akzent");
+                return;
+            }
+
+            SpeichereEditor();
+            var letzte = fortschritt.LetzteFreieAufgabe;
+            fortschritt.ImportierteAufgaben = neu;
+            fortschritt.LetzteFreieAufgabe = erste.Id;
+            try { fortschritt.SpeichereLernstand(); }
+            catch
+            {
+                fortschritt.ImportierteAufgaben = bisher;
+                fortschritt.LetzteFreieAufgabe = letzte;
+                throw;
+            }
+
+            freieKatalog = null;
+            freieStufe = null;
+            freieAufgabe = null;
+            BaueSeite("freie");
+            string meldung = anzahl == 1 ? "Eine neue Aufgabe ist verfügbar." : $"{anzahl} neue Aufgaben sind verfügbar.";
+            int uebersprungen = paket.Alle.Count() - anzahl;
+            if (uebersprungen > 0) meldung += $" Bereits vorhanden: {uebersprungen}.";
+            Toast("Import abgeschlossen", meldung, "\uE7C1", "Gruen");
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or JsonException)
+        {
+            Fortschritt.Protokoll(ex, "Aufgaben importieren");
+            string meldung = ex is JsonException ? "Die Datei enthält kein gültiges Aufgaben-JSON." : ex.Message;
+            await DialogService.ShowAsync("Import fehlgeschlagen", meldung, DialogKind.Warnung, "OK");
+        }
     }
 
     /// <summary>Breit: Liste links, Aufgabe rechts. Schmal: untereinander, damit nichts gequetscht wird.</summary>

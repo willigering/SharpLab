@@ -33,7 +33,7 @@ public static class AufgabenPruefer
         // Stimmt die Ausgabe, gilt die Aufgabe als gelöst, auch wenn der Code anders geschrieben ist.
         string ohneKommentare = OhneKommentare(code);
         var fehlend = aufgabe.Anforderungen
-            .Where(a => !Regex.IsMatch(a.MitKommentaren ? code : ohneKommentare, a.Muster))
+            .Where(a => !AnforderungErfuellt(a, a.MitKommentaren ? code : ohneKommentare))
             .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
         if (fehlend.Count == 0 || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
 
@@ -55,6 +55,12 @@ public static class AufgabenPruefer
             TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
             Details = r.Details + "\n\nHinweis zum Code:\n" + liste,
         };
+    }
+
+    static bool AnforderungErfuellt(Anforderung anforderung, string code)
+    {
+        try { return Regex.IsMatch(code, anforderung.Muster, RegexOptions.None, TimeSpan.FromMilliseconds(100)); }
+        catch (RegexMatchTimeoutException) { return false; }
     }
 
     /// <summary>

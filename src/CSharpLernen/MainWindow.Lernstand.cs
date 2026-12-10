@@ -169,6 +169,9 @@ public partial class MainWindow
         if (art == Speicherort.Wechselart.VorhandenenUebernehmen && dort != null)
         {
             fortschritt.UebernimmLernstand(dort);
+            freieKatalog = null;
+            freieStufe = null;
+            freieAufgabe = null;
             bekannteErfolge = Erfolge.Erreicht(fortschritt, kurs);
             editorSchluessel = null;
             editorGeaendert = false;
