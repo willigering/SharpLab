@@ -1,3 +1,7 @@
+SharpLab 1.0.32
+
+- Das versteckte Extra reagiert jetzt nach einem Klick auf jede Stelle der Konsole.
+
 SharpLab 1.0.31
 
 - Neues verstecktes Extra: ein Code-Chat, der Code und Konsole auswertet.
