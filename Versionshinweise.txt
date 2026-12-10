@@ -1,3 +1,8 @@
+SharpLab 1.0.30
+
+- Importiert eigene JSON-Übungen unter „Freie Aufgaben → Aufgaben importieren“. Die Aufgaben bleiben zusammen mit deinem Lernstand gespeichert. Bereits vorhandene Aufgaben werden übersprungen.
+- Importierte Übungen unterstützen den Editor, Tipps, Musterlösungen und die automatische Prüfung mit F6.
+
 SharpLab 1.0.29
 
 - Übernimmt den globalen Lernstand-Ordner aus der DEV Suite beim Start. Vorhandene Lernstände werden bei einem leeren Ziel kopiert.
