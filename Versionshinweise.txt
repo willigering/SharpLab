@@ -1,3 +1,7 @@
+SharpLab 1.0.31
+
+- Neues verstecktes Extra: ein Code-Chat, der Code und Konsole auswertet.
+
 SharpLab 1.0.30
 
 - Importiert eigene JSON-Übungen unter „Freie Aufgaben → Aufgaben importieren“. Die Aufgaben bleiben zusammen mit deinem Lernstand gespeichert. Bereits vorhandene Aufgaben werden übersprungen.
