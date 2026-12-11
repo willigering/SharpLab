@@ -1,3 +1,7 @@
+SharpLab <Version>1.0.34</Version>
+
+- Die Beispiele sind aus den Aufgaben entfernt.
+
 SharpLab 1.0.33
 
 - Das versteckte Extra reagiert jetzt im ganzen Programmfenster, auch im Editor.
