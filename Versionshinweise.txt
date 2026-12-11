@@ -1,4 +1,10 @@
-SharpLab <Version>1.0.34</Version>
+SharpLab <Version>1.0.35</Version>
+
+- Neue Aufteilung: Das Menü ist standardmäßig eine schmale Symbolleiste, der Arbeitsbereich mit Editor und Ausgabe wird breiter.
+- Die Lektionsliste ist ausgeblendet und öffnet sich über „Lektionen“ in der Aufgabe, nach der Auswahl schließt sie wieder.
+- Die Aufgabenspalte ist schmaler, die Ausführen-Leiste kompakter. Ältere gespeicherte Aufteilungen werden einmal auf die neue Standardaufteilung gesetzt.
+
+SharpLab 1.0.34
 
 - Die Beispiele sind aus den Aufgaben entfernt.
 
