@@ -18,7 +18,7 @@ public class AufgabenAnsichtTests
         Assert.Contains(ansicht.Beispiele, b => b.Eingabe == "(leere Zeile)" && b.Ausgabe == "Ungültige Eingabe");
         Assert.Contains(ansicht.Pflicht, z => z.Contains("Testfällen"));
         Assert.Contains(ansicht.Pflicht, z => z.Contains("Zahl:"));
-        Assert.Contains(ansicht.Pflicht, z => z.Contains("sichere Methode"));
+        Assert.Contains(ansicht.Pflicht, z => z.Contains("sicheren Methode"));
     }
 
     [Fact]
