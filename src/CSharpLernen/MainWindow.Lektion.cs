@@ -361,13 +361,20 @@ public partial class MainWindow
         var loesungHost = new StackPanel();
         var tippRahmen = Einklappbar("Tipp", tippHost);
         var loesungRahmen = Einklappbar("Musterlösung", loesungHost);
+        string[] tippStufen = string.IsNullOrWhiteSpace(aufgabe.Tipp)
+            ? new[] { "Lies die Aufgabe nochmal genau und vergleiche deine Ausgabe Zeichen für Zeichen mit der erwarteten – auch Leerzeichen und Satzzeichen zählen. Schau dir auch das Beispiel im Reiter „Theorie“ an." }
+            : aufgabe.Tipp.Split(new[] { "\n---\n" }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        int tippGezeigt = 0;
         leiste.Children.Add(Ui.Knopf("Tipp", (_, _) =>
         {
+            // Gestufte Tipps: jeder Klick zeigt den nächsten, bereits gezeigte bleiben stehen.
+            if (tippGezeigt < tippStufen.Length) tippGezeigt++;
             tippHost.Children.Clear();
-            string tipp = string.IsNullOrWhiteSpace(aufgabe.Tipp)
-                ? "Lies die Aufgabe nochmal genau und vergleiche deine Ausgabe Zeichen für Zeichen mit der erwarteten – auch Leerzeichen und Satzzeichen zählen. Schau dir auch das Beispiel im Reiter „Theorie“ an."
-                : aufgabe.Tipp;
-            tippHost.Children.Add(Ui.Hinweis("Tipp", tipp, "Gelb", "\uEA80"));
+            for (int i = 0; i < tippGezeigt; i++)
+            {
+                string kopf = tippStufen.Length > 1 ? $"Tipp {i + 1} von {tippStufen.Length}" : "Tipp";
+                tippHost.Children.Add(Ui.Hinweis(kopf, tippStufen[i], "Gelb", "\uEA80"));
+            }
             Umschalten(tippRahmen);
         }, false, "\uEA80"));
         leiste.Children.Add(Ui.Knopf("Lösung zeigen", async (_, _) =>

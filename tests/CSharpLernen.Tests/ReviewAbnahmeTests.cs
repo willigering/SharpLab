@@ -117,8 +117,8 @@ public class ReviewAbnahmeTests
     public void Json_ist_valide_und_laedt()
     {
         using var _ = System.Text.Json.JsonDocument.Parse(Json);
-        Assert.Equal(28, Kurs.Lektionen.Count);
-        Assert.Equal(224, Alle.Count());
+        Assert.Equal(29, Kurs.Lektionen.Count);
+        Assert.Equal(232, Alle.Count());
         Assert.All(Kurs.Lektionen, l => Assert.Equal(8, l.Aufgaben.Count));
     }
 

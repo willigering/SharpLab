@@ -1,3 +1,11 @@
+SharpLab 1.0.38
+
+- Programme laufen jetzt in einem eigenen Prozess. „Ausführen“ und „Aufgabe prüfen“ können eine Endlosschleife oder ein blockierendes Programm hart beenden; das nächste Ausführen funktioniert danach normal. Eingabe, Ausgabe, Fehlermeldungen und Zeilennummern bleiben wie gewohnt.
+- Neue Aufgabenansicht: „Deine Aufgabe“, „Beispiele“ mit Eingabe und Ausgabe vor dem ersten Lauf und „Das wird geprüft“ mit Pflichtteilen und Empfehlungen. Tipp und Musterlösung sind einklappbar. Importierte ältere Aufgaben zeigen weiter ihren vollen Text.
+- Nach „Prüfen“ trennt SharpLab „Ausgabetests bestanden“ und „Lernziel erfüllt“. Stimmt die Ausgabe, fehlt aber die geforderte Methode oder TryParse, steht das klar dabei. Bei einem falschen Test siehst du Eingabe, erwartete und tatsächliche Ausgabe.
+- Neue Lektion „Projekt: Ticket erfassen“ (Stufe Projekte, 8 Aufgaben): sicher einlesen mit TryParse, eigene Methoden mit Rückgabewert, Klasse Ticket in einer Liste, Filtern nach Priorität und eine Übertragungsaufgabe. Tipps kommen in Stufen („Tipp 1 von 3“).
+- Aufgaben-IDs, gespeicherte Lösungen und Lernstand bleiben unverändert.
+
 SharpLab 1.0.37
 
 - Die Dreiecke zum Ein- und Ausklappen sitzen jetzt ganz innerhalb ihres Bereichs: nichts wird mehr abgeschnitten, und sie überdecken sich nicht mehr. Menü, Kursliste und Aufgabe haben jeweils eine eigene Höhe am Rand.

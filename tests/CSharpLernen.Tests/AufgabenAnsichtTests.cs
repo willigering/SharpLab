@@ -110,4 +110,35 @@ public class AufgabenAnsichtTests
             Assert.NotEmpty(ansicht.Pflicht);
         }
     }
+
+    [Fact]
+    public async Task TicketProjekt_Loesungen_bestehen_und_feste_Ausgabe_nicht()
+    {
+        foreach (var id in new[] { "l29a1", "l29a2", "l29a3", "l29a4", "l29a5", "l29a6", "l29a7", "l29a8" })
+        {
+            var aufgabe = Finde(id);
+            var r = await AufgabenPruefer.PruefenAsync(aufgabe, aufgabe.Loesung);
+            Assert.True(r.Bestanden, id + ": " + r.Details);
+            Assert.False((await AufgabenPruefer.PruefenAsync(aufgabe, "Console.WriteLine(\"fest\");")).Bestanden, id);
+        }
+    }
+
+    [Fact]
+    public async Task TicketProjekt_Ausgabe_richtig_aber_Methode_fehlt()
+    {
+        var aufgabe = Finde("l29a4");
+        const string ohneMethode = "string e = Console.ReadLine();\nif (!int.TryParse(e, out int z)) Console.WriteLine(\"Keine Zahl\");\nelse if (z >= 1 && z <= 3) Console.WriteLine($\"Priorität {z} ist gültig\");\nelse Console.WriteLine($\"Priorität {z} ist ungültig\");";
+        var r = await AufgabenPruefer.PruefenAsync(aufgabe, ohneMethode);
+        Assert.False(r.Bestanden);
+        Assert.True(r.AusgabeBestanden);
+        Assert.False(r.LernzielErfuellt);
+        Assert.Contains("Alle Ausgabetests bestanden", r.Details);
+    }
+
+    [Fact]
+    public void TicketProjekt_hat_gestufte_Tipps()
+    {
+        foreach (var a in Kurs.Lektionen.Single(l => l.Id == "l29").Aufgaben)
+            Assert.True(a.Tipp.Split("\n---\n").Length >= 3, a.Id);
+    }
 }
