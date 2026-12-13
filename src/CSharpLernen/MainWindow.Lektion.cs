@@ -338,7 +338,7 @@ public partial class MainWindow
             });
         LektionInhalt.Children.Add(kopf);
 
-        Ui.Markdown(LektionInhalt, aufgabe.Aufgabentext, null);
+        AufgabeAnsichtBauen(LektionInhalt, aufgabe);
         KiErklaerBereichAnhaengen(LektionInhalt, aufgabe);
 
         var ersteEingabe = aufgabe.Tests.FirstOrDefault()?.Eingabe;
@@ -359,17 +359,27 @@ public partial class MainWindow
         leiste.Children.Add(Ui.Knopf("Prüfen (F6)", (_, _) => _ = Pruefen(), !geloest, "\uE73E"));
         var tippHost = new StackPanel();
         var loesungHost = new StackPanel();
+        var tippRahmen = Einklappbar("Tipp", tippHost);
+        var loesungRahmen = Einklappbar("Musterlösung", loesungHost);
+        string[] tippStufen = string.IsNullOrWhiteSpace(aufgabe.Tipp)
+            ? new[] { "Lies die Aufgabe nochmal genau und vergleiche deine Ausgabe Zeichen für Zeichen mit der erwarteten – auch Leerzeichen und Satzzeichen zählen. Schau dir auch das Beispiel im Reiter „Theorie“ an." }
+            : aufgabe.Tipp.Split(new[] { "\n---\n" }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        int tippGezeigt = 0;
         leiste.Children.Add(Ui.Knopf("Tipp", (_, _) =>
         {
+            // Gestufte Tipps: jeder Klick zeigt den nächsten, bereits gezeigte bleiben stehen.
+            if (tippGezeigt < tippStufen.Length) tippGezeigt++;
             tippHost.Children.Clear();
-            string tipp = string.IsNullOrWhiteSpace(aufgabe.Tipp)
-                ? "Lies die Aufgabe nochmal genau und vergleiche deine Ausgabe Zeichen für Zeichen mit der erwarteten – auch Leerzeichen und Satzzeichen zählen. Schau dir auch das Beispiel im Reiter „Theorie“ an."
-                : aufgabe.Tipp;
-            tippHost.Children.Add(Ui.Hinweis("Tipp", tipp, "Gelb", "\uEA80"));
+            for (int i = 0; i < tippGezeigt; i++)
+            {
+                string kopf = tippStufen.Length > 1 ? $"Tipp {i + 1} von {tippStufen.Length}" : "Tipp";
+                tippHost.Children.Add(Ui.Hinweis(kopf, tippStufen[i], "Gelb", "\uEA80"));
+            }
+            Umschalten(tippRahmen);
         }, false, "\uEA80"));
         leiste.Children.Add(Ui.Knopf("Lösung zeigen", async (_, _) =>
         {
-            if (loesungHost.Children.Count > 0) return;
+            if (loesungHost.Children.Count > 0) { Umschalten(loesungRahmen); return; }
             if (!IstGeloest(aufgabe) && await DialogService.ShowAsync("Lösung ansehen?",
                     "Willst du dir wirklich schon die Lösung ansehen? Versuch es ruhig erst noch ein bisschen – aus Fehlern lernt man am meisten.",
                     DialogKind.Frage, "Lösung zeigen", "Selbst probieren") != DialogAntwort.Primaer) return;
@@ -377,13 +387,14 @@ public partial class MainWindow
             loesungHost.Children.Add(Ui.Text("Musterlösung", 14.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 6, 0, 4)));
             loesungHost.Children.Add(Ui.Text("Es gibt oft mehrere richtige Lösungen – deine darf anders aussehen!", 11.5, "TextGedimmt", rand: new Thickness(0, 0, 0, 4)));
             loesungHost.Children.Add(Ui.CodeKarte(aufgabe.Loesung, "Lösung", CodeInEditor, "In den Editor übernehmen"));
+            Umschalten(loesungRahmen);
         }, false, "\uE7B3"));
         leiste.Children.Add(NaechsteAufgabeKnopf(aufgabe, geloest));
         LektionInhalt.Children.Add(leiste);
-        LektionInhalt.Children.Add(tippHost);
+        LektionInhalt.Children.Add(tippRahmen);
         pruefErgebnisHost = new StackPanel();
         LektionInhalt.Children.Add(pruefErgebnisHost);
-        LektionInhalt.Children.Add(loesungHost);
+        LektionInhalt.Children.Add(loesungRahmen);
     }
 
     /// <summary>„Nächste Aufgabe“: springt zur folgenden Aufgabe der Lektion; grün, sobald die aktuelle gelöst ist.
@@ -514,6 +525,7 @@ public partial class MainWindow
         if (!string.IsNullOrWhiteSpace(r.Details))
             sp.Children.Add(new TextBlock { Text = r.Details, FontFamily = r.Bestanden ? Ui.UiSchrift : Ui.CodeSchrift, FontSize = 11.5, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap, LineHeight = 18 });
 
+        PruefDetailsAnhaengen(sp, r);
         if (!r.Bestanden && r.ErwarteteAusgabe != null && r.TatsaechlicheAusgabe != null)
         {
             var vergleich = new Grid { Margin = new Thickness(0, 12, 0, 0) };

@@ -3753,8 +3753,9 @@
      ],
      "requirements": [
       {
-       "pattern": "int\\s*\\.\\s*TryParse",
-       "message": "Wandle die Eingabe mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Eingabe mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt.",
+       "mandatory": true
       }
      ],
      "id": "l19a1"
@@ -3791,8 +3792,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse",
-       "message": "Wandle die Eingabe mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Eingabe mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt.",
+       "mandatory": true
       }
      ],
      "id": "l19a2"
@@ -3828,8 +3830,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse",
-       "message": "Wandle die Eingaben mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Eingaben mit der sicheren Methode aus dieser Lektion um, damit nichts abstürzt.",
+       "mandatory": true
       }
      ],
      "id": "l19a3"
@@ -3863,8 +3866,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse\\s*\\(",
-       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab.",
+       "mandatory": true
       }
      ],
      "id": "l19a4"
@@ -3898,8 +3902,9 @@
      ],
      "requirements": [
       {
-       "pattern": "double\\s*\\.\\s*TryParse\\s*\\(",
-       "message": "Prüfe sicher, ob die Eingabe eine Kommazahl ist."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Kommazahl ist.",
+       "mandatory": true
       }
      ],
      "id": "l19a5"
@@ -3943,8 +3948,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse\\s*\\(",
-       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab.",
+       "mandatory": true
       }
      ],
      "id": "l19a6"
@@ -3981,8 +3987,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse\\s*\\(",
-       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab.",
+       "mandatory": true
       },
       {
        "pattern": "\\bwhile\\s*\\(|\\bdo\\s*\\{|\\bfor\\s*\\(",
@@ -4035,8 +4042,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse\\s*\\(",
-       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Prüfe sicher, ob die Eingabe eine Zahl ist – so stürzt nichts ab.",
+       "mandatory": true
       }
      ],
      "id": "l19a8"
@@ -4905,8 +4913,15 @@
      ],
      "requirements": [
       {
-       "pattern": "void\\s+Willkommen\\s*\\(\\s*\\)",
-       "message": "Schreib eine Methode namens `Willkommen`, die keine Werte annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Willkommen\\s*\\(",
+       "message": "Schreib eine Methode namens `Willkommen`, die keine Werte annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bWillkommen\\s*\\(",
+       "message": "Rufe `Willkommen` im Hauptprogramm zweimal auf.",
+       "mandatory": true,
+       "min": 3
       }
      ],
      "id": "l16a1"
@@ -4926,8 +4941,15 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Quadrat\\s*\\(\\s*int",
-       "message": "Schreib eine Methode namens `Quadrat`, die eine ganze Zahl annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Quadrat\\s*\\(",
+       "message": "Schreib eine Methode namens `Quadrat`, die eine ganze Zahl annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bQuadrat\\s*\\(",
+       "message": "Die Methode `Quadrat` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l16a2"
@@ -4947,8 +4969,15 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Rahmen\\s*\\(\\s*string",
-       "message": "Schreib eine Methode namens `Rahmen`, die einen Text annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Rahmen\\s*\\(",
+       "message": "Schreib eine Methode namens `Rahmen`, die einen Text annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bRahmen\\s*\\(",
+       "message": "Die Methode `Rahmen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l16a3"
@@ -4968,8 +4997,15 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Linie\\s*\\(\\s*\\)",
-       "message": "Schreib eine Methode namens `Linie`, die keine Werte annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Linie\\s*\\(",
+       "message": "Schreib eine Methode namens `Linie`, die keine Werte annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bLinie\\s*\\(",
+       "message": "Die Methode `Linie` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "(Linie\\s*\\(\\s*\\)\\s*;[\\s\\S]*){2}",
@@ -4993,8 +5029,15 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Begruesse\\s*\\(\\s*string\\s+name\\s*\\)",
-       "message": "Schreib eine Methode `Begruesse`, die einen Text als Parameter `name` annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Begruesse\\s*\\(",
+       "message": "Schreib eine Methode `Begruesse`, die einen Text als Parameter `name` annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bBegruesse\\s*\\(",
+       "message": "Die Methode `Begruesse` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "Begruesse\\s*\\(\\s*\\\"Ana\\\"\\s*\\)",
@@ -5022,8 +5065,15 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Rechteck\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `Rechteck`, die zwei ganze Zahlen annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Rechteck\\s*\\(",
+       "message": "Schreib eine Methode `Rechteck`, die zwei ganze Zahlen annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bRechteck\\s*\\(",
+       "message": "Die Methode `Rechteck` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "Rechteck\\s*\\(\\s*3\\s*,\\s*4\\s*\\)",
@@ -5051,8 +5101,15 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Wiederhole\\s*\\(\\s*string\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `Wiederhole` mit einem Text und einer ganzen Zahl als Parameter."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Wiederhole\\s*\\(",
+       "message": "Schreib eine Methode `Wiederhole` mit einem Text und einer ganzen Zahl als Parameter.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bWiederhole\\s*\\(",
+       "message": "Die Methode `Wiederhole` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "Wiederhole\\s*\\(\\s*\\\"Hey\\\"\\s*,\\s*3\\s*\\)",
@@ -5080,12 +5137,26 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+void\\s+Linie\\s*\\(\\s*\\)",
-       "message": "Schreib eine Methode namens `Linie`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Linie\\s*\\(",
+       "message": "Schreib eine Methode namens `Linie`.",
+       "mandatory": true
       },
       {
-       "pattern": "static\\s+void\\s+Kopfzeile\\s*\\(\\s*string\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `Kopfzeile`, die einen Text annimmt."
+       "pattern": "\\bLinie\\s*\\(",
+       "message": "Die Methode `Linie` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Kopfzeile\\s*\\(",
+       "message": "Schreib eine Methode `Kopfzeile`, die einen Text annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bKopfzeile\\s*\\(",
+       "message": "Die Methode `Kopfzeile` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "Kopfzeile\\s*\\(\\s*\\\"Einkauf\\\"\\s*\\)",
@@ -5160,7 +5231,7 @@
      ],
      "requirements": [
       {
-       "pattern": "\\breturn\\b",
+       "pattern": "\\breturn\\b|=>",
        "message": "Die Methode soll die größere Zahl zurückliefern, nicht selbst ausgeben."
       }
      ],
@@ -5181,8 +5252,15 @@
      ],
      "requirements": [
       {
-       "pattern": "double\\s+Brutto\\s*\\(",
-       "message": "Schreib eine Methode `Brutto`, die eine Kommazahl annimmt und eine Kommazahl zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Brutto\\s*\\(",
+       "message": "Schreib eine Methode `Brutto`, die eine Kommazahl annimmt und eine Kommazahl zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bBrutto\\s*\\(",
+       "message": "Die Methode `Brutto` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l17a2"
@@ -5228,8 +5306,15 @@
      ],
      "requirements": [
       {
-       "pattern": "bool\\s+IstPrimzahl\\s*\\(",
-       "message": "Schreib eine Methode `IstPrimzahl`, die eine ganze Zahl annimmt und einen Wahrheitswert zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+IstPrimzahl\\s*\\(",
+       "message": "Schreib eine Methode `IstPrimzahl`, die eine ganze Zahl annimmt und einen Wahrheitswert zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bIstPrimzahl\\s*\\(",
+       "message": "Die Methode `IstPrimzahl` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l17a3"
@@ -5270,11 +5355,18 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+int\\s+Quadrat\\s*\\(\\s*int\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `Quadrat`, die eine ganze Zahl annimmt und eine zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Quadrat\\s*\\(",
+       "message": "Schreib eine Methode `Quadrat`, die eine ganze Zahl annimmt und eine zurückliefert.",
+       "mandatory": true
       },
       {
-       "pattern": "\\breturn\\b",
+       "pattern": "\\bQuadrat\\s*\\(",
+       "message": "Die Methode `Quadrat` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\breturn\\b|=>",
        "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
       },
       {
@@ -5313,11 +5405,18 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+bool\\s+DarfFahren\\s*\\(\\s*int\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `DarfFahren`, die eine ganze Zahl annimmt und einen Wahrheitswert zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+DarfFahren\\s*\\(",
+       "message": "Schreib eine Methode `DarfFahren`, die eine ganze Zahl annimmt und einen Wahrheitswert zurückliefert.",
+       "mandatory": true
       },
       {
-       "pattern": "\\breturn\\b",
+       "pattern": "\\bDarfFahren\\s*\\(",
+       "message": "Die Methode `DarfFahren` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\breturn\\b|=>",
        "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
       }
      ],
@@ -5338,11 +5437,18 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+double\\s+ZuFahrenheit\\s*\\(\\s*double\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `ZuFahrenheit`, die eine Kommazahl annimmt und eine zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+ZuFahrenheit\\s*\\(",
+       "message": "Schreib eine Methode `ZuFahrenheit`, die eine Kommazahl annimmt und eine zurückliefert.",
+       "mandatory": true
       },
       {
-       "pattern": "\\breturn\\b",
+       "pattern": "\\bZuFahrenheit\\s*\\(",
+       "message": "Die Methode `ZuFahrenheit` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\breturn\\b|=>",
        "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
       },
       {
@@ -5381,11 +5487,18 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+string\\s+Bewertung\\s*\\(\\s*int\\s+\\w+\\s*\\)",
-       "message": "Schreib eine Methode `Bewertung`, die eine ganze Zahl annimmt und einen Text zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Bewertung\\s*\\(",
+       "message": "Schreib eine Methode `Bewertung`, die eine ganze Zahl annimmt und einen Text zurückliefert.",
+       "mandatory": true
       },
       {
-       "pattern": "\\breturn\\b",
+       "pattern": "\\bBewertung\\s*\\(",
+       "message": "Die Methode `Bewertung` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\breturn\\b|=>",
        "message": "Die Methode soll ihr Ergebnis zurückgeben, nicht selbst ausgeben."
       }
      ],
@@ -6067,8 +6180,15 @@
        "message": "Es fehlt das Feld `PS` (ganze Zahl)."
       },
       {
-       "pattern": "void\\s+Info\\s*\\(",
-       "message": "Es fehlt die Methode `Info`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Info\\s*\\(",
+       "message": "Es fehlt die Methode `Info`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bInfo\\s*\\(",
+       "message": "Die Methode `Info` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l21a1"
@@ -6109,12 +6229,26 @@
      ],
      "requirements": [
       {
-       "pattern": "void\\s+Erhoehen\\s*\\(",
-       "message": "Es fehlt die Methode `Erhoehen`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Erhoehen\\s*\\(",
+       "message": "Es fehlt die Methode `Erhoehen`.",
+       "mandatory": true
       },
       {
-       "pattern": "void\\s+Zuruecksetzen\\s*\\(",
-       "message": "Es fehlt die Methode `Zuruecksetzen`."
+       "pattern": "\\bErhoehen\\s*\\(",
+       "message": "Die Methode `Erhoehen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Zuruecksetzen\\s*\\(",
+       "message": "Es fehlt die Methode `Zuruecksetzen`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bZuruecksetzen\\s*\\(",
+       "message": "Die Methode `Zuruecksetzen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l21a3"
@@ -6134,16 +6268,24 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Hund",
-       "message": "Es fehlt die Klasse `Hund`."
+       "pattern": "\\b(?:class|record|struct)\\s+Hund\\b",
+       "message": "Es fehlt die Klasse `Hund`.",
+       "mandatory": true
       },
       {
        "pattern": "public\\s+string\\s+Name",
        "message": "Die Klasse braucht ein Feld `Name`."
       },
       {
-       "pattern": "void\\s+Bellen\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Bellen`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Bellen\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Bellen`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bBellen\\s*\\(",
+       "message": "Die Methode `Bellen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "(new\\s+Hund\\s*\\([\\s\\S]*){2}",
@@ -6167,8 +6309,9 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Buch",
-       "message": "Es fehlt die Klasse `Buch`."
+       "pattern": "\\b(?:class|record|struct)\\s+Buch\\b",
+       "message": "Es fehlt die Klasse `Buch`.",
+       "mandatory": true
       },
       {
        "pattern": "public\\s+string\\s+Titel",
@@ -6179,8 +6322,15 @@
        "message": "Die Klasse braucht ein Feld `Seiten`."
       },
       {
-       "pattern": "void\\s+Info\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Info`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Info\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Info`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bInfo\\s*\\(",
+       "message": "Die Methode `Info` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l21a5"
@@ -6200,20 +6350,35 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Lampe",
-       "message": "Es fehlt die Klasse `Lampe`."
+       "pattern": "\\b(?:class|record|struct)\\s+Lampe\\b",
+       "message": "Es fehlt die Klasse `Lampe`.",
+       "mandatory": true
       },
       {
        "pattern": "public\\s+bool\\s+An",
        "message": "Die Klasse braucht ein Feld `An`."
       },
       {
-       "pattern": "void\\s+Schalten\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Schalten`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Schalten\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Schalten`.",
+       "mandatory": true
       },
       {
-       "pattern": "void\\s+Zustand\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Zustand`."
+       "pattern": "\\bSchalten\\s*\\(",
+       "message": "Die Methode `Schalten` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Zustand\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Zustand`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bZustand\\s*\\(",
+       "message": "Die Methode `Zustand` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l21a6"
@@ -6233,16 +6398,24 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Kreis",
-       "message": "Es fehlt die Klasse `Kreis`."
+       "pattern": "\\b(?:class|record|struct)\\s+Kreis\\b",
+       "message": "Es fehlt die Klasse `Kreis`.",
+       "mandatory": true
       },
       {
        "pattern": "public\\s+double\\s+Radius",
        "message": "Die Klasse braucht ein Feld `Radius` (Kommazahl)."
       },
       {
-       "pattern": "double\\s+Flaeche\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Flaeche`, die eine Kommazahl zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Flaeche\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Flaeche`, die eine Kommazahl zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bFlaeche\\s*\\(",
+       "message": "Die Methode `Flaeche` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l21a7"
@@ -6262,12 +6435,20 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Warenkorb",
-       "message": "Es fehlt die Klasse `Warenkorb`."
+       "pattern": "\\b(?:class|record|struct)\\s+Warenkorb\\b",
+       "message": "Es fehlt die Klasse `Warenkorb`.",
+       "mandatory": true
       },
       {
-       "pattern": "void\\s+Hinzufuegen\\s*\\(\\s*double",
-       "message": "Die Klasse braucht eine Methode `Hinzufuegen` mit einem Preis."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Hinzufuegen\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Hinzufuegen` mit einem Preis.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bHinzufuegen\\s*\\(",
+       "message": "Die Methode `Hinzufuegen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "(Hinzufuegen\\s*\\([\\s\\S]*){4}",
@@ -6367,12 +6548,26 @@
        "message": "Die Klasse braucht einen Konstruktor mit Inhaber und Startbetrag."
       },
       {
-       "pattern": "void\\s+Einzahlen\\s*\\(",
-       "message": "Es fehlt die Methode `Einzahlen`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Einzahlen\\s*\\(",
+       "message": "Es fehlt die Methode `Einzahlen`.",
+       "mandatory": true
       },
       {
-       "pattern": "void\\s+Abheben\\s*\\(",
-       "message": "Es fehlt die Methode `Abheben`."
+       "pattern": "\\bEinzahlen\\s*\\(",
+       "message": "Die Methode `Einzahlen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Abheben\\s*\\(",
+       "message": "Es fehlt die Methode `Abheben`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bAbheben\\s*\\(",
+       "message": "Die Methode `Abheben` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l22a2"
@@ -6417,8 +6612,15 @@
        "message": "Die Klasse braucht einen Konstruktor mit Name und Art."
       },
       {
-       "pattern": "void\\s+Vorstellen\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Vorstellen`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Vorstellen\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Vorstellen`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bVorstellen\\s*\\(",
+       "message": "Die Methode `Vorstellen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "new\\s+Tier\\s*\\(\\s*\\\"Mimi\\\"",
@@ -6446,8 +6648,15 @@
        "message": "Die Klasse braucht einen Konstruktor mit Breite und Höhe."
       },
       {
-       "pattern": "double\\s+Flaeche\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Flaeche`, die eine Kommazahl zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Flaeche\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Flaeche`, die eine Kommazahl zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bFlaeche\\s*\\(",
+       "message": "Die Methode `Flaeche` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l22a5"
@@ -6500,12 +6709,26 @@
        "message": "Die Klasse braucht einen Konstruktor, der nur den Inhaber bekommt."
       },
       {
-       "pattern": "void\\s+Einzahlen\\s*\\(\\s*int",
-       "message": "Es fehlt die Methode `Einzahlen`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Einzahlen\\s*\\(",
+       "message": "Es fehlt die Methode `Einzahlen`.",
+       "mandatory": true
       },
       {
-       "pattern": "void\\s+Anzeigen\\s*\\(\\s*\\)",
-       "message": "Es fehlt die Methode `Anzeigen`."
+       "pattern": "\\bEinzahlen\\s*\\(",
+       "message": "Die Methode `Einzahlen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Anzeigen\\s*\\(",
+       "message": "Es fehlt die Methode `Anzeigen`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bAnzeigen\\s*\\(",
+       "message": "Die Methode `Anzeigen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l22a7"
@@ -6529,8 +6752,15 @@
        "message": "Die Klasse braucht einen Konstruktor mit Zähler und Nenner."
       },
       {
-       "pattern": "string\\s+AlsText\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `AlsText`, die einen Text zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+AlsText\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `AlsText`, die einen Text zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bAlsText\\s*\\(",
+       "message": "Die Methode `AlsText` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "Bruch\\s+Mal\\s*\\(\\s*Bruch\\s+\\w+\\s*\\)",
@@ -6647,8 +6877,15 @@
      ],
      "requirements": [
       {
-       "pattern": "void\\s+Einzahlen\\s*\\(",
-       "message": "Schreib in der Klasse eine Methode `Einzahlen`, die eine ganze Zahl annimmt."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Einzahlen\\s*\\(",
+       "message": "Schreib in der Klasse eine Methode `Einzahlen`, die eine ganze Zahl annimmt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bEinzahlen\\s*\\(",
+       "message": "Die Methode `Einzahlen` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l23a3"
@@ -6755,8 +6992,15 @@
        "message": "Die Anzahl soll in einem privaten Feld liegen."
       },
       {
-       "pattern": "void\\s+Eintreten\\s*\\(\\s*\\)",
-       "message": "Die Klasse braucht eine Methode `Eintreten`."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Eintreten\\s*\\(",
+       "message": "Die Klasse braucht eine Methode `Eintreten`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bEintreten\\s*\\(",
+       "message": "Die Methode `Eintreten` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
        "pattern": "int\\s+Anzahl\\s*(=>|\\{\\s*get\\s*(\\{|=>|;\\s*private))",
@@ -6930,8 +7174,9 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Tier",
-       "message": "Es fehlt die Klasse `Tier`."
+       "pattern": "\\b(?:class|record|struct)\\s+Tier\\b",
+       "message": "Es fehlt die Klasse `Tier`.",
+       "mandatory": true
       },
       {
        "pattern": "List\\s*<\\s*Tier\\s*>",
@@ -7062,8 +7307,9 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Spieler",
-       "message": "Es fehlt die Klasse `Spieler`."
+       "pattern": "\\b(?:class|record|struct)\\s+Spieler\\b",
+       "message": "Es fehlt die Klasse `Spieler`.",
+       "mandatory": true
       },
       {
        "pattern": "List\\s*<\\s*Spieler\\s*>",
@@ -7382,20 +7628,48 @@
      ],
      "requirements": [
       {
-       "pattern": "static\\s+double\\s+Durchschnitt\\s*\\(",
-       "message": "Schreib eine Methode `Durchschnitt`, die eine Kommazahl zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Durchschnitt\\s*\\(",
+       "message": "Schreib eine Methode `Durchschnitt`, die eine Kommazahl zurückliefert.",
+       "mandatory": true
       },
       {
-       "pattern": "static\\s+int\\s+Beste\\s*\\(",
-       "message": "Schreib eine Methode `Beste`, die eine ganze Zahl zurückliefert."
+       "pattern": "\\bDurchschnitt\\s*\\(",
+       "message": "Die Methode `Durchschnitt` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       },
       {
-       "pattern": "static\\s+int\\s+Schlechteste\\s*\\(",
-       "message": "Schreib eine Methode `Schlechteste`, die eine ganze Zahl zurückliefert."
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Beste\\s*\\(",
+       "message": "Schreib eine Methode `Beste`, die eine ganze Zahl zurückliefert.",
+       "mandatory": true
       },
       {
-       "pattern": "static\\s+string\\s+Bewertung\\s*\\(",
-       "message": "Schreib eine Methode `Bewertung`, die einen Text zurückliefert."
+       "pattern": "\\bBeste\\s*\\(",
+       "message": "Die Methode `Beste` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Schlechteste\\s*\\(",
+       "message": "Schreib eine Methode `Schlechteste`, die eine ganze Zahl zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bSchlechteste\\s*\\(",
+       "message": "Die Methode `Schlechteste` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
+      },
+      {
+       "pattern": "\\b(?:void|int|long|double|decimal|float|string|bool|char|[A-Z]\\w*(?:<[^>]*>)?(?:\\[\\])?)\\s+Bewertung\\s*\\(",
+       "message": "Schreib eine Methode `Bewertung`, die einen Text zurückliefert.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bBewertung\\s*\\(",
+       "message": "Die Methode `Bewertung` muss auch aufgerufen werden.",
+       "mandatory": true,
+       "min": 2
       }
      ],
      "id": "l25a8"
@@ -7533,8 +7807,9 @@
      ],
      "requirements": [
       {
-       "pattern": "TryParse",
-       "message": "Wandle die Eingabe sicher um, damit Buchstaben das Programm nicht zum Absturz bringen."
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Eingabe sicher um, damit Buchstaben das Programm nicht zum Absturz bringen.",
+       "mandatory": true
       }
      ],
      "id": "l26a3"
@@ -8042,8 +8317,9 @@
      ],
      "requirements": [
       {
-       "pattern": "class\\s+Artikel",
-       "message": "Schreib die Klasse `Artikel`."
+       "pattern": "\\b(?:class|record|struct)\\s+Artikel\\b",
+       "message": "Schreib die Klasse `Artikel`.",
+       "mandatory": true
       },
       {
        "pattern": "List\\s*<\\s*Artikel\\s*>",
@@ -8086,6 +8362,480 @@
      ],
      "correct": 1,
      "explanation": "null bedeutet, dass die Variable auf kein Objekt zeigt – zum Beispiel, wenn eine Suche nichts gefunden hat."
+    }
+   ]
+  },
+  {
+   "id": "l29",
+   "title": "Projekt: Ticket erfassen",
+   "stage": 5,
+   "intro": "Zum Abschluss baust du ein kleines Ticket-System für den IT-Support: sicher einlesen, mit eigenen Methoden prüfen, als Objekte in einer Liste sammeln.",
+   "explanation": "## Lernziel\nDu baust ein kleines Ticket-System, so wie es der IT-Support nutzt: Eine Meldung wird sicher eingelesen, mit eigenen Methoden geprüft und als Objekt in einer Liste gesammelt. Du arbeitest in drei Stufen. Jede Stufe nutzt, was die vorige gebaut hat.\n\n## Das Problem\nIm Support melden Kolleginnen und Kollegen Störungen: „Drucker defekt“, „WLAN fällt aus“. Jede Meldung braucht einen **Titel** und eine **Priorität** (1 = hoch, 2 = mittel, 3 = niedrig). Menschen tippen sich aber vertippen, lassen Felder leer oder schreiben „sehr hoch“ statt einer Zahl. Das Programm muss damit umgehen, ohne abzustürzen, und es muss die Meldungen so speichern, dass man sie später auswerten kann.\n\n## Stufe 1: Eingaben sicher einlesen\nTitel ist Text, die Priorität kommt als Text an und muss erst in eine Zahl umgewandelt werden. Weil das schiefgehen kann, nimmst du `int.TryParse` (Lektion „Sichere Eingabe mit TryParse“):\n```cs-run\nstring titel = Console.ReadLine();\nstring eingabe = Console.ReadLine();\nif (int.TryParse(eingabe, out int prioritaet) && prioritaet >= 1 && prioritaet <= 3)\n{\n    Console.WriteLine($\"Ticket erfasst: {titel} (Priorität {prioritaet})\");\n}\nelse\n{\n    Console.WriteLine(\"Ungültige Priorität\");\n}\n```\n```eingabe\nDrucker defekt\n2\n```\n```ausgabe\nTicket erfasst: Drucker defekt (Priorität 2)\n```\nDieselbe Eingabe mit `hoch` als Priorität ergibt `Ungültige Priorität`, und `4` ebenso. Die Bedingung prüft zwei Dinge nacheinander: **Ist es eine Zahl?** und **Liegt sie im erlaubten Bereich?** Bei `&&` wird die zweite Hälfte nur geprüft, wenn die erste stimmt. Deshalb darf `prioritaet` dort schon benutzt werden.\n\n| Eingabe | `TryParse` | Bereich 1 bis 3 | Ergebnis |\n|---|---|---|---|\n| `2` | true | ja | erfasst |\n| `hoch` | false | wird nicht geprüft | ungültig |\n| `4` | true | nein | ungültig |\n| leere Zeile | false | wird nicht geprüft | ungültig |\n\nMit einer Schleife fragst du so lange nach, bis die Eingabe passt, statt abzubrechen. Ein Titel aus nur Leerzeichen ist ebenso unbrauchbar, das prüft `string.IsNullOrWhiteSpace`.\n\n## Stufe 2: Eigene Methoden mit Rückgabewert\nDie Regel „1 bis 3“ steht jetzt mitten im Programm. Tritt sie an mehreren Stellen auf, müsstest du sie überall ändern. Eine Methode gibt ihr **einen Namen und einen Ort**:\n```cs-run\nstring eingabe = Console.ReadLine();\nif (int.TryParse(eingabe, out int zahl))\n{\n    Console.WriteLine(GueltigePrioritaet(zahl));\n}\n\nstatic bool GueltigePrioritaet(int prioritaet)\n{\n    return prioritaet >= 1 && prioritaet <= 3;\n}\n```\n```eingabe\n2\n```\n```ausgabe\nTrue\n```\n| Teil | Bedeutung |\n|---|---|\n| `bool` | Die Methode liefert `true` oder `false` zurück |\n| `GueltigePrioritaet` | frei gewählter Name |\n| `int prioritaet` | Parameter: der Wert, den der Aufrufer mitgibt |\n| `return ...;` | liefert das Ergebnis an die Stelle des Aufrufs zurück |\n\nDer Aufruf `GueltigePrioritaet(zahl)` **ist** danach der Wert, den die Methode zurückgegeben hat. Deshalb passt er in `if`, in `WriteLine` oder in `string`-Vergleiche. Eine Methode, die nur `Console.WriteLine` aufruft, gibt nichts zurück (`void`). Eine Methode mit Rückgabe lässt den Aufrufer entscheiden, was mit dem Ergebnis geschieht.\n\n## Stufe 3: Ein Ticket als Objekt in einer Liste\nTitel und Priorität gehören zusammen. Eine **Klasse** fasst sie zu einem Ding zusammen, jedes `new Ticket()` ist ein einzelnes Ticket. Viele Tickets sammelt eine `List<Ticket>`:\n```cs-run\nList<Ticket> tickets = new List<Ticket>();\ntickets.Add(new Ticket { Titel = \"Drucker defekt\", Prioritaet = 2 });\ntickets.Add(new Ticket { Titel = \"WLAN fällt aus\", Prioritaet = 1 });\n\nforeach (Ticket t in tickets)\n{\n    if (t.Prioritaet == 1)\n    {\n        Console.WriteLine(t.Info());\n    }\n}\n\nclass Ticket\n{\n    public string Titel { get; set; }\n    public int Prioritaet { get; set; }\n\n    public string Info()\n    {\n        return $\"{Titel} (Priorität {Prioritaet})\";\n    }\n}\n```\n```ausgabe\nWLAN fällt aus (Priorität 1)\n```\nDas **Filtern** ist ein Muster, das du überall brauchst: Gehe die Liste mit `foreach` durch, prüfe in einem `if` die Bedingung und tue nur bei den Treffern etwas. Willst du wissen, ob es überhaupt Treffer gab, zähle sie in einer Variablen mit.\n\n## Wann welche Technik?\n| Aufgabe | Werkzeug |\n|---|---|\n| Eingabe eines Menschen in eine Zahl wandeln | `TryParse` und die Rückgabe prüfen |\n| Wiederholen, bis die Eingabe passt | `while` mit der Bedingung als Gegenteil |\n| Eine Regel an mehreren Stellen benutzen | eigene Methode mit Rückgabewert |\n| Zusammengehörige Angaben bündeln | Klasse mit Eigenschaften |\n| Viele gleichartige Dinge sammeln | `List<...>`, durchlaufen mit `foreach` |\n\n## Typische Fehler\n- `int.Parse` bei Eingaben von Menschen: Jede falsche Eingabe bricht das Programm ab.\n- Die Zahl nach `TryParse` benutzen, ohne die Rückgabe zu prüfen: Bei einer Fehleingabe ist sie einfach `0`.\n- Das `return` vergessen oder in einem Zweig weglassen: Die Methode übersetzt dann nicht.\n- Die Liste **in** der Schleife anlegen: Bei jedem Durchlauf ist sie wieder leer.\n- Die Methode schreiben, aber nie aufrufen: Dann passiert nichts.\n\n## Prüfe dein Verständnis\nWas gibt `GueltigePrioritaet(0)` zurück und warum?\n\nAntwort: `false`. Die Bedingung `prioritaet >= 1` ist nicht erfüllt.\n\n## Zusammenfassung\nErst absichern, dann Regeln in Methoden bündeln, dann Daten als Objekte in einer Liste führen. Das ist das Grundgerüst vieler kleiner Verwaltungsprogramme. In den Aufgaben übst du jede Stufe einzeln und überträgst sie zum Schluss auf ein anderes Thema.\n",
+   "example": "List<Ticket> tickets = new List<Ticket>();\ntickets.Add(new Ticket { Titel = \"Drucker defekt\", Prioritaet = 2 });\ntickets.Add(new Ticket { Titel = \"WLAN fällt aus\", Prioritaet = 1 });\ntickets.Add(new Ticket { Titel = \"Maus klemmt\", Prioritaet = 3 });\n\nforeach (Ticket t in tickets)\n{\n    Console.WriteLine($\"{PrioritaetName(t.Prioritaet)}: {t.Titel}\");\n}\n\nstatic string PrioritaetName(int prioritaet)\n{\n    if (prioritaet == 1) return \"hoch\";\n    if (prioritaet == 2) return \"mittel\";\n    return \"niedrig\";\n}\n\nclass Ticket\n{\n    public string Titel { get; set; }\n    public int Prioritaet { get; set; }\n}\n",
+   "exampleInput": [],
+   "note": "Fehleingaben zuerst abfangen, Regeln in Methoden mit Rückgabewert auslagern, zusammengehörige Daten in einer Klasse bündeln und in einer Liste sammeln.",
+   "exercises": [
+    {
+     "title": "Ticket erfassen",
+     "task": "Das Programm liest zuerst den **Titel** eines Tickets, dann die **Priorität**. Ist die Priorität eine ganze Zahl von 1 bis 3, gibt es `Ticket erfasst: <Titel> (Priorität <Zahl>)` aus, sonst `Ungültige Priorität`. Bei keiner Eingabe darf es abstürzen. Eine Frage vor der Eingabe (z. B. „Titel:“) ist erlaubt.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string titel = Console.ReadLine();\nstring eingabe = Console.ReadLine();\nif (int.TryParse(eingabe, out int prioritaet) && prioritaet >= 1 && prioritaet <= 3)\n{\n    Console.WriteLine($\"Ticket erfasst: {titel} (Priorität {prioritaet})\");\n}\nelse\n{\n    Console.WriteLine(\"Ungültige Priorität\");\n}\n",
+     "hint": "Zwei Eingaben nacheinander: erst der Titel, dann die Priorität als Text.\n---\nWandle den Text mit der sicheren Umwandlung aus der Lektion zu Eingaben um. Ihr Ergebnis `true` oder `false` sagt dir, ob es eine Zahl war.\n---\nPrüfe zusätzlich, ob die Zahl zwischen 1 und 3 liegt. Beides gehört in dieselbe Bedingung.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Drucker defekt",
+        "2"
+       ],
+       "expected": "Ticket erfasst: Drucker defekt (Priorität 2)"
+      },
+      {
+       "input": [
+        "WLAN fällt aus",
+        "hoch"
+       ],
+       "expected": "Ungültige Priorität"
+      },
+      {
+       "input": [
+        "Server down",
+        "4"
+       ],
+       "expected": "Ungültige Priorität"
+      },
+      {
+       "input": [
+        "Maus kaputt",
+        "1"
+       ],
+       "expected": "Ticket erfasst: Maus kaputt (Priorität 1)"
+      },
+      {
+       "input": [
+        "Passwort",
+        "0"
+       ],
+       "expected": "Ungültige Priorität"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Priorität mit der sicheren Methode aus dieser Lektion um, damit falsche Eingaben nichts abstürzen lassen.",
+       "mandatory": true
+      }
+     ],
+     "id": "l29a1"
+    },
+    {
+     "title": "Nachfragen bis es passt",
+     "task": "Das Programm liest den **Titel**. Danach fragt es die **Priorität** so lange ab, bis eine ganze Zahl von 1 bis 3 eingegeben wurde. Nach jeder ungültigen Eingabe gibt es `Bitte 1, 2 oder 3 eingeben.` aus. Am Ende kommt `Ticket erfasst: <Titel> (Priorität <Zahl>)`. Eine Frage vor der Eingabe ist erlaubt.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string titel = Console.ReadLine();\nint prioritaet;\nwhile (!int.TryParse(Console.ReadLine(), out prioritaet) || prioritaet < 1 || prioritaet > 3)\n{\n    Console.WriteLine(\"Bitte 1, 2 oder 3 eingeben.\");\n}\nConsole.WriteLine($\"Ticket erfasst: {titel} (Priorität {prioritaet})\");\n",
+     "hint": "Eine Schleife wiederholt das Nachfragen. Sie läuft, solange die Eingabe noch nicht passt.\n---\nDie Bedingung der Schleife ist das Gegenteil aus Aufgabe 1: keine Zahl oder außerhalb von 1 bis 3.\n---\nLege die Variable für die Priorität vor der Schleife an. Dann kannst du sie in der Bedingung füllen und danach ausgeben.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Drucker defekt",
+        "2"
+       ],
+       "expected": "Ticket erfasst: Drucker defekt (Priorität 2)"
+      },
+      {
+       "input": [
+        "WLAN",
+        "x",
+        "7",
+        "3"
+       ],
+       "expected": "Bitte 1, 2 oder 3 eingeben.\nBitte 1, 2 oder 3 eingeben.\nTicket erfasst: WLAN (Priorität 3)"
+      },
+      {
+       "input": [
+        "Maus",
+        "",
+        "1"
+       ],
+       "expected": "Bitte 1, 2 oder 3 eingeben.\nTicket erfasst: Maus (Priorität 1)"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Priorität mit der sicheren Methode aus dieser Lektion um, damit falsche Eingaben nichts abstürzen lassen.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Frage in einer Schleife nach, bis die Eingabe stimmt.",
+       "mandatory": true
+      }
+     ],
+     "id": "l29a2"
+    },
+    {
+     "title": "Der Titel darf nicht leer sein",
+     "task": "Ein Ticket ohne Titel hilft niemandem. Das Programm liest den **Titel**. Ist er leer oder besteht er nur aus Leerzeichen, meldet es `Der Titel darf nicht leer sein.` und liest ihn erneut. Danach folgt die Priorität wie in Aufgabe 1: gültig `Ticket erfasst: <Titel> (Priorität <Zahl>)`, sonst `Ungültige Priorität`.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string titel = Console.ReadLine();\nwhile (string.IsNullOrWhiteSpace(titel))\n{\n    Console.WriteLine(\"Der Titel darf nicht leer sein.\");\n    titel = Console.ReadLine();\n}\nif (int.TryParse(Console.ReadLine(), out int prioritaet) && prioritaet >= 1 && prioritaet <= 3)\n{\n    Console.WriteLine($\"Ticket erfasst: {titel} (Priorität {prioritaet})\");\n}\nelse\n{\n    Console.WriteLine(\"Ungültige Priorität\");\n}\n",
+     "hint": "Wiederholen, solange der Titel nicht brauchbar ist: wieder eine Schleife.\n---\nDie Methode `string.IsNullOrWhiteSpace(titel)` ist wahr bei leerem Text und bei Text aus lauter Leerzeichen.\n---\nLies den Titel vor der Schleife einmal und in der Schleife erneut. Die Priorität prüfst du danach wie in Aufgabe 1.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "",
+        "  ",
+        "Drucker",
+        "2"
+       ],
+       "expected": "Der Titel darf nicht leer sein.\nDer Titel darf nicht leer sein.\nTicket erfasst: Drucker (Priorität 2)"
+      },
+      {
+       "input": [
+        "Maus",
+        "x"
+       ],
+       "expected": "Ungültige Priorität"
+      },
+      {
+       "input": [
+        "WLAN",
+        "3"
+       ],
+       "expected": "Ticket erfasst: WLAN (Priorität 3)"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Priorität mit der sicheren Methode aus dieser Lektion um, damit falsche Eingaben nichts abstürzen lassen.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bwhile\\s*\\(",
+       "message": "Frage in einer Schleife nach, bis der Titel nicht leer ist.",
+       "mandatory": true
+      }
+     ],
+     "id": "l29a3"
+    },
+    {
+     "title": "Priorität prüfen mit eigener Methode",
+     "task": "Schreibe eine Methode `GueltigePrioritaet`. Sie bekommt eine ganze Zahl und gibt `true` zurück, wenn die Zahl von 1 bis 3 liegt, sonst `false`. Das Hauptprogramm liest eine Eingabe. Ist sie keine ganze Zahl, gibt es `Keine Zahl` aus. Sonst steht dort `Priorität <Zahl> ist gültig` oder `Priorität <Zahl> ist ungültig`. Die Entscheidung trifft deine Methode.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string eingabe = Console.ReadLine();\nif (!int.TryParse(eingabe, out int zahl))\n{\n    Console.WriteLine(\"Keine Zahl\");\n}\nelse if (GueltigePrioritaet(zahl))\n{\n    Console.WriteLine($\"Priorität {zahl} ist gültig\");\n}\nelse\n{\n    Console.WriteLine($\"Priorität {zahl} ist ungültig\");\n}\n\nstatic bool GueltigePrioritaet(int prioritaet)\n{\n    return prioritaet >= 1 && prioritaet <= 3;\n}\n",
+     "hint": "Die Methode braucht einen Parameter (die Zahl) und liefert einen `bool` zurück.\n---\nIm Rumpf reicht ein einziges `return` mit dem Vergleich der Zahl mit den Grenzen.\n---\nRufe die Methode in der Bedingung auf. Vorher entscheidet die sichere Umwandlung, ob es überhaupt eine Zahl war.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "Priorität 2 ist gültig"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Priorität 5 ist ungültig"
+      },
+      {
+       "input": [
+        "abc"
+       ],
+       "expected": "Keine Zahl"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Priorität 3 ist gültig"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Priorität 0 ist ungültig"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Priorität mit der sicheren Methode aus dieser Lektion um, damit falsche Eingaben nichts abstürzen lassen.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bbool\\s+GueltigePrioritaet\\s*\\(",
+       "message": "Schreibe eine Methode `GueltigePrioritaet`, die eine ganze Zahl bekommt und einen `bool` zurückgibt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bGueltigePrioritaet\\s*\\(",
+       "message": "Rufe deine Methode `GueltigePrioritaet` im Hauptprogramm.",
+       "mandatory": true,
+       "min": 2
+      }
+     ],
+     "id": "l29a4"
+    },
+    {
+     "title": "Prioritätsname",
+     "task": "Schreibe eine Methode `PrioritaetName`. Sie bekommt eine ganze Zahl und gibt einen Text zurück: `hoch` für 1, `mittel` für 2, `niedrig` für 3, sonst `unbekannt`. Das Hauptprogramm liest eine Eingabe. Ist sie keine ganze Zahl, steht dort `Keine Zahl`. Sonst gibt es `Priorität <Zahl> = <Name>` aus. Den Namen liefert deine Methode.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "string eingabe = Console.ReadLine();\nif (int.TryParse(eingabe, out int zahl))\n{\n    Console.WriteLine($\"Priorität {zahl} = {PrioritaetName(zahl)}\");\n}\nelse\n{\n    Console.WriteLine(\"Keine Zahl\");\n}\n\nstatic string PrioritaetName(int prioritaet)\n{\n    switch (prioritaet)\n    {\n        case 1:\n            return \"hoch\";\n        case 2:\n            return \"mittel\";\n        case 3:\n            return \"niedrig\";\n        default:\n            return \"unbekannt\";\n    }\n}\n",
+     "hint": "Die Methode liefert einen Text zurück, also steht `string` vor ihrem Namen.\n---\nFür mehrere feste Werte eignet sich eine Mehrfachauswahl. Jeder Zweig endet mit `return`.\n---\nVergiss den Zweig für alle anderen Zahlen nicht, sonst fehlt ein `return` für Werte wie 9.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Priorität 1 = hoch"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "Priorität 2 = mittel"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Priorität 3 = niedrig"
+      },
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "Priorität 9 = unbekannt"
+      },
+      {
+       "input": [
+        "x"
+       ],
+       "expected": "Keine Zahl"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bTryParse\\s*\\(",
+       "message": "Wandle die Priorität mit der sicheren Methode aus dieser Lektion um, damit falsche Eingaben nichts abstürzen lassen.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bstring\\s+PrioritaetName\\s*\\(",
+       "message": "Schreibe eine Methode `PrioritaetName`, die eine ganze Zahl bekommt und einen Text zurückgibt.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bPrioritaetName\\s*\\(",
+       "message": "Rufe deine Methode `PrioritaetName` im Hauptprogramm.",
+       "mandatory": true,
+       "min": 2
+      }
+     ],
+     "id": "l29a5"
+    },
+    {
+     "title": "Ticket als Klasse",
+     "task": "Ein Ticket besteht aus mehreren zusammengehörigen Angaben. Schreibe eine Klasse `Ticket` mit den Eigenschaften `Titel` (Text) und `Prioritaet` (ganze Zahl) und einer Methode `Info()`. Sie gibt `<Titel> (Priorität <Zahl>)` zurück. Das Programm liest zwei Tickets (je eine Zeile Titel und eine Zeile Priorität), legt beide in eine `List<Ticket>` und gibt danach für jedes Ticket `Info()` aus. Die Prioritäten sind hier immer ganze Zahlen.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "List<Ticket> tickets = new List<Ticket>();\nfor (int i = 0; i < 2; i++)\n{\n    Ticket neu = new Ticket();\n    neu.Titel = Console.ReadLine();\n    neu.Prioritaet = int.Parse(Console.ReadLine());\n    tickets.Add(neu);\n}\nforeach (Ticket t in tickets)\n{\n    Console.WriteLine(t.Info());\n}\n\nclass Ticket\n{\n    public string Titel { get; set; }\n    public int Prioritaet { get; set; }\n\n    public string Info()\n    {\n        return $\"{Titel} (Priorität {Prioritaet})\";\n    }\n}\n",
+     "hint": "Die Klasse beschreibt ein Ticket, jedes `new Ticket()` ist ein einzelnes. Die Eigenschaften schreibst du mit `public`, Typ und Namen.\n---\n`Info()` ist eine Methode der Klasse und darf `Titel` und `Prioritaet` direkt benutzen. Sie gibt einen Text zurück.\n---\nLege vor der Schleife die Liste an, lies in der Schleife Titel und Priorität in ein neues Ticket und füge es der Liste hinzu.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Drucker defekt",
+        "2",
+        "WLAN fällt aus",
+        "1"
+       ],
+       "expected": "Drucker defekt (Priorität 2)\nWLAN fällt aus (Priorität 1)"
+      },
+      {
+       "input": [
+        "Maus",
+        "3",
+        "Tastatur",
+        "3"
+       ],
+       "expected": "Maus (Priorität 3)\nTastatur (Priorität 3)"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\b(?:class|record|struct)\\s+Ticket\\b",
+       "message": "Schreibe eine Klasse `Ticket`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "List\\s*<\\s*Ticket\\s*>",
+       "message": "Sammle die Objekte in einer `List<Ticket>`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bstring\\s+Info\\s*\\(",
+       "message": "Gib in der Klasse eine Methode `Info` mit einem Text zurück.",
+       "mandatory": true
+      }
+     ],
+     "id": "l29a6"
+    },
+    {
+     "title": "Tickets nach Priorität filtern",
+     "task": "Die erste Zeile nennt die **Anzahl** der Tickets. Danach folgen je Ticket eine Zeile Titel und eine Zeile Priorität. Die letzte Zeile ist die **gesuchte Priorität**. Das Programm legt die Tickets in einer `List<Ticket>` ab und gibt `Info()` aller Tickets mit dieser Priorität in der Eingabereihenfolge aus. Gibt es keines, steht dort `Keine Tickets mit Priorität <Zahl>.`. Die Klasse `Ticket` schreibst du selbst, wie in Aufgabe 6.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int anzahl = int.Parse(Console.ReadLine());\nList<Ticket> tickets = new List<Ticket>();\nfor (int i = 0; i < anzahl; i++)\n{\n    string titel = Console.ReadLine();\n    int prioritaet = int.Parse(Console.ReadLine());\n    tickets.Add(new Ticket(titel, prioritaet));\n}\nint gesucht = int.Parse(Console.ReadLine());\nint treffer = 0;\nforeach (Ticket t in tickets)\n{\n    if (t.Prioritaet == gesucht)\n    {\n        Console.WriteLine(t.Info());\n        treffer++;\n    }\n}\nif (treffer == 0)\n{\n    Console.WriteLine($\"Keine Tickets mit Priorität {gesucht}.\");\n}\n\nclass Ticket\n{\n    public string Titel { get; }\n    public int Prioritaet { get; }\n\n    public Ticket(string titel, int prioritaet)\n    {\n        Titel = titel;\n        Prioritaet = prioritaet;\n    }\n\n    public string Info()\n    {\n        return $\"{Titel} (Priorität {Prioritaet})\";\n    }\n}\n",
+     "hint": "Lies zuerst die Anzahl, dann so oft Titel und Priorität. Danach liest du die gesuchte Priorität.\n---\nGehe die Liste Ticket für Ticket durch und gib nur die aus, deren Priorität zur gesuchten passt.\n---\nZähle die Treffer in einer Variablen mit. Ist sie nach der Schleife noch 0, gibt es die Meldung für „kein Treffer“.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "Drucker defekt",
+        "2",
+        "WLAN fällt aus",
+        "1",
+        "Maus kaputt",
+        "2",
+        "2"
+       ],
+       "expected": "Drucker defekt (Priorität 2)\nMaus kaputt (Priorität 2)"
+      },
+      {
+       "input": [
+        "2",
+        "Drucker defekt",
+        "2",
+        "WLAN fällt aus",
+        "1",
+        "1"
+       ],
+       "expected": "WLAN fällt aus (Priorität 1)"
+      },
+      {
+       "input": [
+        "1",
+        "Maus",
+        "3",
+        "1"
+       ],
+       "expected": "Keine Tickets mit Priorität 1."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\b(?:class|record|struct)\\s+Ticket\\b",
+       "message": "Schreibe eine Klasse `Ticket`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "List\\s*<\\s*Ticket\\s*>",
+       "message": "Sammle die Objekte in einer `List<Ticket>`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "\\bstring\\s+Info\\s*\\(",
+       "message": "Gib in der Klasse eine Methode `Info` mit einem Text zurück.",
+       "mandatory": true
+      }
+     ],
+     "id": "l29a7"
+    },
+    {
+     "title": "Transfer: Geräte im Raum zählen",
+     "task": "Gleiche Technik, anderes Thema: ein Geräteverzeichnis. Die erste Zeile nennt die **Anzahl** der Geräte. Danach folgen je Gerät eine Zeile **Name** und eine Zeile **Raum**. Die letzte Zeile ist ein gesuchter Raum. Schreibe eine Klasse `Geraet`, sammle die Geräte in einer `List<Geraet>` und gib `Geräte im Raum <Raum>: <Anzahl>` aus. Dabei zählt die Anzahl nur Geräte dieses Raums.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "int anzahl = int.Parse(Console.ReadLine());\nList<Geraet> geraete = new List<Geraet>();\nfor (int i = 0; i < anzahl; i++)\n{\n    Geraet g = new Geraet();\n    g.Name = Console.ReadLine();\n    g.Raum = Console.ReadLine();\n    geraete.Add(g);\n}\nstring gesucht = Console.ReadLine();\nint treffer = 0;\nforeach (Geraet g in geraete)\n{\n    if (g.Raum == gesucht)\n    {\n        treffer++;\n    }\n}\nConsole.WriteLine($\"Geräte im Raum {gesucht}: {treffer}\");\n\nclass Geraet\n{\n    public string Name { get; set; }\n    public string Raum { get; set; }\n}\n",
+     "hint": "Das ist dasselbe Muster wie bei den Tickets: Klasse, Liste, Schleife zum Einlesen, Schleife zum Auswerten.\n---\nStatt `Info()` brauchst du hier nur einen Zähler, der bei jedem Gerät im gesuchten Raum um 1 steigt.\n---\nVergleiche Texte mit `==`, zum Beispiel den Raum des Geräts mit dem gesuchten Raum.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "Drucker",
+        "101",
+        "PC-01",
+        "102",
+        "PC-02",
+        "102",
+        "102"
+       ],
+       "expected": "Geräte im Raum 102: 2"
+      },
+      {
+       "input": [
+        "2",
+        "Switch",
+        "Serverraum",
+        "Router",
+        "Serverraum",
+        "101"
+       ],
+       "expected": "Geräte im Raum 101: 0"
+      },
+      {
+       "input": [
+        "1",
+        "Laptop",
+        "201",
+        "201"
+       ],
+       "expected": "Geräte im Raum 201: 1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\b(?:class|record|struct)\\s+Geraet\\b",
+       "message": "Schreibe eine Klasse `Geraet`.",
+       "mandatory": true
+      },
+      {
+       "pattern": "List\\s*<\\s*Geraet\\s*>",
+       "message": "Sammle die Objekte in einer `List<Geraet>`.",
+       "mandatory": true
+      }
+     ],
+     "id": "l29a8"
+    }
+   ],
+   "quiz": [
+    {
+     "question": "Warum nimmt man für die Priorität eines Tickets `int.TryParse` statt `int.Parse`?",
+     "options": [
+      "TryParse stürzt bei falschen Eingaben nicht ab und meldet, ob die Umwandlung geklappt hat",
+      "TryParse ist immer schneller",
+      "Parse kann nur Texte mit Leerzeichen lesen",
+      "Es gibt keinen Unterschied"
+     ],
+     "correct": 0,
+     "explanation": "Menschen vertippen sich. `int.Parse` bricht dann ab, `TryParse` liefert `false`, und das Programm kann reagieren."
+    },
+    {
+     "question": "Was ist der Vorteil einer Methode `GueltigePrioritaet`, die einen `bool` zurückgibt?",
+     "options": [
+      "Die Regel steht an einer Stelle und lässt sich überall verwenden",
+      "Sie gibt immer `true` zurück",
+      "Sie ersetzt die Eingabe",
+      "Sie macht das Programm langsamer"
+     ],
+     "correct": 0,
+     "explanation": "Ändert sich die Regel, musst du nur die Methode ändern. Der Aufrufer entscheidet mit dem Ergebnis, was passiert."
+    },
+    {
+     "question": "Wie gehst du vor, wenn du aus einer `List<Ticket>` nur die Tickets mit Priorität 1 ausgeben willst?",
+     "options": [
+      "Mit `foreach` durchlaufen und in einem `if` die Priorität prüfen",
+      "Die Liste löschen und neu anlegen",
+      "Mit `TryParse` jedes Ticket umwandeln",
+      "Das geht in C# nicht"
+     ],
+     "correct": 0,
+     "explanation": "Filtern heißt durchlaufen, bedingen, bei Treffern handeln. Der Zähler zeigt am Ende, ob es überhaupt Treffer gab."
     }
    ]
   }

@@ -18,6 +18,10 @@ public sealed class Pruefergebnis
     public string? ErwarteteAusgabe { get; init; }
     public string? TatsaechlicheAusgabe { get; init; }
     public IReadOnlyList<string>? Eingabe { get; init; }
+    /// <summary>Alle Ausgabetests stimmen (unabhängig davon, ob das Lernziel im Code erfüllt ist).</summary>
+    public bool AusgabeBestanden { get; init; }
+    /// <summary>Pflichtbestandteile des Codes (z. B. die geforderte Methode) fehlen: nur dann false.</summary>
+    public bool LernzielErfuellt { get; init; } = true;
 }
 
 /// <summary>Prüft eine Aufgabe: Code mit den Test-Eingaben ausführen und die Ausgabe vergleichen.</summary>
@@ -29,37 +33,67 @@ public static class AufgabenPruefer
     {
         var r = await PruefenKernAsync(aufgabe, code, abbruch).ConfigureAwait(false);
 
-        // Anforderungen an den Code (z. B. "benutze eine for-Schleife") sind nur noch ein Hinweis:
-        // Stimmt die Ausgabe, gilt die Aufgabe als gelöst, auch wenn der Code anders geschrieben ist.
+        // Anforderungen an den Code. Pflichtanforderungen gehören zum Lernziel: Stimmt nur die Ausgabe, ist die Aufgabe
+        // noch nicht gelöst. Alle anderen sind Hinweise: Stimmt die Ausgabe, gilt die Aufgabe als gelöst.
         string ohneKommentare = OhneKommentare(code);
-        var fehlend = aufgabe.Anforderungen
-            .Where(a => !AnforderungErfuellt(a, a.MitKommentaren ? code : ohneKommentare))
+        bool Fehlt(Anforderung a) => !AnforderungErfuellt(a, a.MitKommentaren ? code : ohneKommentare);
+        var fehlendePflicht = aufgabe.Anforderungen.Where(a => a.Pflicht && Fehlt(a))
             .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
-        if (fehlend.Count == 0 || r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
+        var fehlend = aufgabe.Anforderungen.Where(a => !a.Pflicht && Fehlt(a))
+            .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
+        if (r.Lauf?.Ausgang == Ausgang.Abgebrochen) return r;
+        bool ausgabeOk = r.Bestanden;
+
+        if (ausgabeOk && fehlendePflicht.Count > 0)
+        {
+            string anzahl = Math.Max(1, aufgabe.Tests.Count) > 1 ? "Alle Ausgabetests bestanden." : "Der Ausgabetest ist bestanden.";
+            return new Pruefergebnis
+            {
+                Bestanden = false, AusgabeBestanden = true, LernzielErfuellt = false, Lauf = r.Lauf,
+                Titel = "Die Ausgabe stimmt, das Lernziel fehlt noch",
+                Details = anzahl + " " + string.Join(" ", fehlendePflicht)
+                          + "\n\nGelöst ist die Aufgabe erst, wenn auch dieser Teil im Code steht. Es ist egal, wie du ihn genau umsetzt."
+                          + (fehlend.Count > 0 ? "\n\nAußerdem ein Hinweis:\n" + string.Join("\n", fehlend.Select(m => "• " + m)) : ""),
+            };
+        }
+        if (!ausgabeOk && fehlendePflicht.Count > 0)
+            r = new Pruefergebnis
+            {
+                Bestanden = false, AusgabeBestanden = false, LernzielErfuellt = false, Titel = r.Titel, Lauf = r.Lauf, FehlerTest = r.FehlerTest,
+                ErwarteteAusgabe = r.ErwarteteAusgabe, TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
+                Details = r.Details + "\n\nAußerdem verlangt die Aufgabe:\n" + string.Join("\n", fehlendePflicht.Select(m => "• " + m)),
+            };
+        if (fehlend.Count == 0) return ausgabeOk ? Mit(r, ausgabe: true) : r;
 
         // Nur Ausgabe fest eingetippt oder Startcode unverändert? Dann bleibt die Anforderung eine echte Hürde.
         string rest = OhneFesteAusgaben(code);
         if (r.Bestanden && (rest.Trim().Length == 0 || rest == OhneFesteAusgaben(aufgabe.Startcode)))
-            return new Pruefergebnis { Bestanden = false, Titel = "Noch nicht ganz", Details = fehlend[0] };
+            return new Pruefergebnis { Bestanden = false, AusgabeBestanden = true, Titel = "Noch nicht ganz", Details = fehlend[0] };
 
         string liste = string.Join("\n", fehlend.Select(m => "• " + m));
         if (r.Bestanden)
             return new Pruefergebnis
             {
-                Bestanden = true, Titel = r.Titel, Lauf = r.Lauf,
+                Bestanden = true, AusgabeBestanden = true, Titel = r.Titel, Lauf = r.Lauf,
                 Details = r.Details + "\n\nDeine Ausgabe stimmt, deshalb zählt die Aufgabe als gelöst. Nur noch ein Hinweis zum Code:\n" + liste,
             };
         return new Pruefergebnis
         {
             Bestanden = false, Titel = r.Titel, Lauf = r.Lauf, FehlerTest = r.FehlerTest, ErwarteteAusgabe = r.ErwarteteAusgabe,
-            TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
+            TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe, LernzielErfuellt = fehlendePflicht.Count == 0,
             Details = r.Details + "\n\nHinweis zum Code:\n" + liste,
         };
     }
 
+    static Pruefergebnis Mit(Pruefergebnis r, bool ausgabe) => new()
+    {
+        Bestanden = r.Bestanden, AusgabeBestanden = ausgabe, Titel = r.Titel, Details = r.Details, Lauf = r.Lauf, FehlerTest = r.FehlerTest,
+        ErwarteteAusgabe = r.ErwarteteAusgabe, TatsaechlicheAusgabe = r.TatsaechlicheAusgabe, Eingabe = r.Eingabe,
+    };
+
     static bool AnforderungErfuellt(Anforderung anforderung, string code)
     {
-        try { return Regex.IsMatch(code, anforderung.Muster, RegexOptions.None, TimeSpan.FromMilliseconds(100)); }
+        try { return Regex.Matches(code, anforderung.Muster, RegexOptions.None, TimeSpan.FromMilliseconds(100)).Count >= Math.Max(1, anforderung.Mindestens); }
         catch (RegexMatchTimeoutException) { return false; }
     }
 
@@ -93,7 +127,7 @@ public static class AufgabenPruefer
         for (int i = 0; i < tests.Count; i++)
         {
             var t = tests[i];
-            var lauf = await CodeAusfuehrer.AusfuehrenAsync(code, new Laufoptionen
+            var lauf = await ProzessAusfuehrer.AusfuehrenAsync(code, new Laufoptionen
             {
                 Eingabe = t.Eingabe,
                 Zeitlimit = Zeitlimit,
@@ -147,6 +181,7 @@ public static class AufgabenPruefer
         return new Pruefergebnis
         {
             Bestanden = true,
+            AusgabeBestanden = true,
             Titel = "Richtig! 🎉",
             Details = lob,
             // Die Konsole zeigt genau diesen Lauf. Ohne Lauf bliebe die Ausgabe nach „Richtig!“ leer.

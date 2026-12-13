@@ -13,6 +13,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\CSharpLernen.Engine\CSharpLernen.Engine.csproj" />
+    <ProjectReference Include="..\..\src\CSharpLernen.Laeufer\CSharpLernen.Laeufer.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- Fortschritt.cs hängt nicht von WPF ab: direkt mitkompilieren, um das Laden alter Dateien zu testen. -->

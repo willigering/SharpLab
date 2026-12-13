@@ -117,8 +117,8 @@ public class ReviewAbnahmeTests
     public void Json_ist_valide_und_laedt()
     {
         using var _ = System.Text.Json.JsonDocument.Parse(Json);
-        Assert.Equal(28, Kurs.Lektionen.Count);
-        Assert.Equal(224, Alle.Count());
+        Assert.Equal(29, Kurs.Lektionen.Count);
+        Assert.Equal(232, Alle.Count());
         Assert.All(Kurs.Lektionen, l => Assert.Equal(8, l.Aufgaben.Count));
     }
 
@@ -230,8 +230,12 @@ public class ReviewAbnahmeTests
         foreach (var a in Alle)
         {
             Assert.False(string.IsNullOrWhiteSpace(a.Tipp), a.Id + ": Tipp fehlt");
-            int saetze = Regex.Matches(a.Tipp.Replace("z. B.", "zB").TrimEnd(), @"[.!?](\s|$)").Count;
-            Assert.True(saetze <= 2, $"{a.Id}: Tipp hat {saetze} Sätze");
+            // Gestufte Tipps (getrennt durch eine Zeile "---"): jede Stufe höchstens 2 Sätze.
+            foreach (var stufe in a.Tipp.Split("\n---\n"))
+            {
+                int saetze = Regex.Matches(stufe.Replace("z. B.", "zB").TrimEnd(), @"[.!?](\s|$)").Count;
+                Assert.True(saetze <= 2, $"{a.Id}: Tipp hat {saetze} Sätze");
+            }
         }
         foreach (var l in Kurs.Lektionen)
         {

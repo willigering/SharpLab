@@ -378,7 +378,7 @@ public partial class MainWindow
             sp.Children.Add(rahmen);
         }
 
-        Ui.Markdown(sp, a.Aufgabentext, null);
+        AufgabeAnsichtBauen(sp, a);
         KiErklaerBereichAnhaengen(sp, a);
 
         var ersteEingabe = a.Tests.FirstOrDefault()?.Eingabe;
@@ -395,15 +395,18 @@ public partial class MainWindow
         var leiste = new WrapPanel { Margin = new Thickness(0, 4, 0, 10) };
         var tippHost = new StackPanel();
         var loesungHost = new StackPanel();
+        var tippRahmen = Einklappbar("Tipp", tippHost);
+        var loesungRahmen = Einklappbar("Musterlösung", loesungHost);
         leiste.Children.Add(Abstand(Ui.Knopf("Prüfen (F6)", (_, _) => _ = Pruefen(), !erledigt, "\uE73E")));
         leiste.Children.Add(Abstand(Ui.Knopf("Tipp", (_, _) =>
         {
             tippHost.Children.Clear();
             tippHost.Children.Add(Ui.Hinweis("Tipp", a.Tipp, "Gelb", "\uEA80"));
+            Umschalten(tippRahmen);
         }, false, "\uEA80")));
         leiste.Children.Add(Abstand(Ui.Knopf("Lösung zeigen", async (_, _) =>
         {
-            if (loesungHost.Children.Count > 0) return;
+            if (loesungHost.Children.Count > 0) { Umschalten(loesungRahmen); return; }
             if (!IstErledigt(a) && await DialogService.ShowAsync("Lösung ansehen?",
                     "Willst du dir wirklich schon die Lösung ansehen? Versuch es ruhig erst noch ein bisschen, aus Fehlern lernt man am meisten.",
                     DialogKind.Frage, "Lösung zeigen", "Selbst probieren") != DialogAntwort.Primaer) return;
@@ -411,14 +414,15 @@ public partial class MainWindow
             loesungHost.Children.Add(Ui.Text("Musterlösung", 14.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 6, 0, 4)));
             loesungHost.Children.Add(Ui.Text("Es gibt oft mehrere richtige Lösungen. Deine darf anders aussehen!", 11.5, "TextGedimmt", rand: new Thickness(0, 0, 0, 4)));
             loesungHost.Children.Add(Ui.CodeKarte(a.Loesung, "Lösung", CodeInEditor, "In den Editor übernehmen"));
+            Umschalten(loesungRahmen);
         }, false, "\uE7B3")));
         if (!erledigt && s.Aufgaben.Count > 1)
             leiste.Children.Add(Abstand(Ui.Knopf("Überspringen", (_, _) => FreieAufgabeUeberspringen(), false, "\uE893")));
         sp.Children.Add(leiste);
-        sp.Children.Add(tippHost);
+        sp.Children.Add(tippRahmen);
         freiErgebnisHost = new StackPanel();
         sp.Children.Add(freiErgebnisHost);
-        sp.Children.Add(loesungHost);
+        sp.Children.Add(loesungRahmen);
         return Ui.Karte(sp, new Thickness(0, 0, 0, 14), new Thickness(22, 18, 22, 14));
     }
 
@@ -535,6 +539,7 @@ public partial class MainWindow
         if (!string.IsNullOrWhiteSpace(r.Details))
             sp.Children.Add(new TextBlock { Text = r.Details, FontFamily = r.Bestanden ? Ui.UiSchrift : Ui.CodeSchrift, FontSize = 11.5, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap, LineHeight = 18 });
 
+        PruefDetailsAnhaengen(sp, r);
         if (!r.Bestanden && r.ErwarteteAusgabe != null && r.TatsaechlicheAusgabe != null)
         {
             var vergleich = new Grid { Margin = new Thickness(0, 12, 0, 0) };

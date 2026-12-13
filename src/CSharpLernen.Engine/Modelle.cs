@@ -44,6 +44,8 @@ public sealed class Aufgabe
     [JsonPropertyName("requirements")] public List<Anforderung> Anforderungen { get; set; } = new();
     /// <summary>Kurzes Thema für die Liste der freien Aufgaben, z. B. „Schleifen“ (bei Lektionsaufgaben leer).</summary>
     [JsonPropertyName("topic")] public string Thema { get; set; } = "";
+    /// <summary>Optional: der Arbeitsauftrag allein. Fehlt er, gilt der ganze Aufgabentext.</summary>
+    [JsonPropertyName("order")] public string Arbeitsauftrag { get; set; } = "";
 
     public override string ToString() => Titel;
 }
@@ -61,6 +63,10 @@ public sealed class Anforderung
     [JsonPropertyName("message")] public string Meldung { get; set; } = "";
     /// <summary>true = im Originalcode suchen (mit Kommentaren), z. B. um Kommentare zu verlangen.</summary>
     [JsonPropertyName("raw")] public bool MitKommentaren { get; set; }
+    /// <summary>true = Teil des Lernziels: Auch bei richtiger Ausgabe zählt die Aufgabe erst, wenn das im Code vorkommt.</summary>
+    [JsonPropertyName("mandatory")] public bool Pflicht { get; set; }
+    /// <summary>So oft muss das Muster im Code vorkommen (Standard: einmal).</summary>
+    [JsonPropertyName("min")] public int Mindestens { get; set; } = 1;
 }
 
 public sealed class Begriff
