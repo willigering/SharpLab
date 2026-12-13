@@ -93,7 +93,7 @@ public static class AufgabenPruefer
         for (int i = 0; i < tests.Count; i++)
         {
             var t = tests[i];
-            var lauf = await CodeAusfuehrer.AusfuehrenAsync(code, new Laufoptionen
+            var lauf = await ProzessAusfuehrer.AusfuehrenAsync(code, new Laufoptionen
             {
                 Eingabe = t.Eingabe,
                 Zeitlimit = Zeitlimit,

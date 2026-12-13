@@ -356,7 +356,7 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
         {
             ergebnis.Text = "⏳ Teste …";
             var uhr = Stopwatch.StartNew();
-            var r = await CodeAusfuehrer.AusfuehrenAsync("Console.WriteLine(\"Compiler funktioniert!\");", new Laufoptionen { Zeitlimit = TimeSpan.FromSeconds(10) });
+            var r = await ProzessAusfuehrer.AusfuehrenAsync("Console.WriteLine(\"Compiler funktioniert!\");", new Laufoptionen { Zeitlimit = TimeSpan.FromSeconds(10) });
             ergebnis.Text = r.Erfolgreich
                 ? $"✓ {r.Ausgabe.Trim()}  –  übersetzt und ausgeführt in {uhr.Elapsed.TotalSeconds:0.00} s."
                 : $"✗ Problem: {r.Ausgang} {r.FehlerText} {string.Join("; ", r.Meldungen.Select(m => m.Text))}";

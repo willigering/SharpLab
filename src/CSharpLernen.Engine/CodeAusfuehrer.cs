@@ -94,7 +94,7 @@ global using System.Threading.Tasks;
         return ergebnis;
     }
 
-    static Kompilat Kompilieren(string code, bool waechter)
+    internal static Kompilat Kompilieren(string code, bool waechter)
     {
         var baum = CSharpSyntaxTree.ParseText(code ?? "", ParseOptionen, Dateiname, Encoding.UTF8);
         var compilation = CSharpCompilation.Create("Programm_" + Guid.NewGuid().ToString("N"),
@@ -162,7 +162,7 @@ global using System.Threading.Tasks;
         });
     }
 
-    static Laufergebnis Ausfuehren(Kompilat k, Laufoptionen o)
+    internal static Laufergebnis Ausfuehren(Kompilat k, Laufoptionen o)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(o.Abbruch);
         var zeit = new Rechenzeit();

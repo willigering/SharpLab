@@ -15,6 +15,14 @@ public partial class App : Application
             Shutdown(ExternesTerminal.Starten(e.Args[1]));
             return;
         }
+        if (e.Args.Length == 1 && e.Args[0] == LaufHost.Argument)
+        {
+            // Kindprozess für „Ausführen“ und „Aufgabe prüfen“: kein Fenster, nur das Nutzerprogramm laufen lassen.
+            StartupUri = null;
+            Shutdown(LaufHost.Hauptprogramm());
+            return;
+        }
+        ProzessAusfuehrer.Startdatei = Environment.ProcessPath;
         DispatcherUnhandledException += BeiUnbehandeltemFehler;
         AppDomain.CurrentDomain.UnhandledException += (_, a) =>
         {

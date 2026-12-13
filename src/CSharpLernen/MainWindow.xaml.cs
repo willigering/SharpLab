@@ -577,7 +577,7 @@ public partial class MainWindow : Window
         Laufergebnis r;
         try
         {
-            r = await CodeAusfuehrer.AusfuehrenAsync(code, new Laufoptionen
+            r = await ProzessAusfuehrer.AusfuehrenAsync(code, new Laufoptionen
             {
                 Eingabe = eingaben,
                 InteraktiveEingabe = WarteAufEingabe,
