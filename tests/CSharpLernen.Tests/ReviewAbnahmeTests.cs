@@ -230,8 +230,12 @@ public class ReviewAbnahmeTests
         foreach (var a in Alle)
         {
             Assert.False(string.IsNullOrWhiteSpace(a.Tipp), a.Id + ": Tipp fehlt");
-            int saetze = Regex.Matches(a.Tipp.Replace("z. B.", "zB").TrimEnd(), @"[.!?](\s|$)").Count;
-            Assert.True(saetze <= 2, $"{a.Id}: Tipp hat {saetze} Sätze");
+            // Gestufte Tipps (getrennt durch eine Zeile "---"): jede Stufe höchstens 2 Sätze.
+            foreach (var stufe in a.Tipp.Split("\n---\n"))
+            {
+                int saetze = Regex.Matches(stufe.Replace("z. B.", "zB").TrimEnd(), @"[.!?](\s|$)").Count;
+                Assert.True(saetze <= 2, $"{a.Id}: Tipp hat {saetze} Sätze");
+            }
         }
         foreach (var l in Kurs.Lektionen)
         {
