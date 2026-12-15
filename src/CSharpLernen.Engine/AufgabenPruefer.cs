@@ -121,6 +121,8 @@ public static class AufgabenPruefer
 
     static async Task<Pruefergebnis> PruefenKernAsync(Aufgabe aufgabe, string code, CancellationToken abbruch)
     {
+        if (!string.IsNullOrWhiteSpace(aufgabe.Pruefcode))
+            return await PruefprogrammAsync(aufgabe, code, abbruch).ConfigureAwait(false);
         var tests = aufgabe.Tests.Count > 0 ? aufgabe.Tests : new List<Testfall> { new() };
         Laufergebnis? letzterLauf = null;
         var schoenheit = new List<string>();
@@ -186,6 +188,59 @@ public static class AufgabenPruefer
             Details = lob,
             // Die Konsole zeigt genau diesen Lauf. Ohne Lauf bliebe die Ausgabe nach „Richtig!“ leer.
             Lauf = letzterLauf,
+        };
+    }
+
+    /// <summary>
+    /// Aufgaben mit Prüfprogramm (Prüfungsvorbereitung): Klassen per Reflection und Aufrufen prüfen statt Ausgaben zu vergleichen.
+    /// Die Meldungen nennen, was noch nicht passt, aber nicht, wie man es schreibt.
+    /// </summary>
+    static async Task<Pruefergebnis> PruefprogrammAsync(Aufgabe aufgabe, string code, CancellationToken abbruch)
+    {
+        string gesamt = Pruefprogramm.Zusammenbauen(code, aufgabe.Pruefcode);
+        int zeilen = Pruefprogramm.Zeilen(code);
+        var lauf = await ProzessAusfuehrer.AusfuehrenAsync(gesamt, new Laufoptionen { Zeitlimit = Zeitlimit, Abbruch = abbruch }).ConfigureAwait(false);
+        // Meldungen aus dem versteckten Prüfprogramm gehören nicht zum Code des Nutzers.
+        var meldungen = lauf.Meldungen.Where(m => m.Zeile <= zeilen).ToList();
+        var auswertung = Pruefprogramm.Auswerten(lauf.Ausgabe);
+        if (lauf.Ausgang == Ausgang.Kompilierfehler && !meldungen.Any(m => !m.IstWarnung))
+            meldungen.Insert(0, new CompilerMeldung(zeilen, 1, "CS1513", "Dein Code ist noch nicht vollständig.", "Oft fehlt am Ende eine schließende Klammer }. Zu jeder { gehört genau eine }."));
+        var sauber = new Laufergebnis
+        {
+            Ausgang = lauf.Ausgang, Meldungen = meldungen, Ausgabe = auswertung.Ausgabe, FehlerText = lauf.FehlerText, FehlerTyp = lauf.FehlerTyp,
+            FehlerZeile = lauf.FehlerZeile is int z && z <= zeilen ? z : null, Tipp = lauf.Tipp, Dauer = lauf.Dauer, EingabeAufgebraucht = lauf.EingabeAufgebraucht,
+        };
+
+        switch (lauf.Ausgang)
+        {
+            case Ausgang.Kompilierfehler:
+                return new Pruefergebnis
+                {
+                    Bestanden = false, Titel = "Dein Code hat noch Fehler", Lauf = sauber,
+                    Details = "Der Compiler meldet Fehler – siehe Liste unten. Klick auf einen Fehler, um zur Zeile zu springen.",
+                };
+            case Ausgang.Abgebrochen:
+                return new Pruefergebnis { Bestanden = false, Titel = "Prüfung abgebrochen", Lauf = sauber };
+            case Ausgang.Erfolg:
+                break;
+            default:
+                return new Pruefergebnis
+                {
+                    Bestanden = false, Titel = "Fehler beim Ausführen", Lauf = sauber,
+                    Details = (lauf.FehlerText ?? "") + (sauber.FehlerZeile is int fz ? $" (Zeile {fz})" : "") + (lauf.Tipp != null ? "\nTipp: " + lauf.Tipp : ""),
+                };
+        }
+
+        if (auswertung.Bestanden == true)
+            return new Pruefergebnis
+            {
+                Bestanden = true, AusgabeBestanden = true, Titel = "Richtig! 🎉", Lauf = sauber,
+                Details = "Aufbau und Verhalten deiner Klassen passen zur Vorgabe. Super gemacht!",
+            };
+        return new Pruefergebnis
+        {
+            Bestanden = false, Titel = "Noch nicht ganz", Lauf = sauber,
+            Details = auswertung.Bestanden == false ? auswertung.Meldung : "Die Prüfung ist nicht bis zum Ende gelaufen. Beendet dein Code das Programm vorzeitig?",
         };
     }
 

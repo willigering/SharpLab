@@ -44,18 +44,73 @@ public partial class MainWindow
         }
     }
 
-    bool IstErledigt(Aufgabe a) => fortschritt.ErledigteFreieAufgaben.Contains(a.Id);
+    // ===================================================== Bereich: freie Aufgaben oder Prüfungsvorbereitung
+
+    /// <summary>true, solange der Reiter „Prüfungsvorbereitung“ angezeigt wird. Beide Reiter nutzen dieselbe Ansicht.</summary>
+    bool pruefModus;
+    FreieAufgabenKatalog pruefKatalog;
+    FreieStufe andereStufe;
+    Aufgabe andereAufgabe;
+
+    FreieAufgabenKatalog Pruefungskatalog
+    {
+        get
+        {
+            if (pruefKatalog != null) return pruefKatalog;
+            try { pruefKatalog = FreieAufgabenLader.LadenPruefung(); }
+            catch (Exception ex)
+            {
+                Fortschritt.Protokoll(ex, "Prüfungsvorbereitung laden");
+                pruefKatalog = new FreieAufgabenKatalog();
+            }
+            return pruefKatalog;
+        }
+    }
+
+    FreieAufgabenKatalog AktiverKatalog => pruefModus ? Pruefungskatalog : FreieAufgaben;
+    HashSet<string> Erledigte => pruefModus ? fortschritt.ErledigtePruefungsaufgaben : fortschritt.ErledigteFreieAufgaben;
+    string FreiSeite => pruefModus ? "pruefung" : "freie";
+    string Gruppenwort => pruefModus ? "Themenblock" : "Schwierigkeit";
+
+    string LetzteAufgabe
+    {
+        get => pruefModus ? fortschritt.LetztePruefungsaufgabe : fortschritt.LetzteFreieAufgabe;
+        set { if (pruefModus) fortschritt.LetztePruefungsaufgabe = value; else fortschritt.LetzteFreieAufgabe = value; }
+    }
+
+    /// <summary>Wechselt zwischen „Freie Aufgaben“ und „Prüfungsvorbereitung“. Jeder Bereich behält seine gewählte Stufe und Aufgabe.</summary>
+    void FreiBereichWaehlen(bool pruefung)
+    {
+        if (pruefModus == pruefung) return;
+        (freieStufe, andereStufe) = (andereStufe, freieStufe);
+        (freieAufgabe, andereAufgabe) = (andereAufgabe, freieAufgabe);
+        pruefModus = pruefung;
+    }
+
+    /// <summary>Vergisst gewählte Stufen und Aufgaben beider Bereiche (z. B. nach dem Zurücksetzen des Lernstands).</summary>
+    void FreiBereicheZuruecksetzen()
+    {
+        freieStufe = null; freieAufgabe = null;
+        andereStufe = null; andereAufgabe = null;
+    }
+
+    bool IstErledigt(Aufgabe a) => Erledigte.Contains(a.Id);
 
     // ===================================================== Seite
 
     void SeiteFreieAufgaben()
     {
-        var katalog = FreieAufgaben;
+        var katalog = AktiverKatalog;
         int gesamt = katalog.Alle.Count();
         int erledigt = katalog.Alle.Count(IstErledigt);
-        SeitenKopf("Freie Aufgaben",
-            $"Üben ohne festen Weg: Wähl eine Schwierigkeit und löse die Aufgaben in deinem Tempo. {erledigt} von {gesamt} hast du schon erledigt.",
-            "\uE7C1");
+        if (pruefModus)
+            SeitenKopf("Prüfungsvorbereitung",
+                $"Klassen, Methoden und Objekte wie in der Prüfung: Wähl einen Themenblock und arbeite dich von leicht bis prüfungsnah vor. {erledigt} von {gesamt} hast du schon erledigt.",
+                "\uE9D5");
+        else
+            SeitenKopf("Freie Aufgaben",
+                $"Üben ohne festen Weg: Wähl eine Schwierigkeit und löse die Aufgaben in deinem Tempo. {erledigt} von {gesamt} hast du schon erledigt.",
+                "\uE7C1");
 
         if (katalog.Stufen.Count == 0)
         {
@@ -66,14 +121,15 @@ public partial class MainWindow
         // Zuletzt bearbeitete Aufgabe wieder aufnehmen
         if (freieStufe == null || !katalog.Stufen.Contains(freieStufe))
         {
-            var letzte = katalog.Alle.FirstOrDefault(a => a.Id == fortschritt.LetzteFreieAufgabe);
+            var letzte = katalog.Alle.FirstOrDefault(a => a.Id == LetzteAufgabe);
             freieStufe = letzte != null ? katalog.StufeVon(letzte) : katalog.Stufen[0];
-            freieAufgabe = letzte ?? FreieAufgabenStatus.Start(freieStufe, fortschritt.ErledigteFreieAufgaben);
+            freieAufgabe = letzte ?? FreieAufgabenStatus.Start(freieStufe, Erledigte);
         }
         if (freieAufgabe == null || !freieStufe.Aufgaben.Contains(freieAufgabe))
-            freieAufgabe = FreieAufgabenStatus.Start(freieStufe, fortschritt.ErledigteFreieAufgaben);
+            freieAufgabe = FreieAufgabenStatus.Start(freieStufe, Erledigte);
 
-        SeitenInhalt.Children.Add(Abstand(Ui.Knopf("Aufgaben importieren", async (_, _) => await AufgabenImportieren(), false, "\uE8B5")));
+        if (!pruefModus)
+            SeitenInhalt.Children.Add(Abstand(Ui.Knopf("Aufgaben importieren", async (_, _) => await AufgabenImportieren(), false, "\uE8B5")));
         SeitenInhalt.Children.Add(StufenAuswahl(katalog));
 
         freiRaster = new Grid();
@@ -129,21 +185,21 @@ public partial class MainWindow
             }
 
             SpeichereEditor();
-            var letzte = fortschritt.LetzteFreieAufgabe;
+            var letzte = LetzteAufgabe;
             fortschritt.ImportierteAufgaben = neu;
-            fortschritt.LetzteFreieAufgabe = erste.Id;
+            LetzteAufgabe = erste.Id;
             try { fortschritt.SpeichereLernstand(); }
             catch
             {
                 fortschritt.ImportierteAufgaben = bisher;
-                fortschritt.LetzteFreieAufgabe = letzte;
+                LetzteAufgabe = letzte;
                 throw;
             }
 
             freieKatalog = null;
             freieStufe = null;
             freieAufgabe = null;
-            BaueSeite("freie");
+            BaueSeite(FreiSeite);
             string meldung = anzahl == 1 ? "Eine neue Aufgabe ist verfügbar." : $"{anzahl} neue Aufgaben sind verfügbar.";
             int uebersprungen = paket.Alle.Count() - anzahl;
             if (uebersprungen > 0) meldung += $" Bereits vorhanden: {uebersprungen}.";
@@ -173,12 +229,12 @@ public partial class MainWindow
     /// <summary>Drei Karten nebeneinander: Leicht, Mittel, Schwer – mit Fortschritt je Schwierigkeit.</summary>
     UIElement StufenAuswahl(FreieAufgabenKatalog katalog)
     {
-        var raster = new UniformGrid { Columns = katalog.Stufen.Count, Margin = new Thickness(0, 0, -10, 6) };
+        var raster = new UniformGrid { Columns = katalog.Stufen.Count > 4 ? 3 : katalog.Stufen.Count, Margin = new Thickness(0, 0, -10, 6) };
         for (int i = 0; i < katalog.Stufen.Count; i++)
         {
             var s = katalog.Stufen[i];
-            int fertig = FreieAufgabenStatus.Erledigt(s, fortschritt.ErledigteFreieAufgaben);
-            bool alle = FreieAufgabenStatus.AlleErledigt(s, fortschritt.ErledigteFreieAufgaben);
+            int fertig = FreieAufgabenStatus.Erledigt(s, Erledigte);
+            bool alle = FreieAufgabenStatus.AlleErledigt(s, Erledigte);
 
             var inhalt = new StackPanel { Margin = new Thickness(4, 8, 4, 8) };
             var kopf = new Grid();
@@ -204,7 +260,7 @@ public partial class MainWindow
             var karte = new RadioButton
             {
                 Style = (Style)FindResource("PillenKnopf"),
-                GroupName = "FreieStufe",
+                GroupName = pruefModus ? "PruefStufe" : "FreieStufe",
                 Content = inhalt,
                 IsChecked = s == freieStufe,
                 Margin = new Thickness(0, 0, 10, 10),
@@ -216,8 +272,8 @@ public partial class MainWindow
             {
                 if (stufe == freieStufe) return;
                 freieStufe = stufe;
-                freieAufgabe = FreieAufgabenStatus.Start(stufe, fortschritt.ErledigteFreieAufgaben);
-                BaueSeite("freie");
+                freieAufgabe = FreieAufgabenStatus.Start(stufe, Erledigte);
+                BaueSeite(FreiSeite);
             };
             raster.Children.Add(karte);
         }
@@ -241,7 +297,7 @@ public partial class MainWindow
     FrameworkElement AufgabenListe()
     {
         var s = freieStufe;
-        int fertig = FreieAufgabenStatus.Erledigt(s, fortschritt.ErledigteFreieAufgaben);
+        int fertig = FreieAufgabenStatus.Erledigt(s, Erledigte);
         var sp = new StackPanel();
 
         var kopf = new Grid { Margin = new Thickness(2, 0, 2, 6) };
@@ -325,7 +381,7 @@ public partial class MainWindow
     void FreieAufgabeOeffnen(Aufgabe a)
     {
         freieAufgabe = a;
-        BaueSeite("freie");
+        BaueSeite(FreiSeite);
         // Schmales Fenster: die Aufgabe steht unter der Liste – dorthin scrollen.
         if (freiDetail != null && Grid.GetRow(freiDetail) == 1)
             Dispatcher.BeginInvoke(() => freiDetail?.BringIntoView(), System.Windows.Threading.DispatcherPriority.Loaded);
@@ -338,15 +394,15 @@ public partial class MainWindow
         var sp = new StackPanel();
         if (a == null)
         {
-            sp.Children.Add(Ui.Text("Diese Schwierigkeit hat noch keine Aufgaben.", 12.5, "TextMittel"));
+            sp.Children.Add(Ui.Text($"Diese {Gruppenwort} hat noch keine Aufgaben.".Replace("Diese Themenblock", "Dieser Themenblock"), 12.5, "TextMittel"));
             return Ui.Karte(sp);
         }
 
         int index = s.Aufgaben.IndexOf(a);
         bool erledigt = IstErledigt(a);
-        fortschritt.LetzteFreieAufgabe = a.Id;
+        LetzteAufgabe = a.Id;
         PruefenKnopf.Visibility = Visibility.Visible;
-        SetzeEditorKontext(a.Id, a.Startcode, a.Tests.FirstOrDefault()?.Eingabe ?? new List<string>(), $"Freie Aufgabe · {s.Titel} {index + 1}");
+        SetzeEditorKontext(a.Id, a.Startcode, a.Tests.FirstOrDefault()?.Eingabe ?? new List<string>(), $"{(pruefModus ? "Prüfungsvorbereitung" : "Freie Aufgabe")} · {s.Titel} {index + 1}");
 
         sp.Children.Add(Ui.Text($"{s.Titel}   ›   Aufgabe {index + 1} von {s.Aufgaben.Count}   ›   {a.Thema}", 11, "TextGedimmt", rand: new Thickness(0, 0, 0, 6)));
         var kopf = new WrapPanel();
@@ -386,6 +442,10 @@ public partial class MainWindow
         {
             string text = $"Diese Aufgabe liest Eingaben ein. Wenn du dein Programm mit F5 ausführst, fragt es dich unten nach den Eingaben, zum Beispiel {string.Join(", ", ersteEingabe.Select(e => e.Length == 0 ? "(leere Zeile)" : e))}. Beim Prüfen testet die App {a.Tests.Count} verschiedene Eingaben.";
             sp.Children.Add(Ui.Hinweis("Eingaben", text, "Akzent", "\uE765"));
+        }
+        else if (!string.IsNullOrWhiteSpace(a.Pruefcode))
+        {
+            sp.Children.Add(Ui.Text("Schreib deine Klassen rechts in den Editor. Mit F5 (Strg+Enter) probierst du sie über die Zeilen ganz oben aus, mit „Prüfen“ (F6) untersucht die App deine Klassen.", 12, "TextGedimmt", rand: new Thickness(0, 0, 0, 12)));
         }
         else
         {
@@ -436,7 +496,7 @@ public partial class MainWindow
     void FreieAufgabeUeberspringen()
     {
         if (freieStufe == null || freieAufgabe == null) return;
-        var naechste = FreieAufgabenStatus.Naechste(freieStufe, freieAufgabe, fortschritt.ErledigteFreieAufgaben);
+        var naechste = FreieAufgabenStatus.Naechste(freieStufe, freieAufgabe, Erledigte);
         if (naechste == null) return;
         FreieAufgabeOeffnen(naechste);
     }
@@ -466,8 +526,16 @@ public partial class MainWindow
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
         aufteilung?.ZeigeAusgabe();
-        Status($"⏳ Prüfe deine Lösung mit {Math.Max(1, aufgabe.Tests.Count)} Test(s) …", "TextMittel");
-        LogZeile($"Prüfe freie Aufgabe „{aufgabe.Titel}“ ({aufgabe.Id}) mit {aufgabe.Tests.Count} Test(s)");
+        if (string.IsNullOrWhiteSpace(aufgabe.Pruefcode))
+        {
+            Status($"⏳ Prüfe deine Lösung mit {Math.Max(1, aufgabe.Tests.Count)} Test(s) …", "TextMittel");
+            LogZeile($"Prüfe freie Aufgabe „{aufgabe.Titel}“ ({aufgabe.Id}) mit {aufgabe.Tests.Count} Test(s)");
+        }
+        else
+        {
+            Status("⏳ Prüfe Aufbau und Verhalten deiner Klassen …", "TextMittel");
+            LogZeile($"Prüfe Prüfungsaufgabe „{aufgabe.Titel}“ ({aufgabe.Id})");
+        }
         AufgabenPruefer.Zeitlimit = TimeSpan.FromSeconds(Math.Clamp(fortschritt.Zeitlimit, 3, 10));
 
         Pruefergebnis r;
@@ -503,7 +571,7 @@ public partial class MainWindow
             if (r.Lauf?.Ausgang is Ausgang.Zeitueberschreitung or Ausgang.ZuVielAusgabe) fortschritt.EndlosschleifeGestoppt = true;
             if (r.Bestanden)
             {
-                fortschritt.ErledigteFreieAufgaben.Add(aufgabe.Id);
+                Erledigte.Add(aufgabe.Id);
                 fortschritt.ErfolgreicheLaeufe++;
                 Status("✓ Kompilierung erfolgreich · Richtig! Aufgabe erledigt. 🎉", "Gruen");
             }
@@ -515,20 +583,20 @@ public partial class MainWindow
         LogZeile($"Prüfergebnis: {(r.Bestanden ? "bestanden" : "nicht bestanden")} – {r.Titel}");
         fortschritt.Speichern();
 
-        if (seite == "freie" && aufgabe == freieAufgabe)
+        if (seite == FreiSeite && aufgabe == freieAufgabe)
         {
             if (r.Bestanden)
             {
                 // Seite neu aufbauen (Fähnchen in Liste und Kopf), die Ausgabe der Prüfung bleibt stehen.
                 ausgabeBehalten = true;
-                try { BaueSeite("freie"); } finally { ausgabeBehalten = false; }
+                try { BaueSeite(FreiSeite); } finally { ausgabeBehalten = false; }
                 ZeigeGepruefteAusgabe(r);
                 Status("✓ Kompilierung erfolgreich · Richtig! Aufgabe erledigt. 🎉", "Gruen");
             }
             ZeigeFreiesErgebnis(r, aufgabe, stufe, warErledigt, genieJetzt);
         }
-        if (r.Bestanden && !warErledigt && FreieAufgabenStatus.AlleErledigt(stufe, fortschritt.ErledigteFreieAufgaben))
-            Toast($"Alle Aufgaben in „{stufe.Titel}“ erledigt!", "Stark! Jede Aufgabe dieser Schwierigkeit hat jetzt ein grünes Fähnchen.", "\uE7C1", "Gruen");
+        if (r.Bestanden && !warErledigt && FreieAufgabenStatus.AlleErledigt(stufe, Erledigte))
+            Toast($"Alle Aufgaben in „{stufe.Titel}“ erledigt!", pruefModus ? "Stark! Jede Aufgabe dieses Themenblocks hat jetzt ein grünes Fähnchen." : "Stark! Jede Aufgabe dieser Schwierigkeit hat jetzt ein grünes Fähnchen.", "\uE7C1", "Gruen");
         PruefeErfolge();
     }
 
@@ -560,19 +628,19 @@ public partial class MainWindow
         var leiste = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
         if (r.Bestanden)
         {
-            var naechste = FreieAufgabenStatus.Naechste(stufe, aufgabe, fortschritt.ErledigteFreieAufgaben);
+            var naechste = FreieAufgabenStatus.Naechste(stufe, aufgabe, Erledigte);
             if (naechste != null && !IstErledigt(naechste))
                 leiste.Children.Add(Abstand(Ui.Knopf("Nächste offene Aufgabe", (_, _) => FreieAufgabeOeffnen(naechste), true, "\uE76C")));
-            else if (FreieAufgabenStatus.AlleErledigt(stufe, fortschritt.ErledigteFreieAufgaben))
+            else if (FreieAufgabenStatus.AlleErledigt(stufe, Erledigte))
             {
                 sp.Children.Add(Ui.Text($"Alle {stufe.Aufgaben.Count} Aufgaben in „{stufe.Titel}“ sind erledigt.", 12.5, "Gruen", rand: new Thickness(0, 10, 0, 0)));
-                var schwerer = FreieAufgaben.Stufen.SkipWhile(x => x != stufe).Skip(1).FirstOrDefault(x => !FreieAufgabenStatus.AlleErledigt(x, fortschritt.ErledigteFreieAufgaben));
+                var schwerer = AktiverKatalog.Stufen.SkipWhile(x => x != stufe).Skip(1).FirstOrDefault(x => !FreieAufgabenStatus.AlleErledigt(x, Erledigte));
                 if (schwerer != null)
                     leiste.Children.Add(Abstand(Ui.Knopf($"Weiter mit „{schwerer.Titel}“", (_, _) =>
                     {
                         freieStufe = schwerer;
-                        freieAufgabe = FreieAufgabenStatus.Start(schwerer, fortschritt.ErledigteFreieAufgaben);
-                        BaueSeite("freie");
+                        freieAufgabe = FreieAufgabenStatus.Start(schwerer, Erledigte);
+                        BaueSeite(FreiSeite);
                     }, true, "\uE76C")));
             }
         }

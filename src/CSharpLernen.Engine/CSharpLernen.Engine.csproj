@@ -14,5 +14,6 @@
   <ItemGroup>
     <EmbeddedResource Include="Inhalte\Lektionen.json" LogicalName="CSharpLernen.Lektionen.json" />
     <EmbeddedResource Include="Inhalte\FreieAufgaben.json" LogicalName="CSharpLernen.FreieAufgaben.json" />
+    <EmbeddedResource Include="Inhalte\Pruefungsvorbereitung.json" LogicalName="CSharpLernen.Pruefungsvorbereitung.json" />
   </ItemGroup>
 </Project>

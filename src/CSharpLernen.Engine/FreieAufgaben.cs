@@ -35,11 +35,19 @@ public static class FreieAufgabenLader
         AllowTrailingCommas = true,
     };
 
+    /// <summary>Aufgaben des Reiters „Prüfungsvorbereitung“ (gleiches Format, nach Themenblöcken gruppiert).</summary>
+    public const string PruefungRessource = "CSharpLernen.Pruefungsvorbereitung.json";
+
     /// <summary>Lädt die eingebetteten freien Aufgaben.</summary>
-    public static FreieAufgabenKatalog Laden()
+    public static FreieAufgabenKatalog Laden() => Laden(RessourcenName);
+
+    /// <summary>Lädt die eingebetteten Aufgaben der Prüfungsvorbereitung.</summary>
+    public static FreieAufgabenKatalog LadenPruefung() => Laden(PruefungRessource);
+
+    public static FreieAufgabenKatalog Laden(string ressource)
     {
-        using var stream = typeof(FreieAufgabenLader).Assembly.GetManifestResourceStream(RessourcenName)
-            ?? throw new InvalidOperationException("Eingebettete freie Aufgaben nicht gefunden.");
+        using var stream = typeof(FreieAufgabenLader).Assembly.GetManifestResourceStream(ressource)
+            ?? throw new InvalidOperationException("Eingebettete Aufgaben nicht gefunden: " + ressource);
         using var reader = new StreamReader(stream);
         return AusJson(reader.ReadToEnd());
     }

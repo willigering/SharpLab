@@ -170,8 +170,7 @@ public partial class MainWindow
         {
             fortschritt.UebernimmLernstand(dort);
             freieKatalog = null;
-            freieStufe = null;
-            freieAufgabe = null;
+            FreiBereicheZuruecksetzen();
             bekannteErfolge = Erfolge.Erreicht(fortschritt, kurs);
             editorSchluessel = null;
             editorGeaendert = false;
@@ -196,8 +195,9 @@ public partial class MainWindow
         fortschritt.GeleseneLektionen.Clear();
         fortschritt.ErledigteFreieAufgaben.Clear();
         fortschritt.LetzteFreieAufgabe = null;
-        freieStufe = null;
-        freieAufgabe = null;
+        fortschritt.ErledigtePruefungsaufgaben.Clear();
+        fortschritt.LetztePruefungsaufgabe = null;
+        FreiBereicheZuruecksetzen();
         fortschritt.Ausfuehrungen = fortschritt.ErfolgreicheLaeufe = fortschritt.SpielwieseLaeufe = 0;
         fortschritt.FehlerBehoben = fortschritt.EndlosschleifeGestoppt = false;
         fortschritt.ErsterStart = DateTime.Now;

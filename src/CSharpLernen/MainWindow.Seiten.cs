@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,6 +21,7 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
         if (!geladen) return;
         string neu = sender == NavUebungen ? "uebungen"
             : sender == NavFreieAufgaben ? "freie"
+            : sender == NavPruefung ? "pruefung"
             : sender == NavEditor ? "editor"
             : sender == NavNotizen ? "notizen"
             : sender == NavProjekte ? "projekte"
@@ -123,7 +124,8 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
         switch (name)
         {
             case "uebungen": SeiteUebungen(); break;
-            case "freie": SeiteFreieAufgaben(); break;
+            case "freie": FreiBereichWaehlen(false); SeiteFreieAufgaben(); break;
+            case "pruefung": FreiBereichWaehlen(true); SeiteFreieAufgaben(); break;
             case "editor": SeiteSpielwiese(); break;
             case "projekte": SeiteProjekte(); break;
             case "compiler": SeiteCompiler(); break;
@@ -500,6 +502,25 @@ Console.WriteLine("Hallo! Was möchtest du heute programmieren?");
             }
             frei.Children.Add(Ui.Knopf("Zu den freien Aufgaben", (_, _) => NavFreieAufgaben.IsChecked = true, false, "\uE7C1"));
             SeitenInhalt.Children.Add(Ui.Karte(frei));
+        }
+
+        if (Pruefungskatalog.Stufen.Count > 0)
+        {
+            var pruef = new StackPanel();
+            pruef.Children.Add(Ui.Text("Prüfungsvorbereitung", 15.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 0, 0, 12)));
+            foreach (var s in Pruefungskatalog.Stufen)
+            {
+                int a = s.Aufgaben.Count, g = FreieAufgabenStatus.Erledigt(s, fortschritt.ErledigtePruefungsaufgaben);
+                var zeile = new Grid { Margin = new Thickness(0, 0, 0, 4) };
+                zeile.Children.Add(Ui.Text(s.Titel, 12.5, "TextHell"));
+                var z = Ui.Text($"{g}/{a} erledigt", 11, g == a && a > 0 ? "Gruen" : "TextGedimmt");
+                z.HorizontalAlignment = HorizontalAlignment.Right;
+                zeile.Children.Add(z);
+                pruef.Children.Add(zeile);
+                pruef.Children.Add(new ProgressBar { Maximum = Math.Max(1, a), Value = g, Height = 8, Margin = new Thickness(0, 0, 0, 14) });
+            }
+            pruef.Children.Add(Ui.Knopf("Zur Prüfungsvorbereitung", (_, _) => NavPruefung.IsChecked = true, false, "\uE9D5"));
+            SeitenInhalt.Children.Add(Ui.Karte(pruef));
         }
 
         var weiter = new StackPanel();

@@ -27,6 +27,20 @@ public sealed class AufgabenAnsicht
         if (import && a.Arbeitsauftrag.Length == 0)
             return new AufgabenAnsicht { Auftrag = a.Aufgabentext };
 
+        if (!string.IsNullOrWhiteSpace(a.Pruefcode))
+            return new AufgabenAnsicht
+            {
+                Gegliedert = true,
+                Auftrag = a.Arbeitsauftrag.Length > 0 ? a.Arbeitsauftrag : a.Aufgabentext,
+                Pflicht = new[]
+                {
+                    "Die App untersucht deine Klassen automatisch: Namen, Datentypen, Sichtbarkeit und Parameter müssen zur Vorgabe passen.",
+                    "Danach erzeugt sie Objekte, ruft deine Methoden auf und vergleicht die Ergebnisse.",
+                },
+                Empfehlungen = a.Anforderungen.Where(r => !r.Pflicht && !string.IsNullOrWhiteSpace(r.Meldung)).Select(r => r.Meldung).Distinct().ToList(),
+                Varianten = "Was du oberhalb deiner Klassen zum Ausprobieren schreibst, beachtet die Prüfung nicht. Andere richtige Lösungswege zählen genauso.",
+            };
+
         var tests = a.Tests.Where(t => t != null).ToList();
         // Bis zu vier Fälle. Bei mehr Tests: zuerst ein typischer Fall, dann Fälle mit anderem Ergebnis (Fehleingaben, leere Eingabe).
         var kandidaten = tests.Where(t => AufgabenPruefer.Normalisieren(t.Erwartet).Length > 0).ToList();
