@@ -5,6 +5,7 @@ public static class Hinweise
 {
     static readonly Dictionary<string, string> CompilerTipps = new()
     {
+        ["CS5001"] = "Dein Programm hat nichts zum Ausführen. Schreib oberhalb deiner Klassen mindestens eine Anweisung, zum Beispiel eine Ausgabe, mit der du deine Klasse ausprobierst.",
         ["CS1002"] = "Am Ende des Befehls fehlt ein Semikolon ; – jeder Befehl endet mit ; (meistens am Ende der Zeile davor oder dieser Zeile).",
         ["CS0103"] = "Diesen Namen kennt C# nicht. Hast du dich vertippt (Groß-/Kleinschreibung zählt!) oder die Variable noch nicht deklariert, z. B. mit int zahl = 0; ? Oder wurde sie in einem anderen { }-Block angelegt?",
         ["CS0029"] = "Der Wert passt nicht zum Datentyp der Variable. Beispiel: string in int geht nicht direkt – nimm int.Parse(text). Zahl zu Text: zahl.ToString().",

@@ -21,8 +21,8 @@ public class AufgabentextTests
         return KursLader.AusJson(r.ReadToEnd());
     }
 
-    /// <summary>Lektionsaufgaben und freie Aufgaben – für beide gelten dieselben Regeln.</summary>
-    static IEnumerable<Aufgabe> Alle => Kurs.Lektionen.SelectMany(l => l.Aufgaben).Concat(FreieAufgabenLader.Laden().Alle);
+    /// <summary>Lektionsaufgaben, freie Aufgaben und Prüfungsvorbereitung – für alle gelten dieselben Regeln.</summary>
+    static IEnumerable<Aufgabe> Alle => Kurs.Lektionen.SelectMany(l => l.Aufgaben).Concat(FreieAufgabenLader.Laden().Alle).Concat(FreieAufgabenLader.LadenPruefung().Alle);
 
     /// <summary>Verräterische Bausteine (Name → Muster).</summary>
     static readonly (string Name, string Muster)[] Verraeter =

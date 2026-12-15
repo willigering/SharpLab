@@ -46,6 +46,9 @@ public sealed class Aufgabe
     [JsonPropertyName("topic")] public string Thema { get; set; } = "";
     /// <summary>Optional: der Arbeitsauftrag allein. Fehlt er, gilt der ganze Aufgabentext.</summary>
     [JsonPropertyName("order")] public string Arbeitsauftrag { get; set; } = "";
+    /// <summary>Optional: verstecktes Prüfprogramm (C#), das die Klassen des Nutzers per Reflection untersucht
+    /// (Reiter „Prüfungsvorbereitung“). Ist es gesetzt, ersetzt es den Vergleich der Ausgabe.</summary>
+    [JsonPropertyName("check")] public string Pruefcode { get; set; } = "";
 
     public override string ToString() => Titel;
 }

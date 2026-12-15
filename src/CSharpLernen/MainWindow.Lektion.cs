@@ -420,14 +420,14 @@ public partial class MainWindow
     async Task Pruefen()
     {
         if (laeuft) return;
-        if (seite == "freie" && freieAufgabe != null)
+        if ((seite == "freie" || seite == "pruefung") && freieAufgabe != null)
         {
             await PruefeFreieAufgabe();
             return;
         }
         if (aktuelleAufgabe == null || seite != "lernpfad")
         {
-            Status("Zum Prüfen öffne eine Übung im Lernpfad (Reiter „Übung“) oder eine freie Aufgabe.", "TextGedimmt");
+            Status("Zum Prüfen öffne eine Übung im Lernpfad (Reiter „Übung“), eine freie Aufgabe oder eine Aufgabe der Prüfungsvorbereitung.", "TextGedimmt");
             return;
         }
         if (aktuellerReiter != "uebung") ReiterUebung.IsChecked = true;

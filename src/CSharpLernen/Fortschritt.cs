@@ -1,4 +1,4 @@
-﻿#nullable disable
+#nullable disable
 using System.IO;
 using CSharpLernen.Engine;
 using DevSuite.Speicherung;
@@ -57,6 +57,11 @@ public sealed class Fortschritt
     public Dictionary<string, List<Aufgabe>> ImportierteAufgaben { get; set; } = new();
     /// <summary>Zuletzt geöffnete freie Aufgabe – beim nächsten Öffnen des Reiters geht es dort weiter.</summary>
     public string LetzteFreieAufgabe { get; set; }
+
+    /// <summary>Erledigte Aufgaben im Reiter „Prüfungsvorbereitung“ (getrennt von Lektionen und freien Aufgaben).</summary>
+    public HashSet<string> ErledigtePruefungsaufgaben { get; set; } = new();
+    /// <summary>Zuletzt geöffnete Aufgabe der Prüfungsvorbereitung.</summary>
+    public string LetztePruefungsaufgabe { get; set; }
 
     /// <summary>Beste Anzahl richtiger Quiz-Antworten je Lektion.</summary>
     public Dictionary<string, int> QuizPunkte { get; set; } = new();
@@ -225,6 +230,8 @@ public sealed class Fortschritt
             .Where(kv => kv.Value != null)
             .ToDictionary(kv => kv.Key, kv => kv.Value.Where(a => a != null).ToList());
         if (string.IsNullOrWhiteSpace(LetzteFreieAufgabe)) LetzteFreieAufgabe = null;
+        ErledigtePruefungsaufgaben = Ohne(ErledigtePruefungsaufgaben);
+        if (string.IsNullOrWhiteSpace(LetztePruefungsaufgabe)) LetztePruefungsaufgabe = null;
         Code = Code == null ? new() : Code.Where(kv => !string.IsNullOrWhiteSpace(kv.Key) && kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value);
         EigeneProjekte = EigeneProjekte == null ? new() : EigeneProjekte
             .Where(kv => kv.Key != Guid.Empty && !string.IsNullOrWhiteSpace(kv.Value))
