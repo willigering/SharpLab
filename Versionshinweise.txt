@@ -1,3 +1,9 @@
+SharpLab 1.0.40
+
+- Strg+Enter führt das Programm aus, wie in DBeaver. Das geht auch mitten im Editor und fügt keine neue Zeile ein.
+- Nach „Richtig!“ ist der Knopf „Nächste Aufgabe“ schon markiert: Enter springt zur nächsten Aufgabe. Klickst du in den Editor, schreibt Enter dort wie gewohnt eine neue Zeile.
+- Kein Bezug mehr zur Stadt Lage: Das Beispiel in Lektion 3 spielt jetzt in Detmold. Neue freie Aufgabe „Download nach Detmold“ (schlechte Internetleitung).
+
 SharpLab 1.0.39
 
 - Die kleinen Pfeile zum Ein- und Ausklappen sind weg. Menü, Liste, Aufgabe, Editor und Ausgabe blendest du jetzt nur noch über die Leiste oben rechts ein und aus.
