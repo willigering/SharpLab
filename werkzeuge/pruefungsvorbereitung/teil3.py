@@ -590,7 +590,8 @@ public class Router
 """],
 "Achte im Konstruktor darauf, welches name gemeint ist: Parameter und Feld heißen gleich. Die Warnungen des Compilers helfen dir dabei.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var r = new Router("Core-01", 24);
 Console.WriteLine($"{r.Name} mit {r.Ports} Ports");
 
@@ -710,7 +711,8 @@ public class Paket
 """],
 "Prüfe das Gewicht, bevor du etwas speicherst. Beim Porto gehst du die Stufen von leicht nach schwer durch.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var p = new Paket("Berg, Detmold", 7.5);
 Console.WriteLine(p.Porto());
 

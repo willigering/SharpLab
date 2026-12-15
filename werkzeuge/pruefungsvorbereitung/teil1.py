@@ -375,7 +375,8 @@ public class Monitor
 """],
 "Für Geldbeträge gibt es in C# einen eigenen Datentyp. Wie viele Nachkommastellen erscheinen, kannst du beim Einsetzen in den Text festlegen.",
 start=r"""
-// Hier oben kannst du deine Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du deine Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 
 public class Monitor
@@ -444,7 +445,8 @@ public class Ticket
 """],
 "Vergleiche Zeile für Zeile: Sichtbarkeit (+ oder -), Datentyp, wer schreiben darf und was die Methode tatsächlich tut.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 
 public class Ticket

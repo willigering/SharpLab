@@ -547,7 +547,8 @@ public class Notenrechner
 """],
 "Vergleiche zuerst die Methodenköpfe mit dem Diagramm, dann rechne jede Methode mit den Beispielwerten im Kopf nach.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var rechner = new Notenrechner();
 Console.WriteLine(rechner.Durchschnitt(new int[] { 1, 2, 2 }));
 
@@ -656,7 +657,8 @@ public class Internetleitung
 """],
 "Rechne die Dateigröße zuerst in Megabit um und teile dann durch die Geschwindigkeit der Leitung.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var leitung = new Internetleitung();
 leitung.MbitProSekunde = 16;
 Console.WriteLine(leitung.DownloadSekunden(100));

@@ -337,7 +337,7 @@ public class Fahrkarte
         set
         {
             if (value <= 0)
-                throw new ArgumentException("Der Preis muss größer als 0 sein.");
+                throw new ArgumentException("Preis muss über 0 liegen.");
             preis = value;
         }
     }
@@ -386,7 +386,8 @@ public class Fahrkarte
 """],
 "Vergleiche Sichtbarkeit, Konstruktor, Prüfung und Rechnung Zeile für Zeile mit der Vorgabe.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var karte = new Fahrkarte(8.40m, true);
 Console.WriteLine(karte.Endpreis());
 
@@ -400,7 +401,7 @@ public class Fahrkarte
         set
         {
             if (value < 0)
-                throw new ArgumentException("Der Preis muss größer als 0 sein.");
+                throw new ArgumentException("Preis muss über 0 liegen.");
             preis = value;
         }
     }
@@ -527,7 +528,8 @@ public class Vorstellung
 """],
 "Achte bei der Platznummer auf den Unterschied zwischen Nummer und Position im Array. Bei der Prozentrechnung zählt jede Nachkommastelle.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var v = new Vorstellung("Hermann der Cherusker", 4);
 Console.WriteLine(v.Film);
 """ + VORSTELLUNG_KOPF + r"""
@@ -1108,7 +1110,8 @@ public static class Netzplaner
 "Die Maske besteht aus so vielen Einsen, wie das Präfix angibt. Teile sie in vier Gruppen zu je acht Bit auf.")
 
 LAGER_START = r"""
-// Hier oben kannst du die Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var lager = new Lager();
 lager.Einlagern("Patchkabel", 20);
 lager.Einlagern("Patchkabel", 5);

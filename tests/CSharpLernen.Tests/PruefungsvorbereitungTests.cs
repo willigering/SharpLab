@@ -46,6 +46,21 @@ public class PruefungsvorbereitungTests
 
     static Aufgabe Finde(string id) => Katalog.Alle.Single(a => a.Id == id);
 
+    /// <summary>Willi will nie abgeschnittene Texte: Startcode passt ohne seitliches Scrollen in den Editor.</summary>
+    [Fact]
+    public void Startcode_hat_keine_ueberlangen_Zeilen()
+    {
+        var zuLang = new List<string>();
+        foreach (var a in Katalog.Alle)
+            foreach (var zeile in a.Startcode.Replace("\r", "").Split('\n'))
+            {
+                bool kommentar = zeile.TrimStart().StartsWith("//");
+                if (zeile.Length > 80 || (kommentar && zeile.Length > 70))
+                    zuLang.Add($"{a.Id} ({zeile.Length} Zeichen): {zeile.Trim()}");
+            }
+        Assert.True(zuLang.Count == 0, "Zu lange Startcode-Zeilen:\n" + string.Join("\n", zuLang));
+    }
+
     [Fact]
     public void Katalog_ist_vollstaendig()
     {

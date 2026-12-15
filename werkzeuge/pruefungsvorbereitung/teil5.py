@@ -1031,7 +1031,8 @@ public class Bus : Fahrzeug
 """],
 "Schau dir an, was an den Konstruktor der Basisklasse weitergereicht wird, und wie die beiden Beschreibung-Methoden zusammenspielen.",
 start=r"""
-// Hier oben kannst du die Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Fahrzeug f = new Bus("DT-B 9", 50);
 Console.WriteLine(f.Beschreibung());
 
@@ -1204,7 +1205,8 @@ public class Verteiler
 """],
 "Orientiere dich an der Klasse Email. Der Verteiler muss nicht wissen, ob er eine E-Mail oder eine SMS vor sich hat.",
 start=r"""
-// Hier oben kannst du die Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var mail = new Email("admin@netzwerk-detmold.de");
 Console.WriteLine(mail.Senden("Test"));
 """ + BENACHRICHTIGUNG + r"""

@@ -314,7 +314,8 @@ public class Inventar
 """],
 "Eine Liste muss erst erzeugt werden, bevor man etwas hineinlegen kann. Für die Bezeichnungen baust du eine neue Liste und füllst sie Gerät für Gerät.",
 start=r"""
-// Hier oben kannst du deine Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du deine Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 """ + INVENTAR_GERAET + r"""
 // Schreib die Klasse Inventar unter diese Zeile.
@@ -411,7 +412,8 @@ public class Geraeteliste
 """],
 "Geh die Geräte nacheinander durch und vergleiche die Nummern. Beim Ausmustern kannst du die Suche wiederverwenden.",
 start=r"""
-// Hier oben kannst du deine Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du deine Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 """ + INVENTAR_GERAET + r"""
 // Schreib die Klasse Geraeteliste unter diese Zeile.
@@ -521,7 +523,8 @@ public class Warenkorb
 """],
 "Jede Position kann ihre eigene Summe ausrechnen. Beim Versand gibt es drei Fälle, der leere Korb ist einer davon.",
 start=r"""
-// Hier oben kannst du deine Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du deine Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 """ + POSITION + r"""
 // Schreib die Klasse Warenkorb unter diese Zeile.
@@ -656,7 +659,8 @@ public class Bibliothek
 """],
 "Beim Ausleihen müssen zwei Dinge zugleich stimmen: der Titel und der Zustand des Buchs.",
 start=r"""
-// Hier oben kannst du deine Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du deine Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 """ + BUCH + r"""
 // Schreib die Klasse Bibliothek unter diese Zeile.
@@ -872,7 +876,8 @@ public class Teilnehmerliste
 """],
 "Starte mit dem Absturz: Was ist die Liste, bevor jemand etwas hineinlegt? Dann rechne die Grenzfälle mit 2 Plätzen im Kopf durch.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var liste = new Teilnehmerliste(2);
 Console.WriteLine(liste.Anzahl());
 
@@ -987,7 +992,8 @@ public class Parkhaus
 """],
 "Die freien Plätze ergeben sich aus Stellplätzen und belegten Plätzen. Manche Listenmethoden melden selbst zurück, ob sie etwas gefunden haben.",
 start=r"""
-// Hier oben kannst du die Klasse ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du die Klasse ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 var ph = new Parkhaus(2);
 Console.WriteLine(ph.Stellplaetze);
 
@@ -1166,7 +1172,8 @@ public class Rangliste
 """],
 "Merk dir beim Durchlaufen den bisher besten Spieler. Nur wer echt mehr Punkte hat, löst ihn ab.",
 start=r"""
-// Hier oben kannst du deine Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+// Hier oben kannst du deine Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 """ + SPIELER + r"""
 // Schreib die Klasse Rangliste unter diese Zeile.

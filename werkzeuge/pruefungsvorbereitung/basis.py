@@ -8,7 +8,8 @@ Musterlösung besteht und weder Startcode noch Fehllösung durchkommen.
 
 BLOECKE = []
 
-START = """// Hier oben kannst du deine Klassen ausprobieren. Die Prüfung beachtet diesen Teil nicht.
+START = """// Hier oben kannst du deine Klassen ausprobieren.
+// Die Prüfung beachtet diesen Teil nicht.
 Console.WriteLine("Bereit zum Testen.");
 
 // Schreib deine Klassen unter diese Zeile.
