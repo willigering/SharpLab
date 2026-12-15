@@ -1,3 +1,10 @@
+SharpLab 1.0.41
+
+- Neuer Reiter „Prüfungsvorbereitung“ mit 67 Aufgaben in 6 Themenblöcken: Klassen und Objekte, Methoden und Rückgabewerte, Konstruktoren und Kapselung, static und Listen, Vererbung mit abstract und Interfaces sowie prüfungsnahe Aufgaben mit UML-Diagrammen, Fehlersuche und Code-Lücken.
+- Jede Prüfungsaufgabe beginnt mit einer kurzen Situation und dann dem Auftrag. Die App prüft deine Klassen automatisch und sagt dir auf Deutsch, was noch fehlt, ohne die Lösung zu verraten. Dein Fortschritt dort wird eigens gespeichert und auf der Seite „Fortschritt“ angezeigt.
+- Viele richtige Antworten hintereinander werden belohnt: Ab der sechsten richtigen Antwort in Folge erscheint unter „Richtig!“ mit etwas Glück „✨ Du bist ein Genie! ✨“.
+- Das Mausrad über den kleinen Code-, Terminal- und Ausgabekästen im Lernpfad und in der Theorie scrollt jetzt die Seite weiter. Lange Zeilen in einem Kasten schiebst du mit Umschalt+Mausrad zur Seite. Große Editoren und Terminals scrollen wie bisher selbst.
+
 SharpLab 1.0.40
 
 - Strg+Enter führt das Programm aus, wie in DBeaver. Das geht auch mitten im Editor und fügt keine neue Zeile ein.
