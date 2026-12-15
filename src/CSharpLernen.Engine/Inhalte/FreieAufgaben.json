@@ -1005,6 +1005,53 @@
      "wrong": [
       "string[] woerter = Console.ReadLine().Split(' ');\nstring laengstes = woerter[0];\nforeach (string wort in woerter) if (wort.Length >= laengstes.Length) laengstes = wort;\nConsole.WriteLine($\"Längstes Wort: {laengstes} ({laengstes.Length} Buchstaben)\");\n"
      ]
+    },
+    {
+     "id": "fm13",
+     "title": "Download nach Detmold",
+     "topic": "Rechnen & Texte",
+     "task": "Das Büro in Detmold hat nur eine schlechte DSL-Leitung mit 6 Megabit pro Sekunde. Lies die Größe einer Datei in Megabyte ein und gib aus, wie lange der Download dauert, auf eine Nachkommastelle gerundet.\n\nBeispiel: Bei 60 MB erscheint `Dauer: 80,0 Sekunden`.\n\nEine Frage vor der Eingabe ist erlaubt.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "Console.Write(\"Dateigröße in MB: \");\ndouble mb = double.Parse(Console.ReadLine());\ndouble sekunden = mb * 8 / 6;\nConsole.WriteLine($\"Dauer: {sekunden:F1} Sekunden\");\n",
+     "hint": "Die Leitung rechnet in Bit, die Datei in Byte. Zuerst beides auf dieselbe Einheit bringen, dann teilen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "60"
+       ],
+       "expected": "Dauer: 80,0 Sekunden"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Dauer: 4,0 Sekunden"
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Dauer: 13,3 Sekunden"
+      },
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "Dauer: 133,3 Sekunden"
+      },
+      {
+       "input": [
+        "0,5"
+       ],
+       "expected": "Dauer: 0,7 Sekunden"
+      }
+     ],
+     "requirements": [],
+     "wrong": [
+      "double mb = double.Parse(Console.ReadLine());\nConsole.WriteLine($\"Dauer: {mb / 6:F1} Sekunden\");\n",
+      "double mb = double.Parse(Console.ReadLine());\nConsole.WriteLine($\"Dauer: {mb * 6 / 8:F1} Sekunden\");\n"
+     ]
     }
    ]
   },

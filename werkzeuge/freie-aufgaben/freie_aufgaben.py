@@ -736,6 +736,24 @@ a("fm12", "Längstes Wort", "Texte",
     foreach (string wort in woerter) if (wort.Length >= laengstes.Length) laengstes = wort;
     Console.WriteLine($"Längstes Wort: {laengstes} ({laengstes.Length} Buchstaben)");
   ''')]),
+a("fm13", "Download nach Detmold", "Rechnen & Texte",
+  "Das Büro in Detmold hat nur eine schlechte DSL-Leitung mit 6 Megabit pro Sekunde. Lies die Größe einer Datei in Megabyte ein und gib aus, wie lange der Download dauert, auf eine Nachkommastelle gerundet.\n\nBeispiel: Bei 60 MB erscheint `Dauer: 80,0 Sekunden`.\n\n" + FRAGE,
+  c('''
+    Console.Write("Dateigröße in MB: ");
+    double mb = double.Parse(Console.ReadLine());
+    double sekunden = mb * 8 / 6;
+    Console.WriteLine($"Dauer: {sekunden:F1} Sekunden");
+  '''),
+  "Die Leitung rechnet in Bit, die Datei in Byte. Zuerst beides auf dieselbe Einheit bringen, dann teilen.",
+  [t(["60"], "Dauer: 80,0 Sekunden"), t(["3"], "Dauer: 4,0 Sekunden"), t(["10"], "Dauer: 13,3 Sekunden"),
+   t(["100"], "Dauer: 133,3 Sekunden"), t(["0,5"], "Dauer: 0,7 Sekunden")],
+  falsch=[c('''
+    double mb = double.Parse(Console.ReadLine());
+    Console.WriteLine($"Dauer: {mb / 6:F1} Sekunden");
+  '''), c('''
+    double mb = double.Parse(Console.ReadLine());
+    Console.WriteLine($"Dauer: {mb * 6 / 8:F1} Sekunden");
+  ''')]),
 ]
 
 # ============================================================== SCHWER
