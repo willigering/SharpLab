@@ -1,3 +1,9 @@
+SharpLab 1.0.39
+
+- Die kleinen Pfeile zum Ein- und Ausklappen sind weg. Menü, Liste, Aufgabe, Editor und Ausgabe blendest du jetzt nur noch über die Leiste oben rechts ein und aus.
+- Die Breite des Menüs stellst du durch Ziehen am Rand ein.
+- Neuer Knopf „Zurücksetzen“ (Strg+0) am Ende der Leiste: Er blendet alle Bereiche wieder ein und stellt Breiten und Höhen auf Standard. Das wird gespeichert.
+
 SharpLab 1.0.38
 
 - Programme laufen jetzt in einem eigenen Prozess. „Ausführen“ und „Aufgabe prüfen“ können eine Endlosschleife oder ein blockierendes Programm hart beenden; das nächste Ausführen funktioniert danach normal. Eingabe, Ausgabe, Fehlermeldungen und Zeilennummern bleiben wie gewohnt.
