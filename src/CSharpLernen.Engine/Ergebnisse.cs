@@ -8,6 +8,8 @@ public enum Ausgang
     Zeitueberschreitung,
     Abgebrochen,
     ZuVielAusgabe,
+    /// <summary>C#Lab selbst ist ausgefallen. Der Code des Nutzers ist daran nicht schuld.</summary>
+    Intern,
 }
 
 /// <summary>Eine Fehlermeldung des Compilers, mit Zeilennummer und Anfänger-Tipp.</summary>

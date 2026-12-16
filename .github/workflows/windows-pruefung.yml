@@ -18,6 +18,11 @@ jobs:
           dotnet-version: '10.0.x'
       - name: App bauen
         run: dotnet publish src/CSharpLernen/CSharpLernen.csproj -c Release -o gebaut
+      - name: Compiler und echte App prüfen
+        env:
+          SHARPLAB_EXE: ${{ github.workspace }}\gebaut\SharpLab.exe
+          SHARPLAB_REQUIRE_APP: "1"
+        run: dotnet test tests/CSharpLernen.Tests/CSharpLernen.Tests.csproj -c Release
       - name: Fensteraufteilung auf Windows prüfen
         shell: pwsh
         run: ./werkzeuge/fenstertest.ps1 -Exe "$PWD/gebaut/SharpLab.exe" -DatenOrdner "$env:APPDATA\CSharpLernen"

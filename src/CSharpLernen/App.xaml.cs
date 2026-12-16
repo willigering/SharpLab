@@ -9,19 +9,13 @@ public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Hintergrundmodi dürfen kein Fenster öffnen. StartupUri lässt sich nicht auf null setzen
+        // (ArgumentNullException) – deshalb steht es nicht in App.xaml, und diese Pfade enden hier.
         if (e.Args.Length == 2 && e.Args[0] == ExternesTerminal.Argument)
-        {
-            StartupUri = null;
-            Shutdown(ExternesTerminal.Starten(e.Args[1]));
-            return;
-        }
+            Environment.Exit(ExternesTerminal.Starten(e.Args[1]));
         if (e.Args.Length == 1 && e.Args[0] == LaufHost.Argument)
-        {
-            // Kindprozess für „Ausführen“ und „Aufgabe prüfen“: kein Fenster, nur das Nutzerprogramm laufen lassen.
-            StartupUri = null;
-            Shutdown(LaufHost.Hauptprogramm());
-            return;
-        }
+            Environment.Exit(LaufHost.Hauptprogramm());
+
         ProzessAusfuehrer.Startdatei = Environment.ProcessPath;
         DispatcherUnhandledException += BeiUnbehandeltemFehler;
         AppDomain.CurrentDomain.UnhandledException += (_, a) =>
@@ -36,6 +30,7 @@ public partial class App : Application
         Mausrad.Installieren();
         Farbdesign.Vorbereiten(Resources);
         base.OnStartup(e);
+        new MainWindow().Show();
     }
 
     static readonly (string Key, double Normal, double Minimum)[] Flaechen =

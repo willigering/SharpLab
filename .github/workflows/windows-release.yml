@@ -14,7 +14,23 @@ concurrency:
   group: sharplab-windows-release
 
 jobs:
+  windows-ausfuehrung:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: App bauen
+        run: dotnet build src/CSharpLernen/CSharpLernen.csproj -c Release
+      - name: Ausführung in der echten App prüfen
+        env:
+          SHARPLAB_EXE: ${{ github.workspace }}\src\CSharpLernen\bin\Release\net10.0-windows\SharpLab.exe
+          SHARPLAB_REQUIRE_APP: "1"
+        run: dotnet test tests/CSharpLernen.Tests/CSharpLernen.Tests.csproj -c Release
   release:
+    needs: windows-ausfuehrung
     if: github.ref == 'refs/heads/main'
     # Fest auf 24.04: das 26.04-Image findet das Paket nsis nicht.
     runs-on: ubuntu-24.04

@@ -775,6 +775,10 @@ public partial class MainWindow : Window
             case Ausgang.Abgebrochen:
                 Status("■ Programm gestoppt.", "TextGedimmt");
                 break;
+            case Ausgang.Intern:
+                Status("Interner Fehler von C#Lab. Dein Code wurde nicht verändert.", "Gelb");
+                LaufMeldungZeigen((r.FehlerText ?? "C#Lab konnte das Programm nicht starten.") + (r.Tipp != null ? "\n" + r.Tipp : ""), true);
+                break;
         }
         LogZeile($"Ergebnis: {r.Ausgang} · Laufzeit {sek} · gesamt {gesamt.TotalSeconds:0.00} s");
     }
@@ -800,7 +804,10 @@ public partial class MainWindow : Window
             raster.ColumnDefinitions.Add(new ColumnDefinition());
             raster.Children.Add(Ui.Icon(m.IstWarnung ? "\uE7BA" : "\uEA39", 16, m.IstWarnung ? "Gelb" : "Rot"));
             var sp = new StackPanel();
-            sp.Children.Add(Ui.Text($"Zeile {m.Zeile}, Spalte {m.Spalte}  ·  {m.Code}", 11, m.IstWarnung ? "Gelb" : "Rot", FontWeights.SemiBold));
+            string kopf = m.Code == "INTERN"
+                ? "Interner Fehler von C#Lab"
+                : $"Zeile {m.Zeile}, Spalte {m.Spalte}  ·  {m.Code}";
+            sp.Children.Add(Ui.Text(kopf, 11, m.IstWarnung ? "Gelb" : "Rot", FontWeights.SemiBold));
             sp.Children.Add(Ui.Text(m.Text, 11.5, "TextHell"));
             if (m.Tipp != null) sp.Children.Add(Ui.Text("Tipp: " + m.Tipp, 11.5, "Akzent", rand: new Thickness(0, 3, 0, 0)));
             Grid.SetColumn(sp, 1);

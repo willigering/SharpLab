@@ -59,7 +59,7 @@ public static class ProzessAusfuehrer
 
         using (prozess)
         {
-            _ = Task.Run(() => { try { prozess.StandardError.ReadToEnd(); } catch { } });
+            var stderrTask = Task.Run(() => { try { return prozess.StandardError.ReadToEnd(); } catch { return ""; } });
             var ausgabe = new StringBuilder();
             Laufergebnis? ergebnis = null;
             string? hostFehler = null;
@@ -170,13 +170,34 @@ public static class ProzessAusfuehrer
                     FehlerText = $"Dein Programm lief länger als {optionen.Zeitlimit.TotalSeconds:0} Sekunden und wurde gestoppt.",
                     Tipp = "Wahrscheinlich eine Endlosschleife oder ein Aufruf, der nie zurückkehrt: Ändert sich die Bedingung deiner Schleife irgendwann?",
                 };
+            string stderr = "";
+            try { stderr = await stderrTask.WaitAsync(TimeSpan.FromSeconds(2)).ConfigureAwait(false); } catch { }
+            string? einzelheit = ErsteZeile(stderr) ?? hostFehler;
             return new Laufergebnis
             {
-                Ausgang = Ausgang.Laufzeitfehler, Ausgabe = teil, Meldungen = k.Meldungen, Dauer = gesamt.Elapsed,
-                FehlerText = "Das Programm wurde unerwartet beendet." + (hostFehler != null ? " (" + hostFehler + ")" : ""),
-                Tipp = "Läuft die Aufgabe nur manchmal? Dann prüfe, ob dein Programm sich selbst beendet (Environment.Exit) oder den Speicher füllt.",
+                Ausgang = Ausgang.Intern, Ausgabe = teil, Dauer = gesamt.Elapsed, FehlerTyp = "INTERN",
+                Meldungen = new[]
+                {
+                    new CompilerMeldung(0, 0, "INTERN",
+                        "C#Lab konnte dein Programm nicht starten. Das liegt an C#Lab, nicht an deinem Code.",
+                        "Dein Code wurde nicht verändert. Führ ihn noch einmal aus. Wenn es wieder passiert, ist das ein Fehler in C#Lab."),
+                },
+                FehlerText = "C#Lab konnte dein Programm nicht starten. Das liegt an C#Lab, nicht an deinem Code.",
+                Tipp = einzelheit == null ? "Dein Code wurde nicht verändert. Führ ihn noch einmal aus." : "Technische Einzelheit: " + einzelheit,
             };
         }
+    }
+
+    static string? ErsteZeile(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        foreach (var roh in text.Split('\n'))
+        {
+            string zeile = roh.Trim();
+            if (zeile.Length == 0) continue;
+            return zeile.Length <= 300 ? zeile : zeile[..300];
+        }
+        return null;
     }
 
     static void BeendeBaum(Process p)

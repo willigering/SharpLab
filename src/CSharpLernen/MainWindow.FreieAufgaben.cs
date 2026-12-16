@@ -575,6 +575,8 @@ public partial class MainWindow
                 fortschritt.ErfolgreicheLaeufe++;
                 Status("✓ Kompilierung erfolgreich · Richtig! Aufgabe erledigt. 🎉", "Gruen");
             }
+            else if (r.Lauf?.Ausgang == Ausgang.Intern)
+                Status("Interner Fehler von C#Lab. Dein Code wurde nicht verändert.", "Gelb");
             else
             {
                 Status("✗ Noch nicht ganz – Details siehst du links unter der Aufgabe.", "Gelb");

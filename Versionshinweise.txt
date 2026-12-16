@@ -1,3 +1,9 @@
+SharpLab 1.0.42
+
+- „Ausführen“ und „Aufgabe prüfen“ starten deinen Code wieder. Seit Version 1.0.38 ist der Ausführer abgestürzt, bevor das Programm beginnen konnte. Eine Abfrage wie „Geben Sie Ihr Alter ein“ wartet wieder auf die Eingabe und zeigt danach die Ausgabe.
+- Fällt C#Lab selbst aus, steht das als interner Fehler da. Dein Code wird dabei nicht als fehlerhaft markiert und nicht verändert.
+- Bevor eine neue Version erscheint, prüft die Pipeline auf Windows, dass die App eingegebenen C#-Code wirklich übersetzt und ausführt.
+
 SharpLab 1.0.41
 
 - Neuer Reiter „Prüfungsvorbereitung“ mit 67 Aufgaben in 6 Themenblöcken: Klassen und Objekte, Methoden und Rückgabewerte, Konstruktoren und Kapselung, static und Listen, Vererbung mit abstract und Interfaces sowie prüfungsnahe Aufgaben mit UML-Diagrammen, Fehlersuche und Code-Lücken.

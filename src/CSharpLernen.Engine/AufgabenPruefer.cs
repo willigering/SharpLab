@@ -150,6 +150,12 @@ public static class AufgabenPruefer
                     };
                 case Ausgang.Abgebrochen:
                     return new Pruefergebnis { Bestanden = false, Titel = "Prüfung abgebrochen", Lauf = lauf };
+                case Ausgang.Intern:
+                    return new Pruefergebnis
+                    {
+                        Bestanden = false, Titel = "Interner Fehler von C#Lab", Lauf = lauf,
+                        Details = (lauf.FehlerText ?? "C#Lab konnte das Programm nicht starten.") + "\nDein Code wurde nicht verändert.",
+                    };
                 case Ausgang.Erfolg:
                     break;
                 default:
@@ -221,6 +227,12 @@ public static class AufgabenPruefer
                 };
             case Ausgang.Abgebrochen:
                 return new Pruefergebnis { Bestanden = false, Titel = "Prüfung abgebrochen", Lauf = sauber };
+            case Ausgang.Intern:
+                return new Pruefergebnis
+                {
+                    Bestanden = false, Titel = "Interner Fehler von C#Lab", Lauf = sauber,
+                    Details = (lauf.FehlerText ?? "C#Lab konnte das Programm nicht starten.") + "\nDein Code wurde nicht verändert.",
+                };
             case Ausgang.Erfolg:
                 break;
             default:
