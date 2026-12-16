@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     // Editor-Zustand
     string editorSchluessel;
     string editorStandardCode = "";
+    Aufgabe editorAufgabe;
     bool editorGeaendert;
     bool ladeEditor;
     FehlerMarkierer markierer;
@@ -245,7 +246,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Wechselt, welcher Code im Editor steht (Beispiel, Aufgabe, Spielwiese). Der alte Code wird gespeichert.</summary>
-    void SetzeEditorKontext(string schluessel, string standardCode, IEnumerable<string> eingabe, string beschreibung)
+    void SetzeEditorKontext(string schluessel, string standardCode, IEnumerable<string> eingabe, string beschreibung, Aufgabe aufgabe = null)
     {
         if (schluessel == editorSchluessel)
         {
@@ -257,9 +258,11 @@ public partial class MainWindow : Window
         SpeichereEditor();
         editorSchluessel = schluessel;
         editorStandardCode = standardCode ?? "";
+        editorAufgabe = aufgabe;
         vervollstaendiger?.Schliessen();
         ladeEditor = true;
-        Editor.Text = fortschritt.Code.TryGetValue(schluessel, out var c) ? c : editorStandardCode;
+        string gespeicherterCode = fortschritt.Code.TryGetValue(schluessel, out var c) ? c : editorStandardCode;
+        Editor.Text = editorAufgabe == null ? gespeicherterCode : AufgabenKommentar.MitKopf(editorAufgabe, gespeicherterCode);
         Editor.Document.UndoStack.ClearAll();
         Editor.ScrollToHome();
         ladeEditor = false;
@@ -278,8 +281,10 @@ public partial class MainWindow : Window
     void SpeichereEditor()
     {
         if (editorSchluessel == null || !editorGeaendert) return;
-        if (Editor.Text == editorStandardCode) fortschritt.Code.Remove(editorSchluessel);
-        else fortschritt.Code[editorSchluessel] = Editor.Text;
+        // Der automatisch erzeugte Aufgabenkommentar gehört nicht zum persönlichen Lernstand.
+        string code = editorAufgabe == null ? Editor.Text : AufgabenKommentar.OhneKopf(Editor.Text);
+        if (code == editorStandardCode) fortschritt.Code.Remove(editorSchluessel);
+        else fortschritt.Code[editorSchluessel] = code;
         editorGeaendert = false;
         UngespeichertPunkt.Visibility = Visibility.Collapsed;
         fortschritt.Speichern();
@@ -296,7 +301,7 @@ public partial class MainWindow : Window
     /// <summary>Ersetzt den Editor-Inhalt (rückgängig machbar mit Strg+Z).</summary>
     void CodeInEditor(string code)
     {
-        Editor.Document.Text = code;
+        Editor.Document.Text = editorAufgabe == null ? code : AufgabenKommentar.MitKopf(editorAufgabe, code);
         Editor.ScrollToHome();
         Editor.Focus();
     }

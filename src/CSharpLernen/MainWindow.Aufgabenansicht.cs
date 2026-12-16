@@ -18,44 +18,47 @@ public partial class MainWindow
     }
 
     /// <summary>„Deine Aufgabe“, „Beispiele“ und „Das wird geprüft“ als eigene, gut auffindbare Blöcke.</summary>
-    void AufgabeAnsichtBauen(Panel host, Aufgabe a)
+    void AufgabeAnsichtBauen(Panel host, Aufgabe a, bool nurPruefung = false)
     {
         var ansicht = AufgabenAnsicht.Bauen(a);
         if (!ansicht.Gegliedert)
         {
-            Ui.Markdown(host, ansicht.Auftrag, null);
+            if (!nurPruefung) Ui.Markdown(host, ansicht.Auftrag, null);
             return;
         }
 
-        var auftrag = new StackPanel();
-        auftrag.Children.Add(Ui.Text("Deine Aufgabe", 13, "Akzent", FontWeights.Bold, new Thickness(0, 0, 0, 6)));
-        Ui.Markdown(auftrag, ansicht.Auftrag, null);
-        host.Children.Add(Block(auftrag, "Akzent", "DeineAufgabe", "Deine Aufgabe"));
-
-        if (ansicht.Beispiele.Count > 0)
+        if (!nurPruefung)
         {
-            var bsp = new StackPanel();
-            bsp.Children.Add(Ui.Text("Beispiele", 13, "TextHell", FontWeights.Bold, new Thickness(0, 0, 0, 6)));
-            bsp.Children.Add(Ui.Text(ansicht.Beispiele.Any(b => b.Eingabe.Length > 0)
-                ? "So soll sich dein Programm verhalten. Probiere es danach mit F5 aus."
-                : "So soll die Ausgabe aussehen.", 11.5, "TextGedimmt", rand: new Thickness(0, 0, 0, 6)));
-            foreach (var b in ansicht.Beispiele)
+            var auftrag = new StackPanel();
+            auftrag.Children.Add(Ui.Text("Deine Aufgabe", 13, "Akzent", FontWeights.Bold, new Thickness(0, 0, 0, 6)));
+            Ui.Markdown(auftrag, ansicht.Auftrag, null);
+            host.Children.Add(Block(auftrag, "Akzent", "DeineAufgabe", "Deine Aufgabe"));
+
+            if (ansicht.Beispiele.Count > 0)
             {
-                var gitter = new Grid { Margin = new Thickness(0, 0, 0, 8) };
-                if (b.Eingabe.Length > 0)
+                var bsp = new StackPanel();
+                bsp.Children.Add(Ui.Text("Beispiele", 13, "TextHell", FontWeights.Bold, new Thickness(0, 0, 0, 6)));
+                bsp.Children.Add(Ui.Text(ansicht.Beispiele.Any(b => b.Eingabe.Length > 0)
+                    ? "So soll sich dein Programm verhalten. Probiere es danach mit F5 aus."
+                    : "So soll die Ausgabe aussehen.", 11.5, "TextGedimmt", rand: new Thickness(0, 0, 0, 6)));
+                foreach (var b in ansicht.Beispiele)
                 {
-                    gitter.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 80 });
-                    gitter.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
-                    gitter.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star), MinWidth = 120 });
-                    gitter.Children.Add(AusgabeSpalte("Eingabe", b.Eingabe));
-                    var rechts = AusgabeSpalte("Ausgabe", b.Ausgabe);
-                    Grid.SetColumn(rechts, 2);
-                    gitter.Children.Add(rechts);
+                    var gitter = new Grid { Margin = new Thickness(0, 0, 0, 8) };
+                    if (b.Eingabe.Length > 0)
+                    {
+                        gitter.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 80 });
+                        gitter.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
+                        gitter.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star), MinWidth = 120 });
+                        gitter.Children.Add(AusgabeSpalte("Eingabe", b.Eingabe));
+                        var rechts = AusgabeSpalte("Ausgabe", b.Ausgabe);
+                        Grid.SetColumn(rechts, 2);
+                        gitter.Children.Add(rechts);
+                    }
+                    else gitter.Children.Add(AusgabeSpalte("Ausgabe", b.Ausgabe));
+                    bsp.Children.Add(gitter);
                 }
-                else gitter.Children.Add(AusgabeSpalte("Ausgabe", b.Ausgabe));
-                bsp.Children.Add(gitter);
+                host.Children.Add(Block(bsp, "Rand", "Beispiele", "Beispiele"));
             }
-            host.Children.Add(Block(bsp, "Rand", "Beispiele", "Beispiele"));
         }
 
         var pruef = new StackPanel();

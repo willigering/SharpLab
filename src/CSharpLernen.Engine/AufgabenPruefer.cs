@@ -35,8 +35,10 @@ public static class AufgabenPruefer
 
         // Anforderungen an den Code. Pflichtanforderungen gehören zum Lernziel: Stimmt nur die Ausgabe, ist die Aufgabe
         // noch nicht gelöst. Alle anderen sind Hinweise: Stimmt die Ausgabe, gilt die Aufgabe als gelöst.
-        string ohneKommentare = OhneKommentare(code);
-        bool Fehlt(Anforderung a) => !AnforderungErfuellt(a, a.MitKommentaren ? code : ohneKommentare);
+        // Automatische Aufgabenbeschreibungen dürfen insbesondere Kommentar-Lernziele nicht erfüllen.
+        string eigenerCode = AufgabenKommentar.OhneKopf(code);
+        string ohneKommentare = OhneKommentare(eigenerCode);
+        bool Fehlt(Anforderung a) => !AnforderungErfuellt(a, a.MitKommentaren ? eigenerCode : ohneKommentare);
         var fehlendePflicht = aufgabe.Anforderungen.Where(a => a.Pflicht && Fehlt(a))
             .Select(a => a.Meldung).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
         var fehlend = aufgabe.Anforderungen.Where(a => !a.Pflicht && Fehlt(a))
