@@ -1,6 +1,6 @@
 ﻿# Startet die App auf echtem Windows, bedient die Fensteraufteilung und prüft, dass nichts abgeschnitten ist.
 param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$DatenOrdner,
-      [string[]]$Pflicht = @('Standard', 'Fokus', 'Programm ausführen'), [string]$Bilder = "$env:TEMP\fenstertest")
+      [string[]]$Pflicht = @('Zurücksetzen', 'Fokus', 'Programm ausführen'), [string]$Bilder = "$env:TEMP\fenstertest")
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
 Add-Type @'
@@ -114,7 +114,9 @@ $p = Starte
 Pruefe ((Zustand).Fokus -eq $true) 'Aufteilung ist nach dem Neustart noch gespeichert'
 Pruefe ($null -ne (Knopf $p 'Fokus beenden')) 'Fokusansicht wird wiederhergestellt'
 Foto 'neustart'
-Druecke $p 'Standard'
-Pruefe ((Zustand).Fokus -eq $false -and (@((Zustand).Verborgen) -join ',') -eq 'liste') 'Standard setzt auf die neue Aufteilung zurück (Lektionsliste ausgeblendet)'
+Druecke $p 'Zurücksetzen'
+$z = Zustand
+Pruefe ($z.Fokus -eq $false -and @($z.Verborgen).Count -eq 0) 'Zurücksetzen beendet den Fokus und blendet alle Bereiche wieder ein'
+Pruefe ($z.NavBreite -eq 210 -and $z.ListeBreite -eq 280 -and [Math]::Abs($z.LektionAnteil - 0.38) -lt 0.0001 -and $z.AusgabeHoehe -eq 360) 'Zurücksetzen stellt die Standardmaße wieder her'
 Beende $p
 Bilder-Ausgeben
