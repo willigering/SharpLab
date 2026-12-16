@@ -32,23 +32,15 @@ public static class AufgabenKommentar
         }
 
         Zeilen(aufgabe.Titel);
-        Zeilen("");
         Zeilen(ansicht.Auftrag, umbrechen: true);
-        for (int i = 0; i < ansicht.Beispiele.Count; i++)
+        // Nur ein sichtbares Beispiel; die Prüfung verwendet weiterhin sämtliche Testfälle.
+        if (ansicht.Beispiele.Count > 0)
         {
-            var beispiel = ansicht.Beispiele[i];
-            Zeilen("");
-            string nummer = ansicht.Beispiele.Count > 1 ? $" (Beispiel {i + 1})" : "";
+            var beispiel = ansicht.Beispiele[0];
             if (beispiel.Eingabe.Length > 0)
-            {
-                Zeilen("Eingabe" + nummer + ":");
-                Zeilen(beispiel.Eingabe);
-            }
-            Zeilen("Erwartete Ausgabe" + nummer + ":");
-            Zeilen(beispiel.Ausgabe);
+                Zeilen("Eingabe: " + beispiel.Eingabe);
+            Zeilen("Erwartete Ausgabe: " + beispiel.Ausgabe);
         }
-        Zeilen("");
-        Zeilen("Schreibe deinen Code unter diesen Kommentar. F5 = Ausführen, F6 = Prüfen.");
         text.Append(Ende).Append("\n\n");
         return text.Append(OhneKopf(code)).ToString();
     }
