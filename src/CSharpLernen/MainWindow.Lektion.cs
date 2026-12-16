@@ -307,7 +307,7 @@ public partial class MainWindow
         }
         aktuelleAufgabe = aufgabe;
         PruefenKnopf.Visibility = Visibility.Visible;
-        SetzeEditorKontext(aufgabe.Id, aufgabe.Startcode, aufgabe.Tests.FirstOrDefault()?.Eingabe ?? new List<string>(), "Übung " + (l.Aufgaben.IndexOf(aufgabe) + 1));
+        SetzeEditorKontext(aufgabe.Id, aufgabe.Startcode, aufgabe.Tests.FirstOrDefault()?.Eingabe ?? new List<string>(), "Übung " + (l.Aufgaben.IndexOf(aufgabe) + 1), aufgabe);
 
         // Auswahl der Aufgaben
         var pillen = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
@@ -338,7 +338,8 @@ public partial class MainWindow
             });
         LektionInhalt.Children.Add(kopf);
 
-        AufgabeAnsichtBauen(LektionInhalt, aufgabe);
+        LektionInhalt.Children.Add(Ui.Text("Aufgabenstellung und erwartete Ausgabe stehen als Kommentare oben im Code-Editor. Hier findest du die Auswertung und die Navigation.", 12, "TextGedimmt", rand: new Thickness(0, 0, 0, 10)));
+        AufgabeAnsichtBauen(LektionInhalt, aufgabe, nurPruefung: true);
         KiErklaerBereichAnhaengen(LektionInhalt, aufgabe);
 
         var ersteEingabe = aufgabe.Tests.FirstOrDefault()?.Eingabe;
@@ -484,7 +485,7 @@ public partial class MainWindow
                 Status("Interner Fehler von C#Lab. Dein Code wurde nicht verändert.", "Gelb");
             else
             {
-                Status("✗ Noch nicht ganz – Details siehst du links unter der Aufgabe.", "Gelb");
+                Status("✗ Noch nicht ganz – Details siehst du links in der Auswertung.", "Gelb");
             }
         }
         LogZeile($"Prüfergebnis: {(r.Bestanden ? "bestanden" : "nicht bestanden")} – {r.Titel}");
