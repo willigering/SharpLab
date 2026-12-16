@@ -32,6 +32,7 @@ public static class AufgabenKommentar
         }
 
         Zeilen(aufgabe.Titel);
+        Zeilen(new string('-', aufgabe.Titel.Length));
         Zeilen(ansicht.Auftrag, umbrechen: true);
         // Nur ein sichtbares Beispiel; die Prüfung verwendet weiterhin sämtliche Testfälle.
         if (ansicht.Beispiele.Count > 0)
