@@ -1,3 +1,8 @@
+SharpLab 1.0.44
+
+- Lernaufgaben im Editor kompakt: unterstrichener Titel, vollständiger Arbeitsauftrag und höchstens ein Beispiel. Alle Testfälle bleiben in der automatischen Auswertung erhalten.
+- Windows-Oberflächentest: stabile Automations-IDs und Prüfung beider Editor-Zustände.
+
 SharpLab 1.0.43
 
 - Im Lernpfad stehen Aufgabenstellung, Beispieleingaben und erwartete Ausgaben direkt oben im Code-Editor als C#-Kommentare. Darunter bleibt Platz für deinen eigenen Code.
