@@ -63,6 +63,7 @@ public sealed class Fensteraufteilung
         foreach (var (id, text, taste) in Schalter)
         {
             var k = Knopf(text, $"{text} ein- oder ausblenden (Strg+{taste - Key.D0})", () => Umschalten(id));
+            System.Windows.Automation.AutomationProperties.SetAutomationId(k, "Layout-" + id);
             knoepfe[id] = k;
             leiste.Children.Add(k);
         }
