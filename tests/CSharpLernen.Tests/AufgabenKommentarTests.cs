@@ -21,6 +21,30 @@ public class AufgabenKommentarTests
     }
 
     [Fact]
+    public void Kompakter_Kopf_zeigt_nur_ein_Beispiel_ohne_Testfaelle_zu_entfernen()
+    {
+        var a = new Aufgabe
+        {
+            Titel = "Kartons",
+            Arbeitsauftrag = "Berechne volle Kartons und übrige Flaschen.",
+            Tests =
+            {
+                new Testfall { Eingabe = { "23" }, Erwartet = "Volle Kartons: 3\nÜbrig: 5" },
+                new Testfall { Eingabe = { "12" }, Erwartet = "Volle Kartons: 2\nÜbrig: 0" },
+                new Testfall { Eingabe = { "5" }, Erwartet = "Volle Kartons: 0\nÜbrig: 5" },
+            },
+        };
+        string code = AufgabenKommentar.MitKopf(a, "// Eigener Code");
+        Assert.Contains("// Eingabe: 23", code);
+        Assert.Contains("// Erwartete Ausgabe: Volle Kartons: 3\n// Übrig: 5", code);
+        Assert.DoesNotContain("Eingabe: 12", code);
+        Assert.DoesNotContain("Eingabe: 5", code);
+        Assert.Equal(3, a.Tests.Count);
+        Assert.Equal("// Eigener Code", AufgabenKommentar.OhneKopf(code));
+        Assert.True(code.Split('\n').Length <= 9);
+    }
+
+    [Fact]
     public void Eigene_Kommentare_und_CRLF_bleiben_erhalten()
     {
         var a = new Aufgabe { Titel = "Test", Arbeitsauftrag = "Schreibe einen Kommentar." };
