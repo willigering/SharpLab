@@ -35,13 +35,14 @@ public class AufgabenKommentarTests
             },
         };
         string code = AufgabenKommentar.MitKopf(a, "// Eigener Code");
+        Assert.Contains("// Kartons\n// -------", code);
         Assert.Contains("// Eingabe: 23", code);
         Assert.Contains("// Erwartete Ausgabe: Volle Kartons: 3\n// Übrig: 5", code);
         Assert.DoesNotContain("Eingabe: 12", code);
         Assert.DoesNotContain("Eingabe: 5", code);
         Assert.Equal(3, a.Tests.Count);
         Assert.Equal("// Eigener Code", AufgabenKommentar.OhneKopf(code));
-        Assert.True(code.Split('\n').Length <= 9);
+        Assert.True(code.Split('\n').Length <= 10);
     }
 
     [Fact]
