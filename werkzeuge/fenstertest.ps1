@@ -49,7 +49,16 @@ function Knopf($p, $name) {
   (Wurzel $p).FindFirst([System.Windows.Automation.TreeScope]::Descendants, $und)
 }
 function Druecke($p, $name) {
-  $k = Knopf $p $name
+  $k = $null
+  $bis = (Get-Date).AddSeconds(10)
+  do {
+    if ($name -eq 'Editor') {
+      $bedingung = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::AutomationIdProperty, 'Layout-editor')
+      $k = (Wurzel $p).FindFirst([System.Windows.Automation.TreeScope]::Descendants, $bedingung)
+    }
+    if ($null -eq $k) { $k = Knopf $p $name }
+    if ($null -eq $k) { Start-Sleep -Milliseconds 250 }
+  } while ($null -eq $k -and (Get-Date) -lt $bis)
   Pruefe ($null -ne $k) "Knopf $name vorhanden"
   $k.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
   Start-Sleep -Milliseconds 900
@@ -104,8 +113,10 @@ Start-Sleep 8
 Pruefe (-not ((Zustand).Verborgen -contains 'ausgabe')) 'beim Ausführen öffnet sich die Ausgabe wieder'
 Foto 'nach-ausfuehren'
 Druecke $p 'Editor'
+Pruefe ((Zustand).Verborgen -contains 'editor') 'Editor eingeklappt'
 Foto 'ohne-editor'
 Druecke $p 'Editor'
+Pruefe (-not ((Zustand).Verborgen -contains 'editor')) 'Editor wieder eingeblendet'
 Druecke $p 'Fokus'
 Foto 'fokus'
 Beende $p
