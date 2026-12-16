@@ -1,3 +1,10 @@
+SharpLab 1.0.43
+
+- Im Lernpfad stehen Aufgabenstellung, Beispieleingaben und erwartete Ausgaben direkt oben im Code-Editor als C#-Kommentare. Darunter bleibt Platz für deinen eigenen Code.
+- Links bleiben Prüfkriterien, Auswertung, Tipps, KI-Hilfe, Musterlösung und die Navigation zur nächsten Aufgabe.
+- Vorhandener Lernstand und gespeicherter Code bleiben erhalten. Automatische Aufgabenkommentare zählen nicht als eigene Kommentare bei der Prüfung.
+- Windows-Oberflächentest an den aktuellen Zurücksetzen-Knopf angepasst; Standardmaße werden zusätzlich geprüft.
+
 SharpLab 1.0.42
 
 - „Ausführen“ und „Aufgabe prüfen“ starten deinen Code wieder. Seit Version 1.0.38 ist der Ausführer abgestürzt, bevor das Programm beginnen konnte. Eine Abfrage wie „Geben Sie Ihr Alter ein“ wartet wieder auf die Eingabe und zeigt danach die Ausgabe.
