@@ -139,7 +139,15 @@ public sealed class Fortschritt
         string basis = Speicherort.LeseBasis();
         string ordner = Speicherort.LernstandOrdner(basis);
         string lokal = Speicherort.LernstandDatei(Speicherort.StandardOrdner);
-        var startort = GlobalerLernstand.Ermitteln(Speicherort.Unterordner, Speicherort.LernstandDatei(ordner), lokal);
+        string bisher = Speicherort.LernstandDatei(ordner);
+        string vorher = null;
+        try
+        {
+            var merkdatei = Path.Combine(Ordner, "dev-suite-lernstand.txt");
+            if (File.Exists(merkdatei)) vorher = File.ReadAllText(merkdatei);
+        }
+        catch (Exception ex) { Protokoll(ex, "Bisherigen Lernstand ermitteln"); }
+        var startort = GlobalerLernstand.Ermitteln(Speicherort.Unterordner, bisher, lokal);
         GlobalVerwaltet = startort.Global;
         if (GlobalVerwaltet)
         {
@@ -155,7 +163,38 @@ public sealed class Fortschritt
         }
         LernstandOrdner = ordner;
 
-        Fortschritt f = LadeDatei(Datei) ?? new Fortschritt();
+        Fortschritt f = LadeDatei(Datei);
+        // Nur einen lesbaren oder noch nicht existierenden Zielstand zusammenführen.
+        // Ein beschädigter Zielstand darf nicht durch die Wiederherstellung ersetzt werden.
+        if (GlobalVerwaltet && !Speicherort.IstStandard(ordner) && (f != null || !File.Exists(Datei)))
+        {
+            try
+            {
+                var quellen = new List<string> { lokal, bisher, vorher };
+                var oneDrive = Speicherort.OneDriveOrdner();
+                if (oneDrive != null)
+                {
+                    var relativ = Path.GetRelativePath(oneDrive, ordner);
+                    if (!Path.IsPathRooted(relativ) && relativ != ".." &&
+                        !relativ.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                        quellen.Add(Speicherort.LernstandDatei(Speicherort.LernstandOrdner(oneDrive)));
+                }
+                if (Directory.Exists(Ordner))
+                    quellen.AddRange(Directory.GetFiles(Ordner, "fortschritt.notfall-*.json"));
+                var wiederhergestellt = Wiederherstellen(Datei, f ?? new Fortschritt(), quellen, Ordner);
+                if (wiederhergestellt != null)
+                {
+                    f = wiederhergestellt;
+                    StartHinweis = "Vorhandene Lernstände wurden zusammengeführt. Sicherungen liegen im lokalen CSharpLernen-Ordner unter Lernstand-Sicherungen.";
+                }
+            }
+            catch (Exception ex)
+            {
+                Protokoll(ex, "Lernstand wiederherstellen");
+                StartHinweis = "Der zusätzliche Lernstand konnte nicht zusammengeführt werden. Die Quelldateien bleiben erhalten; beim nächsten Start wird es erneut versucht.";
+            }
+        }
+        f ??= new Fortschritt();
         // Einstellungen: einstellungen.json; ältere Versionen hatten alles zusammen in der lokalen fortschritt.json.
         Fortschritt e = LadeDatei(EinstellungenDatei) ?? LadeDatei(Speicherort.LernstandDatei(Ordner));
         if (e != null) f.UebernimmEinstellungen(e);
@@ -259,6 +298,90 @@ public sealed class Fortschritt
     static double Zahl(double wert, double min, double max, double standard) =>
         double.IsNaN(wert) || double.IsInfinity(wert) || wert < min || wert > max ? standard : wert;
 
+    // Einmalige, inhaltsbasierte Wiederherstellung pro Quell- und Zielpfad.
+    // Unveränderte Altdateien werden nicht bei jedem Start erneut eingespielt
+    // (insbesondere nicht nach einem bewussten Zurücksetzen).
+    static string Fingerabdruck(string text) => Convert.ToHexString(
+        System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text)));
+
+    static void Sicherung(string ordner, string json)
+    {
+        var datei = Path.Combine(ordner, "Lernstand-Sicherungen", Fingerabdruck(json) + ".json");
+        if (!File.Exists(datei)) Speicherort.AtomarSchreiben(datei, json);
+    }
+
+    internal static Fortschritt Wiederherstellen(string ziel, Fortschritt stand,
+        IEnumerable<string> quellen, string lokalordner)
+    {
+        var zusammen = AusJson(stand.LernstandJson());
+        var quittungen = new List<(string Datei, string Hash)>();
+        foreach (var quelle in quellen.Where(q => !string.IsNullOrWhiteSpace(q))
+            .Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (!Path.IsPathFullyQualified(quelle) || Speicherort.IstGleich(quelle, ziel)) continue;
+            string json;
+            try { json = File.ReadAllText(quelle); }
+            catch (FileNotFoundException) { continue; }
+            catch (DirectoryNotFoundException) { continue; }
+            var hash = Fingerabdruck(json);
+            var schluessel = Fingerabdruck(Path.GetFullPath(ziel).ToUpperInvariant() + "\\n" +
+                Path.GetFullPath(quelle).ToUpperInvariant());
+            var quittung = Path.Combine(lokalordner, "Lernstand-Sicherungen", schluessel + ".importiert");
+            if (File.Exists(quittung) && File.ReadAllText(quittung) == hash) continue;
+            Fortschritt anderer;
+            try
+            {
+                using var dokument = JsonDocument.Parse(json);
+                if (dokument.RootElement.ValueKind != JsonValueKind.Object) continue;
+                anderer = AusJson(json);
+            }
+            catch (JsonException ex) { Protokoll(ex, "Alten Lernstand lesen " + quelle); continue; }
+            Sicherung(lokalordner, json);
+            zusammen.ErgaenzeLernstand(anderer);
+            quittungen.Add((quittung, hash));
+        }
+        if (quittungen.Count == 0) return null;
+        // Beide Originale sichern, bevor der Zielstand verändert wird.
+        if (File.Exists(ziel)) Sicherung(lokalordner, File.ReadAllText(ziel));
+        if (zusammen.LernstandJson() != stand.LernstandJson() || !File.Exists(ziel))
+            Speicherort.AtomarSchreiben(ziel, zusammen.LernstandJson());
+        // Erst nach erfolgreichem Schreiben quittieren. Ein Abbruch davor ist wiederholbar.
+        foreach (var (datei, hash) in quittungen)
+            Speicherort.AtomarSchreiben(datei, hash);
+        return zusammen;
+    }
+
+    internal void ErgaenzeLernstand(Fortschritt quelle)
+    {
+        GeloesteAufgaben.UnionWith(quelle.GeloesteAufgaben);
+        GeleseneLektionen.UnionWith(quelle.GeleseneLektionen);
+        ErledigteFreieAufgaben.UnionWith(quelle.ErledigteFreieAufgaben);
+        ErledigtePruefungsaufgaben.UnionWith(quelle.ErledigtePruefungsaufgaben);
+        foreach (var (id, punkte) in quelle.QuizPunkte)
+            QuizPunkte[id] = Math.Max(QuizPunkte.GetValueOrDefault(id), punkte);
+        // Bei zwei verschiedenen Lösungen bleibt der Zielcode aktiv. Der andere
+        // Code ist vollständig in der gesicherten Quelldatei erhalten.
+        foreach (var (id, code) in quelle.Code) Code.TryAdd(id, code);
+        foreach (var (id, titel) in quelle.EigeneProjekte) EigeneProjekte.TryAdd(id, titel);
+        foreach (var (id, versionen) in quelle.ProjektVersionen) ProjektVersionen.TryAdd(id, versionen);
+        foreach (var (stufe, aufgaben) in quelle.ImportierteAufgaben)
+        {
+            if (!ImportierteAufgaben.TryGetValue(stufe, out var ziel))
+                ImportierteAufgaben[stufe] = ziel = new();
+            foreach (var aufgabe in aufgaben)
+                if (!ziel.Any(a => a.Id == aufgabe.Id)) ziel.Add(aufgabe);
+        }
+        LetzteLektion ??= quelle.LetzteLektion;
+        LetzteFreieAufgabe ??= quelle.LetzteFreieAufgabe;
+        LetztePruefungsaufgabe ??= quelle.LetztePruefungsaufgabe;
+        Ausfuehrungen = Math.Max(Ausfuehrungen, quelle.Ausfuehrungen);
+        ErfolgreicheLaeufe = Math.Max(ErfolgreicheLaeufe, quelle.ErfolgreicheLaeufe);
+        SpielwieseLaeufe = Math.Max(SpielwieseLaeufe, quelle.SpielwieseLaeufe);
+        FehlerBehoben |= quelle.FehlerBehoben;
+        EndlosschleifeGestoppt |= quelle.EndlosschleifeGestoppt;
+        if (quelle.ErsterStart < ErsterStart) ErsterStart = quelle.ErsterStart;
+    }
+
     internal void SpeichereLernstand() => Speicherort.AtomarSchreiben(Datei, LernstandJson());
 
     /// <summary>Speichert Einstellungen lokal und den Lernstand am gewählten Ort – beides atomar (Temp-Datei + Replace).</summary>
@@ -273,6 +396,18 @@ public sealed class Fortschritt
         catch (Exception ex)
         {
             Protokoll(ex, "Lernstand speichern");
+            // Ein Schreibfehler im Cloudordner darf nicht den letzten Arbeitsstand kosten.
+            // Inhaltlich identische Notfallstände werden nur einmal gespeichert.
+            if (!Speicherort.IstStandard(LernstandOrdner ?? Ordner))
+            {
+                try
+                {
+                    string json = LernstandJson();
+                    Speicherort.AtomarSchreiben(Path.Combine(Ordner,
+                        "fortschritt.notfall-" + Fingerabdruck(json) + ".json"), json);
+                }
+                catch (Exception lokalFehler) { Protokoll(lokalFehler, "Notfall-Lernstand speichern"); }
+            }
             if (!speicherfehlerGemeldet) { speicherfehlerGemeldet = true; try { Speicherfehler?.Invoke(ex); } catch { } }
         }
     }
