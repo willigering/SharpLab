@@ -382,4 +382,69 @@ public sealed class SpeicherortTests : IDisposable
         Assert.Empty(f.GeloesteAufgaben);
         Assert.True(File.Exists(Path.Combine(ziel, "fortschritt.json.kaputt")));
     }
+
+    [Fact]
+    public void Wiederherstellung_vereint_Lernfortschritt_und_sichert_Codekonflikte()
+    {
+        var lokal = Path.Combine(standard, "fortschritt.json");
+        var ziel = Path.Combine(Ordner("OneDrive/DEV-Suite/SharpLab"), "fortschritt.json");
+        var alt = new Fortschritt();
+        alt.GeloesteAufgaben.Add("gestern");
+        alt.ErledigteFreieAufgaben.Add("frei");
+        alt.ErledigtePruefungsaufgaben.Add("pruefung");
+        alt.QuizPunkte["lektion"] = 5;
+        alt.Code["gleich"] = "lokale Loesung";
+        alt.Code["nur-lokal"] = "neuer Code";
+        File.WriteAllText(lokal, alt.LernstandJson());
+        var cloud = new Fortschritt();
+        cloud.GeloesteAufgaben.Add("heute");
+        cloud.QuizPunkte["lektion"] = 2;
+        cloud.Code["gleich"] = "Cloud-Loesung";
+        File.WriteAllText(ziel, cloud.LernstandJson());
+
+        var vereint = Fortschritt.Wiederherstellen(ziel, cloud, new[] { lokal }, standard);
+        Assert.NotNull(vereint);
+        Assert.Contains("gestern", vereint.GeloesteAufgaben);
+        Assert.Contains("heute", vereint.GeloesteAufgaben);
+        Assert.Contains("frei", vereint.ErledigteFreieAufgaben);
+        Assert.Contains("pruefung", vereint.ErledigtePruefungsaufgaben);
+        Assert.Equal(5, vereint.QuizPunkte["lektion"]);
+        Assert.Equal("Cloud-Loesung", vereint.Code["gleich"]);
+        Assert.Equal("neuer Code", vereint.Code["nur-lokal"]);
+        Assert.Equal(2, Directory.GetFiles(Path.Combine(standard, "Lernstand-Sicherungen"), "*.json").Length);
+        Assert.Equal(alt.LernstandJson(), File.ReadAllText(lokal));
+        Assert.Contains("gestern", File.ReadAllText(ziel));
+    }
+
+    [Fact]
+    public void Unveraenderte_Altdatei_wird_nach_Reset_nicht_erneut_importiert()
+    {
+        var lokal = Path.Combine(standard, "fortschritt.json");
+        var ziel = Path.Combine(Ordner("OneDrive/SharpLab"), "fortschritt.json");
+        var alt = new Fortschritt();
+        alt.GeloesteAufgaben.Add("alt");
+        File.WriteAllText(lokal, alt.LernstandJson());
+        Assert.NotNull(Fortschritt.Wiederherstellen(ziel, new Fortschritt(), new[] { lokal }, standard));
+        var reset = new Fortschritt();
+        File.WriteAllText(ziel, reset.LernstandJson());
+        Assert.Null(Fortschritt.Wiederherstellen(ziel, reset, new[] { lokal }, standard));
+        Assert.DoesNotContain("alt", File.ReadAllText(ziel));
+        alt.GeloesteAufgaben.Add("neu");
+        File.WriteAllText(lokal, alt.LernstandJson());
+        Assert.NotNull(Fortschritt.Wiederherstellen(ziel, reset, new[] { lokal }, standard));
+    }
+
+    [Fact]
+    public void Cloud_Schreibfehler_hinterlaesst_lokalen_Notfallstand()
+    {
+        Fortschritt.LernstandOrdner = Unerreichbar();
+        var f = new Fortschritt();
+        f.GeloesteAufgaben.Add("offline");
+        f.Speichern();
+        var notfall = Assert.Single(Directory.GetFiles(standard, "fortschritt.notfall-*.json"));
+        Assert.Contains("offline", File.ReadAllText(notfall));
+        var ziel = Path.Combine(Ordner("OneDrive/SharpLab"), "fortschritt.json");
+        var wieder = Fortschritt.Wiederherstellen(ziel, new Fortschritt(), new[] { notfall }, standard);
+        Assert.Contains("offline", wieder.GeloesteAufgaben);
+    }
 }
